@@ -293,7 +293,16 @@ p:last-child { margin-bottom: 0; }
 }
 .mono { font-family: var(--t-mono); }
 .muted { color: var(--ink-3); }
+.muted-sm { font-size: 0.78rem; }
+.muted-md { font-size: 0.82rem; }
 .dim { color: var(--ink-3); font-size: 0.86rem; line-height: 1.6; }
+
+/* Spacing migrated from inline styles (one-off margins, kept as classes so no
+   presentational style= remains in the HTML). */
+.mt-14 { margin-top: 14px; }
+.mt-16 { margin-top: 16px; }
+.mb-12 { margin-bottom: 12px; }
+.micro-gap { margin: 22px 0 12px; }
 .hide-sm { }
 .hide-xs { }
 
@@ -476,6 +485,29 @@ p:last-child { margin-bottom: 0; }
 .menu-item[aria-current='true'] { color: var(--ink); border-left-color: var(--hue); background: var(--p2); }
 .menu-item .count { margin-left: auto; font-family: var(--t-mono); font-size: 0.68rem; color: var(--ink-3); }
 .swatch { width: 7px; height: 7px; flex: none; }
+
+/* Background tokens migrated from inline styles.
+   Applied to .sw swatches and .spectral-seg ribbon segments so colour lives in
+   the stylesheet (as a var token) and only data-driven geometry stays inline. */
+.bg--hue { background: var(--hue); }
+.bg--code { background: var(--code); }
+.bg--pdf { background: var(--pdf); }
+.bg--img { background: var(--img); }
+.bg--data { background: var(--data); }
+.bg--arc { background: var(--arc); }
+.bg--ink-4 { background: var(--ink-4); }
+.bg--d-ai-ml { background: var(--d-ai-ml); }
+.bg--d-programming { background: var(--d-programming); }
+.bg--d-research { background: var(--d-research); }
+.bg--d-projects { background: var(--d-projects); }
+.bg--d-linux-os { background: var(--d-linux-os); }
+.bg--d-data-sql { background: var(--d-data-sql); }
+.bg--d-devops { background: var(--d-devops); }
+.bg--d-web-dev { background: var(--d-web-dev); }
+.bg--d-networking { background: var(--d-networking); }
+.bg--d-mobile-dev { background: var(--d-mobile-dev); }
+.bg--d-cybersecurity { background: var(--d-cybersecurity); }
+.bg--d-blockchain { background: var(--d-blockchain); }
 
 .statusbar {
   position: sticky; bottom: 0; z-index: var(--z-nav);

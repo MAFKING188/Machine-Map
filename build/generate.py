@@ -421,7 +421,7 @@ def render_home(machine):
     legend_cells = []
     for d in machine["domains"]:
         legend_cells.append(
-            f'<a href="{d["key"]}.html"><span class="dot" style="background:var(--d-{d["key"]})"></span>'
+            f'<a href="{d["key"]}.html"><span class="dot bg--d-{d["key"]}"></span>'
             f'<span class="nm">{esc(d["label"])}</span><span class="ct">{fmt_count(d["files"])}</span></a>'
         )
 
@@ -467,7 +467,7 @@ def render_home(machine):
     rows = []
     for d in machine["domains"]:
         rows.append(f"""<tr>
-<td class="nm"><a class="row-link" href="{d['key']}.html"><span class="dot" style="background:var(--d-{d['key']})"></span>{esc(d['label'])}</a></td>
+<td class="nm"><a class="row-link" href="{d['key']}.html"><span class="dot bg--d-{d['key']}"></span>{esc(d['label'])}</a></td>
 <td class="num">{fmt_count(d['files'])}</td>
 <td class="num hide-xs">{fmt_count(d['size'])}</td>
 <td class="num">{len(d['roots'])}</td>
@@ -516,6 +516,14 @@ TYPE_COLOR_CSS = {
     "data": "var(--data)", "file": "var(--ink-4)",
 }
 
+# Maps each entry-type key to the background class that carries its colour, so
+# presentational colour lives in stylesheet tokens and only data-driven
+# geometry stays inline in the markup.
+TYPE_BG_CLASS = {
+    "folder": "hue", "code": "code", "pdf": "pdf", "image": "img",
+    "archive": "arc", "media": "img", "data": "data", "file": "ink-4",
+}
+
 
 # --------------------------------------------------------------------------
 # Domain index page
@@ -552,7 +560,7 @@ def spectral_ribbon(entries):
             continue
         pct = 100.0 * c[k] / total
         segs.append(
-            f'<i class="spectral-seg" style="background:{TYPE_COLOR_CSS[k]};width:{pct:.2f}%"></i>'
+            f'<i class="spectral-seg bg--{TYPE_BG_CLASS[k]}" style="width:{pct:.2f}%"></i>'
         )
         parts.append(f"{k} {pct:.1f} percent")
     label = ", ".join(parts)
@@ -652,7 +660,7 @@ def aligned_legend(entries):
     for it, expr, w in aligned:
         names.append(
             f'<span class="comp-item" style="left:{expr}">'
-            f'<span class="sw" style="background:{it["color"]}"></span>'
+            f'<span class="sw bg--{TYPE_BG_CLASS[it["k"]]}"></span>'
             f'{esc(it["k"])}</span>')
         pcts.append(
             f'<span class="comp-pct" style="left:calc({expr} + {LEGEND_SW_PX}px)">'
@@ -661,8 +669,7 @@ def aligned_legend(entries):
     tail_html = ""
     if tail:
         tail_items = "".join(
-            f'<span class="comp-item"><span class="sw" '
-            f'style="background:{it["color"]}"></span>'
+            f'<span class="comp-item"><span class="sw bg--{TYPE_BG_CLASS[it["k"]]}"></span>'
             f'{esc(it["k"])}<span class="p">{it["pct"]:.1f}%</span></span>'
             for it in tail
         )
@@ -671,7 +678,7 @@ def aligned_legend(entries):
                      f'{tail_items}</div>')
 
     flow_items = "".join(
-        f'<span class="comp-item"><span class="sw" style="background:{it["color"]}"></span>'
+        f'<span class="comp-item"><span class="sw bg--{TYPE_BG_CLASS[it["k"]]}"></span>'
         f'{esc(it["k"])}<span class="p">{it["pct"]:.1f}%</span></span>'
         for it in items
     )
@@ -765,7 +772,7 @@ def render_domain_index(machine):
     dom_rows = []
     for d in machine["domains"]:
         dom_rows.append(f"""<tr data-sort-values="{esc(sort_values(d['label'], d['files'], d['size'], len(d['roots']), len(d.get('_entries', []))))}">
-<td class="nm"><a class="row-link" href="{d['key']}.html"><span class="dot" style="background:var(--d-{d['key']})"></span>{esc(d['label'])}</a></td>
+<td class="nm"><a class="row-link" href="{d['key']}.html"><span class="dot bg--d-{d['key']}"></span>{esc(d['label'])}</a></td>
 <td class="num">{fmt_count(d['files'])}</td>
 <td class="num hide-xs">{fmt_count(d['size'])}</td>
 <td class="num">{len(d['roots'])}</td>
@@ -786,7 +793,7 @@ def render_domain_index(machine):
     for d in machine["domains"]:
         for r in d["roots"]:
             rows.append(f"""<tr data-sort-values="{esc(sort_values(d['label'], r['rel'], r['files'], r['size'], r['dirs'], len(r['items'])))}">
-<td class="nm"><a class="row-link" href="{d['key']}.html"><span class="dot" style="background:var(--d-{d['key']})"></span>{esc(d['label'])}</a></td>
+<td class="nm"><a class="row-link" href="{d['key']}.html"><span class="dot bg--d-{d['key']}"></span>{esc(d['label'])}</a></td>
 <td class="path"><a class="row-link" href="{furl(r['root'])}">{esc(r['rel'])}</a></td>
 <td class="num">{fmt_count(r['files'])}</td>
 <td class="num hide-xs">{fmt_count(r['size'])}</td>
@@ -873,7 +880,7 @@ def render_careers(machine):
             # the readiness meter already carries met / partial / gap with its
             # own labels and swatches, so the table does not repeat the counts
             out.append(f"""<tr>
-<td class="nm"><a class="row-link" href="career-{slug}.html"><span class="dot" style="background:var(--d-{r['domain']})"></span>{esc(r['title'])}</a></td>
+<td class="nm"><a class="row-link" href="career-{slug}.html"><span class="dot bg--d-{r['domain']}"></span>{esc(r['title'])}</a></td>
 <td>{meter_html(r['matrix'], arc=False)}</td>
 <td class="num">{total}</td>
 </tr>""")
@@ -916,7 +923,7 @@ def render_careers(machine):
 <thead><tr><th>Role</th><th>Readiness</th><th class="num">Rows</th></tr></thead>
 <tbody>{role_rows(other)}</tbody>
 </table>
-<p class="dim" style="margin-top:14px">The three declared paths come from the internship applications plan in the Stage folder. Mobile, front-end and algorithmic trading are real on disk and belong to no single path, so they are listed separately rather than forced into one.</p>
+<p class="dim mt-14">The three declared paths come from the internship applications plan in the Stage folder. Mobile, front-end and algorithmic trading are real on disk and belong to no single path, so they are listed separately rather than forced into one.</p>
 </section>"""
 
     method = """<section class="band scroll-rise">
@@ -1069,14 +1076,14 @@ def render_operator():
 
     statement = "<section class=\"band\"><div class=\"two-col\"><div class=\"prose\">" + \
         "".join(f"<p>{md_inline(p)}</p>" for p in o["statement"]) + "</div><div>" + \
-        "<h3 class=\"micro\" style=\"margin-bottom:12px\">Contact</h3><dl class=\"kv\">" + \
+        "<h3 class=\"micro mb-12\">Contact</h3><dl class=\"kv\">" + \
         "".join(f"<dt>{esc(k)}</dt><dd><a href=\"{href}\">{esc(v)}</a></dd>" for k, v, href in o["contact"]) + \
-        "</dl><h3 class=\"micro\" style=\"margin:22px 0 12px\">Languages</h3><dl class=\"kv\">" + \
+        "</dl><h3 class=\"micro micro-gap\">Languages</h3><dl class=\"kv\">" + \
         "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in o["languages"]) + \
         "</dl></div></div></section>"
 
     cred_rows = "".join(f"""<tr>
-<td class="req rung-{c['state'].replace(' ', '-')}">{esc(c['name'])}<br><span class="muted" style="font-size:.78rem">{esc(c['issuer'])}</span></td>
+<td class="req rung-{c['state'].replace(' ', '-')}">{esc(c['name'])}<br><span class="muted muted-sm">{esc(c['issuer'])}</span></td>
 <td class="st">{state_badge(CRED_STATE[c['state']], c['state'])}</td>
 <td class="detail">{esc(c['detail'])}</td>
 <td class="ev"><a href="{furl(c['file'])}">{path_html(c['file'])}</a></td>
@@ -1101,7 +1108,7 @@ def render_operator():
     # the dated chronology stays dated, and it says so
     timeline = "<ol class=\"ledger ledger-dated\">" + "".join(
         f"<li><span class=\"node\"></span><span class=\"wk\">{esc(y)}</span><div><b>{esc(t)}</b> "
-        f'<span class="muted" style="font-size:.82rem"> <a href="{furl(p)}">{esc(short(p))}</a></span></div></li>'
+        f'<span class="muted muted-md"> <a href="{furl(p)}">{esc(short(p))}</a></span></div></li>'
         for y, t, p in o["timeline"]) + "</ol>"
     tl = f"""<section class="band scroll-rise">
 {band_head("Timeline", "dated entries, newest first")}
@@ -1116,7 +1123,7 @@ def render_operator():
     paths = f"""<section class="band scroll-rise">
 {band_head("Three declared paths", "as written in the internship applications plan, with no dates attached")}
 {declared}
-<p style="margin-top:14px"><a class="btn btn-primary" href="careers.html">Open the Career Atlas</a></p>
+<p class="mt-14"><a class="btn btn-primary" href="careers.html">Open the Career Atlas</a></p>
 </section>"""
 
     body = head + statement + credentials + projects + timeline + paths
@@ -1190,7 +1197,7 @@ def render_methodology(machine):
     cmds_block = f"""<section class="band">
 {band_head("Regenerating")}
 <div class="callout">The scan script lives in the site directory and takes the output path as its only argument. It writes one JavaScript file as a JSON assignment, which is why the site has no build step and no network dependency. After regenerating <code>data.js</code>, run the page generator to rebuild the HTML.</div>
-<p style="margin-top:16px">{cmds}</p>
+<p class="mt-16">{cmds}</p>
 </section>"""
 
     body = head + intro + how_block + roots + limits_block + cmds_block
