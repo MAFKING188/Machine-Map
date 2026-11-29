@@ -8,6 +8,8 @@ Every machine total on the site comes from a filesystem scan (`data.js`). Every 
 figure and every credential comes from a named file on disk that was opened and read.
 Gaps are published next to strengths.
 
+Version: v1.0.0 (production)
+
 ## The map
 
 | Section | Pages | What it holds |
@@ -340,3 +342,18 @@ Screenshots and PDFs land in `/tmp/opencode/mm-qa/`.
   prints as its linear track and the ribbon prints as its own sentence.
 - The scan is a sample of fifty two selected roots, not a census of the filesystem. The
   methodology page states the caps and the limits in full.
+
+## Release
+
+v1.0.0 — production. The site is version-controlled, CI-gated on every change, and every
+publishable figure traces to `data.js` or a named file on disk.
+
+Run the full production gate suite before any release:
+
+```bash
+./bin/test
+```
+
+CI (`.github/workflows/ci.yml`) runs the same suite on every push and pull request to
+`main` and blocks merge on any failure. No change is merged unless all gates are green.
+
