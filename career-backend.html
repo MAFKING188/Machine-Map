@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend and Software Engineer · Machine Map</title>
+<meta name="description" content="Build services that hold their invariants under concurrency, and prove the behaviour with tests. Evidence matrix, readiness meter and a twelve week plan, grounded in the real artefacts on this machine.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>:root { --hue: #d99a4e; }</style>
+</head>
+<body data-page="career-backend" data-hue="#d99a4e">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"></div>
+<header class="topbar" data-shell="topbar"></header>
+<main class="page" id="main">
+<section class="dossier-head">
+<nav class="crumbline" aria-label="Breadcrumb"><a href="careers.html">Career Atlas</a><span class="sep">/</span><span>Backend and Software Engineer</span></nav>
+<h1 class="dossier-title">Backend and Software Engineer</h1>
+<p class="dossier-def">Build services that hold their invariants under concurrency, and prove the behaviour with tests.</p>
+<div class="dossier-meta">
+<div class="meter" role="img" aria-label="Readiness: 6 of 12 requirements met, 3 partial, 3 gap">
+<div class="gauge-wrap">
+<svg class="gauge-arc" viewBox="0 0 120 62" aria-hidden="true">
+<path class="gauge-bg" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56"/>
+<path class="gauge-met" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:50.00 50.00;stroke-dashoffset:0"/>
+<path class="gauge-part" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:25.00 75.00;stroke-dashoffset:-50.00"/>
+<path class="gauge-gap" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:25.00 75.00;stroke-dashoffset:-75.00"/>
+</svg>
+<div class="gauge-value"><b>6</b><span>of 12 met</span></div>
+</div>
+<div class="meter-side">
+<div class="meter-track"><i class="m-met" style="width:50.0%"></i><i class="m-part" style="width:25.0%"></i><i class="m-gap" style="width:25.0%"></i></div>
+<div class="meter-legend"><span class="g"><b>6</b> met</span><span class="g"><b>3</b> partial</span><span class="g"><b>3</b> gap</span></div>
+</div>
+</div>
+<div class="cell"><span class="v">12</span><span class="k">requirements</span></div>
+<div class="cell"><span class="v">Programming</span><span class="k">hue source</span></div>
+</div>
+</section><section class="band scroll-rise"><div class="two-col"><div><div class="prose"><p>Backend engineering is where a product stops being a demonstration. The concerns are unglamorous and decisive: what happens when two requests touch the same row, what happens when the queue is down, what happens when the client retries, and how anyone finds out. A backend engineer is paid to make those answers boring.</p><p>The strongest artefact on this machine is the Atlas Learning Engine, a Laravel 13 learning management system built as a modular monolith across four bounded contexts. Its own engineering report records 165 PHPUnit tests with 586 assertions, 25 frontend tests, 41 database tables across four modules, 17 service classes, six broadcast channels, six sequential recommendation strategies and 291 commits. Those are verified numbers from a compiled 48 page report, and the clean source archive ships with it. Alongside that sits a hand written PHP and MySQL learning platform with its own schema, an authentication layer and a quiz grading engine.</p></div><div class="statekey">
+<h3 class="micro">Reading the states</h3>
+<ul>
+<li><span class="g met"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span><b>met</b><span>the artefact named in the row exists on disk</span></li>
+<li><span class="g part"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span><b>partial</b><span>part of it exists; the row names what is missing</span></li>
+<li><span class="g gap"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>gap</b><span>the evidence is absent; the row names how to close it</span></li>
+</ul>
+</div></div><div><div class="prose"><h3>The work on this machine</h3><ul class="ticks"><li><span>Respect the module boundary. The Atlas engine enforces a rule that no module queries another module's tables directly, and all cross module traffic goes through service classes. That rule is visible in the shipped configuration, in <code>config/modules.php</code> and <code>config/sequential_ai.php</code>.</span></li><li><span>Keep the query out of the view. The report records zero SQL in Blade templates across 17 service classes, which is the single rule that keeps a modular monolith from collapsing into a shared database with extra steps.</span></li><li><span>Make the write path safe. The hand written English course platform stores its curriculum in MySQL with authentication, chapter management, a chat endpoint and a quiz answer checker, each as a separate PHP endpoint against a shared schema file.</span></li><li><span>Move the heavy work off the request. The telemetry pipeline buffers into Redis, with a dead letter queue for malformed payloads so a poison pill cannot starve the worker, and a GDPR scrubber that anonymises historical metrics when a user is deleted.</span></li><li><span>Ship the architecture with the code. The Atlas archive contains the architecture diagram, the class diagram and the model context diagram as image assets, alongside the source.</span></li></ul></div></div></div></section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Requirements and evidence</h2><span class="band-rule"></span><span class="band-note">12 rows, computed readiness 6 met / 3 partial / 3 gap</span></div>
+<table class="matrix" data-ledger="true">
+<thead><tr><th>Requirement</th><th>State</th><th>Evidence</th><th>What is missing</th><th>How to close it</th></tr></thead>
+<tbody><tr>
+<td class="req">Production backend framework</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../Stage/INTERNSHIP-DELIVERY/Atlas-Learning-Project.zip"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Atlas-Learning-Project.zip</span></a><br><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Full-Stack-Engineering-Master-Report.pdf</span></a><br><a href="../Stage/INTERNSHIP-DELIVERY/Atlas-Learning-Demo-1min58.mp4"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Atlas-Learning-Demo-1min58.mp4</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Relational design and migration discipline</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Full-Stack-Engineering-Master-Report.pdf</span></a><br><a href="../../LEARNING/FIRSTCOURSE/EnglishCourseDb.sql"><span class="pseg">~</span>/<span class="pseg">LEARNING</span>/<span class="pseg">FIRSTCOURSE</span>/<span class="pseg">EnglishCourseDb.sql</span></a><br><a href="../SQL/Curriculum"><span class="pseg">SQL</span>/<span class="pseg">Curriculum</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Automated test suite</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Full-Stack-Engineering-Master-Report.pdf</span></a><br><a href="../Stage/INTERNSHIP-DELIVERY/Atlas-Learning-Project.zip"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Atlas-Learning-Project.zip</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Domain driven module boundaries</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Full-Stack-Engineering-Master-Report.pdf</span></a><br><a href="../Stage/INTERNSHIP-DELIVERY/Atlas-Learning-Project.zip"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Atlas-Learning-Project.zip</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Event driven and asynchronous processing</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Full-Stack-Engineering-Master-Report.pdf</span></a><br><a href="../Stage/INTERNSHIP-DELIVERY/Atlas-Learning-Project.zip"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Atlas-Learning-Project.zip</span></a><br><a href="../OPENVINO-LABS/openvino_notebooks/Jenkinsfile"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span>/<span class="pseg">Jenkinsfile</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Authentication and access control</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../../LEARNING/FIRSTCOURSE/auth.php"><span class="pseg">~</span>/<span class="pseg">LEARNING</span>/<span class="pseg">FIRSTCOURSE</span>/<span class="pseg">auth.php</span></a><br><a href="../../LEARNING/FIRSTCOURSE/admin_dashboard.php"><span class="pseg">~</span>/<span class="pseg">LEARNING</span>/<span class="pseg">FIRSTCOURSE</span>/<span class="pseg">admin_dashboard.php</span></a><br><a href="../Stage/INTERNSHIP-DELIVERY/Atlas-Learning-Project.zip"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Atlas-Learning-Project.zip</span></a><br><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Full-Stack-Engineering-Master-Report.pdf</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">API design and versioning</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../Stage/INTERNSHIP-DELIVERY/Atlas-Learning-Project.zip"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Atlas-Learning-Project.zip</span></a><br><a href="../../LEARNING/FIRSTCOURSE/course_Learn.php"><span class="pseg">~</span>/<span class="pseg">LEARNING</span>/<span class="pseg">FIRSTCOURSE</span>/<span class="pseg">course_Learn.php</span></a><br><a href="../../LEARNING/FIRSTCOURSE/chat.php"><span class="pseg">~</span>/<span class="pseg">LEARNING</span>/<span class="pseg">FIRSTCOURSE</span>/<span class="pseg">chat.php</span></a></td>
+<td class="miss">The endpoints work, but there is no published API contract and no versioning policy anywhere on disk.</td>
+<td class="close">Write an OpenAPI description for the course delivery endpoints and add a version prefix with a deprecation policy.</td>
+</tr><tr>
+<td class="req">Java enterprise development</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../../Helidon"><span class="pseg">~</span>/<span class="pseg">Helidon</span></a><br><a href="../../Helidon/helidon-webserver-2.0.0-M3.jar"><span class="pseg">~</span>/<span class="pseg">Helidon</span>/<span class="pseg">helidon-webserver-2.0.0-M3.jar</span></a><br><a href="../../Helidon/netty-codec-http2-4.1.50.Final.jar"><span class="pseg">~</span>/<span class="pseg">Helidon</span>/<span class="pseg">netty-codec-http2-4.1.50.Final.jar</span></a><br><a href="../DEVOPS/BOOKS/SpringFrameworkNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">SpringFrameworkNotesForProfessionals.pdf</span></a></td>
+<td class="miss">A complete Helidon distribution with the Netty HTTP2 stack is on disk and the Spring notes are studied, but no Java service of the author&#x27;s own is on disk.</td>
+<td class="close">Build one service in Helidon that exposes the machine map data over HTTP2, with a test for each endpoint.</td>
+</tr><tr>
+<td class="req">Legacy PHP code quality</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../../LEARNING/FIRSTCOURSE/admin_dashboard.php"><span class="pseg">~</span>/<span class="pseg">LEARNING</span>/<span class="pseg">FIRSTCOURSE</span>/<span class="pseg">admin_dashboard.php</span></a><br><a href="../../LEARNING/FIRSTCOURSE/check_quiz_answer.php"><span class="pseg">~</span>/<span class="pseg">LEARNING</span>/<span class="pseg">FIRSTCOURSE</span>/<span class="pseg">check_quiz_answer.php</span></a><br><a href="../../LEARNING/FIRSTCOURSE/chat.php"><span class="pseg">~</span>/<span class="pseg">LEARNING</span>/<span class="pseg">FIRSTCOURSE</span>/<span class="pseg">chat.php</span></a><br><a href="../../ELA-PYTHON/handler.php"><span class="pseg">~</span>/<span class="pseg">ELA-PYTHON</span>/<span class="pseg">handler.php</span></a></td>
+<td class="miss">The English course platform is a substantial hand written application with real endpoints, but it predates tests and modern structure, and its database credentials sit in a plain configuration file.</td>
+<td class="close">Add an automated test for the quiz grading endpoint, move the credentials out of the configuration file, and document the schema in a migration script.</td>
+</tr><tr>
+<td class="req">Performance engineering</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><span class="muted">no artefact on this machine</span></td>
+<td class="miss">No profiling, no load test and no performance budget exists in any backend project on this machine.</td>
+<td class="close">Profile the course progress query with a hundred thousand rows, find the missing index, and publish before and after timings.</td>
+</tr><tr>
+<td class="req">Production deployment</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Full-Stack-Engineering-Master-Report.pdf</span></a><br><a href="../Stage/Atlas-Learning-V16.mp4"><span class="pseg">Stage</span>/<span class="pseg">Atlas-Learning-V16.mp4</span></a></td>
+<td class="miss">The system is demonstrated in video and delivered as an archive and a report. There is no deployment pipeline, no hosting configuration and no live instance on disk.</td>
+<td class="close">Deploy the clean archive to a single virtual machine with a reverse proxy, then write the deployment as a script another person can run.</td>
+</tr><tr>
+<td class="req">API documentation and developer experience</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf"><span class="pseg">Stage</span>/<span class="pseg">INTERNSHIP-DELIVERY</span>/<span class="pseg">Full-Stack-Engineering-Master-Report.pdf</span></a></td>
+<td class="miss">The engineering report is thorough, but it is a document, not living API documentation generated from the code.</td>
+<td class="close">Generate the API documentation from the route definitions in the build so it can never drift from the implementation.</td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Toolchain</h2><span class="band-rule"></span><span class="band-note">what is installed or used, with the path that proves it</span></div>
+<ul class="artifact"><li><span class="kind">tool</span><a href="../Stage/INTERNSHIP-DELIVERY/Atlas-Learning-Project.zip">Stage/INTERNSHIP-DELIVERY/Atlas-Learning-Project.zip</a></li><li><span class="kind">tool</span><a href="../../LEARNING/FIRSTCOURSE/EnglishCourseDb.sql">~/LEARNING/FIRSTCOURSE/EnglishCourseDb.sql</a></li><li><span class="kind">tool</span><a href="../../Helidon/helidon-webserver-2.0.0-M3.jar">~/Helidon/helidon-webserver-2.0.0-M3.jar</a></li><li><span class="kind">tool</span><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf">Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf</a></li><li><span class="kind">tool</span><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf">Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf</a></li><li><span class="kind">tool</span><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf">Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf</a></li></ul>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Twelve week progression</h2><span class="band-rule"></span><span class="band-note">every checkpoint names a deliverable</span></div>
+<ol class="ledger"><li><span class="node"></span><span class="wk">Weeks 1 and 2</span><h3>Stand the system up from the archive</h3><ul><li>Extract the clean archive into a working directory and install the dependencies.</li><li>Bring the database up and run the full migration set.</li><li>Run the entire test suite and record the exact result.</li></ul><div class="ck"><b>Checkpoint</b> A running system and a test result file with the real counts.</div></li><li><span class="node"></span><span class="wk">Weeks 3 and 4</span><h3>Own one module deeply</h3><ul><li>Pick the module with the weakest test coverage.</li><li>Write characterisation tests first, before changing anything, so the current behaviour is pinned.</li><li>Then make one real improvement and prove the characterisation tests still pass.</li></ul><div class="ck"><b>Checkpoint</b> A coverage increase in one module with the characterisation tests committed first.</div></li><li><span class="node"></span><span class="wk">Weeks 5 and 6</span><h3>Publish the contract</h3><ul><li>Write an OpenAPI description for the course delivery endpoints.</li><li>Generate the documentation from the routes so it cannot drift.</li><li>Add a version prefix and a written deprecation policy.</li></ul><div class="ck"><b>Checkpoint</b> Generated documentation served by the application and a versioned route prefix.</div></li><li><span class="node"></span><span class="wk">Weeks 7 and 8</span><h3>Fix the concurrency story</h3><ul><li>Write a test that exercises the transaction atomicity path under parallel requests.</li><li>Identify the lock behaviour and make it explicit rather than incidental.</li><li>Document the invariant in the module boundary notes.</li></ul><div class="ck"><b>Checkpoint</b> A passing concurrency test and a written statement of the invariant.</div></li><li><span class="node"></span><span class="wk">Weeks 9 and 10</span><h3>Deploy it for real</h3><ul><li>Deploy to a single virtual machine with a reverse proxy and TLS termination.</li><li>Write the deployment as a single script another person can run.</li><li>Add a health check and one log pipeline that shows requests and errors.</li></ul><div class="ck"><b>Checkpoint</b> A live instance, a deployment script and a health endpoint.</div></li><li><span class="node"></span><span class="wk">Weeks 11 and 12</span><h3>Publish the engineering note</h3><ul><li>Write the note for a reader who has to decide whether to trust this system.</li><li>Include the boundary rules, the test strategy, the known limits and the things that would break first.</li><li>Publish it with the code.</li></ul><div class="ck"><b>Checkpoint</b> A published note and a public or shared repository.</div></li></ol>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Credential ladder</h2><span class="band-rule"></span><span class="band-note">held at the top, target at the bottom</span></div>
+<table class="matrix" data-ladder="true">
+<thead><tr><th>Credential</th><th>State</th><th>Detail</th><th>Evidence</th></tr></thead>
+<tbody><tr>
+<td class="req rung-coursework">PHP and Laravel</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>coursework</span></td>
+<td class="detail">Not a vendor certificate but a verified artefact: a 1352 file Laravel application with 165 PHPUnit tests and 586 assertions, delivered with a 48 page engineering report. It is published work, not a qualification.</td>
+<td class="ev"><a href="../Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf">Stage/INTERNSHIP-DELIVERY/Full-Stack-Engineering-Master-Report.pdf</a></td>
+</tr><tr>
+<td class="req rung-next">Oracle Java and Spring Framework</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>next</span></td>
+<td class="detail">A complete Helidon distribution and the Spring reference notes are on disk. A Java service of the author&#x27;s own is the missing piece.</td>
+<td class="ev"><a href="../../Helidon/helidon-webserver-2.0.0-M3.jar">~/Helidon/helidon-webserver-2.0.0-M3.jar</a></td>
+</tr><tr>
+<td class="req rung-target">Certified Kubernetes Developer</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>target</span></td>
+<td class="detail">Would connect the backend work to the deployment path, which is currently the largest gap in this dossier.</td>
+<td class="ev"><a href="../OPENVINO-LABS/openvino_notebooks/Jenkinsfile">OPENVINO-LABS/openvino_notebooks/Jenkinsfile</a></td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Interview surface</h2><span class="band-rule"></span><span class="band-note">what an interviewer would actually ask</span></div>
+<dl class="kv"><dt>Q1</dt><dd><strong>Describe the architecture you built and why it is shaped that way.</strong><br>A Laravel modular monolith across four bounded contexts: identity, course delivery, telemetry and sequential recommendation. The rule is that no module queries another module&#x27;s tables, everything crosses through service classes, and no Blade template issues SQL. The report records 41 tables across the four modules and 17 service classes.</dd><dt>Q2</dt><dd><strong>What are the actual test numbers?</strong><br>165 PHPUnit tests with 586 assertions, and 25 frontend tests, all green at the time of the report. Those numbers come from a compiled 48 page engineering report rather than from recollection, which is the right way to answer.</dd><dt>Q3</dt><dd><strong>How do you handle a queue consumer that receives poison messages?</strong><br>The telemetry pipeline buffers into Redis and diverts malformed payloads into a dead letter queue, so one bad message cannot starve the worker. The design goal is that the failure is contained and visible rather than silent.</dd><dt>Q4</dt><dd><strong>How would you make a legacy PHP codebase safe to change?</strong><br>Characterisation tests first. Pin the current behaviour with tests that pass against the untouched code, then change one thing, then let the tests tell me what I broke. The English course platform is a good example: it is substantial and it predates tests, so the first task is pinning, not rewriting.</dd><dt>Q5</dt><dd><strong>What is the weakest part of your backend work?</strong><br>There is no deployment. The system is demonstrated, documented and archived, but there is no pipeline, no hosting configuration and no live instance on disk. That is the first thing I would fix, and it is why the plan spends weeks nine and ten on deployment rather than on features.</dd></dl>
+</section><section class="band">
+<div class="band-head"><h2 class="band-label">Related dossiers</h2><span class="band-rule"></span></div>
+<nav class="related"><a href="career-devops.html"><span class="t">DevOps and Platform Engineer</span><span class="d">Make the path from a commit to a running service short, repeatable and observable.</span></a><a href="career-data.html"><span class="t">Data Analyst and SQL Engineer</span><span class="d">Extract a defensible answer from a database, and be able to defend the query.</span></a><a href="career-frontend.html"><span class="t">Front-End Engineer</span><span class="d">Turn a specification into an interface that is fast, legible, accessible and still correct at 390 pixels wide.</span></a></nav>
+</section>
+</main>
+<footer class="statusbar" data-shell="statusbar"></footer>
+<script src="data.js"></script>
+<script src="site-index.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

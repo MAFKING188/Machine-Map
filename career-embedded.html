@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedded and RTOS Engineer · Machine Map</title>
+<meta name="description" content="Write software that meets a deadline, on hardware you do not fully control. Evidence matrix, readiness meter and a twelve week plan, grounded in the real artefacts on this machine.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>:root { --hue: #c08497; }</style>
+</head>
+<body data-page="career-embedded" data-hue="#c08497">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"></div>
+<header class="topbar" data-shell="topbar"></header>
+<main class="page" id="main">
+<section class="dossier-head">
+<nav class="crumbline" aria-label="Breadcrumb"><a href="careers.html">Career Atlas</a><span class="sep">/</span><span>Embedded and RTOS Engineer</span></nav>
+<h1 class="dossier-title">Embedded and RTOS Engineer</h1>
+<p class="dossier-def">Write software that meets a deadline, on hardware you do not fully control.</p>
+<div class="dossier-meta">
+<div class="meter" role="img" aria-label="Readiness: 1 of 9 requirements met, 5 partial, 3 gap">
+<div class="gauge-wrap">
+<svg class="gauge-arc" viewBox="0 0 120 62" aria-hidden="true">
+<path class="gauge-bg" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56"/>
+<path class="gauge-met" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:11.11 88.89;stroke-dashoffset:0"/>
+<path class="gauge-part" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:55.56 44.44;stroke-dashoffset:-11.11"/>
+<path class="gauge-gap" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:33.33 66.67;stroke-dashoffset:-66.67"/>
+</svg>
+<div class="gauge-value"><b>1</b><span>of 9 met</span></div>
+</div>
+<div class="meter-side">
+<div class="meter-track"><i class="m-met" style="width:11.1%"></i><i class="m-part" style="width:55.6%"></i><i class="m-gap" style="width:33.3%"></i></div>
+<div class="meter-legend"><span class="g"><b>1</b> met</span><span class="g"><b>5</b> partial</span><span class="g"><b>3</b> gap</span></div>
+</div>
+</div>
+<div class="cell"><span class="v">9</span><span class="k">requirements</span></div>
+<div class="cell"><span class="v">Linux Os</span><span class="k">hue source</span></div>
+</div>
+</section><section class="band scroll-rise"><div class="two-col"><div><div class="prose"><p>Embedded engineering is a contract about time and memory. The processor is slow, the memory is small, the interrupt arrives at an inconvenient moment, and the consequence of a missed deadline is physical rather than a stack trace. The engineer's job is to turn a timing requirement into an architecture and then prove the architecture holds.</p><p>There is a genuine tension in this dossier and it is stated rather than hidden. The resume on this machine describes a safety critical RTOS microkernel for an ARM Cortex M4 with sub microsecond task switching, and the operating systems project contains the bare metal phase one: a main file and an STM32 register header. But no source tree for a microkernel appears anywhere in the scan. The honest position is that the intent, the specification and the first bare metal phase exist, and the microkernel itself does not yet exist on disk.</p></div><div class="statekey">
+<h3 class="micro">Reading the states</h3>
+<ul>
+<li><span class="g met"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span><b>met</b><span>the artefact named in the row exists on disk</span></li>
+<li><span class="g part"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span><b>partial</b><span>part of it exists; the row names what is missing</span></li>
+<li><span class="g gap"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>gap</b><span>the evidence is absent; the row names how to close it</span></li>
+</ul>
+</div></div><div><div class="prose"><h3>The work on this machine</h3><ul class="ticks"><li><span>Start at the register level. The bare metal phase one is the right first step: a main file and a hand written register header, with no abstraction between the code and the hardware.</span></li><li><span>Read the reference manuals, not the blog posts. The resources directory holds the Cortex M0 programming manual and the Cortex M4 debug reference from the vendor, which is the ground truth for every register access.</span></li><li><span>Follow the reading ladder. The reading materials directory is numbered from foundation C through hardware, operating systems theory, safety and security, and advanced reference, which is a deliberately sequenced path rather than a pile.</span></li><li><span>Work the graded assignments with their solutions. The university work directory holds the assignments and the solutions side by side, which means the expected level of rigor is visible.</span></li><li><span>Use the concurrency laboratory. The thread directory with its notes and labs is the closest existing work to a real time kernel, because scheduler and synchronisation are the core of the problem.</span></li></ul></div></div></div></section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Requirements and evidence</h2><span class="band-rule"></span><span class="band-note">9 rows, computed readiness 1 met / 5 partial / 3 gap</span></div>
+<table class="matrix" data-ledger="true">
+<thead><tr><th>Requirement</th><th>State</th><th>Evidence</th><th>What is missing</th><th>How to close it</th></tr></thead>
+<tbody><tr>
+<td class="req">Bare metal C on a microcontroller</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../CYCLE/os/PROJECTS/Phase1_BareMetal/main.c"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Phase1_BareMetal</span>/<span class="pseg">main.c</span></a><br><a href="../CYCLE/os/PROJECTS/Phase1_BareMetal/include/stm32_reg.h"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Phase1_BareMetal</span>/<span class="pseg">include</span>/<span class="pseg">stm32_reg.h</span></a><br><a href="../CYCLE/os/PROJECTS/Resources/dm00104451-cortexm0-programming-manual-for-stm32l0-stm32g0-stm32wl-and-stm32wb-series-stmicroelectronics.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Resources</span>/<span class="pseg">dm00104451-cortexm0-programming-manual-for-stm32l0-stm32g0-stm32wl-and-stm32wb-series-stmicroelectronics.pdf</span></a></td>
+<td class="miss">Phase one exists as two files. There is no build system, no linker script, no start-up code and no recorded behaviour on hardware.</td>
+<td class="close">Add a linker script and a start-up file, build the image, flash it, and record the register state at reset in a written log.</td>
+</tr><tr>
+<td class="req">Vendor reference material applied</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../CYCLE/os/PROJECTS/Resources/dm00104451-cortexm0-programming-manual-for-stm32l0-stm32g0-stm32wl-and-stm32wb-series-stmicroelectronics.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Resources</span>/<span class="pseg">dm00104451-cortexm0-programming-manual-for-stm32l0-stm32g0-stm32wl-and-stm32wb-series-stmicroelectronics.pdf</span></a><br><a href="../CYCLE/os/PROJECTS/Resources/DUI0553A_cortex_m4_dgug.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Resources</span>/<span class="pseg">DUI0553A_cortex_m4_dgug.pdf</span></a><br><a href="../CYCLE/os/PROJECTS/Resources/Embended_Systems_requirements.txt"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Resources</span>/<span class="pseg">Embended_Systems_requirements.txt</span></a></td>
+<td class="miss">The manuals are on disk and the requirements file lists them, but there is no evidence of a specific register behaviour being verified against the manual.</td>
+<td class="close">Pick three peripheral behaviours, read each in the manual, verify each against the hardware, and write down what differed from the expectation.</td>
+</tr><tr>
+<td class="req">Real time concurrency</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../CYCLE/os/Thread"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span></a><br><a href="../CYCLE/os/Thread/threads.c"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span>/<span class="pseg">threads.c</span></a><br><a href="../CYCLE/os/Thread/Labs"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span>/<span class="pseg">Labs</span></a><br><a href="../CYCLE/os/PROJECTS/University_Work"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">University_Work</span></a></td>
+<td class="miss">The concurrency laboratory is complete as coursework but no scheduling policy, priority inversion handling or deadline analysis has been written.</td>
+<td class="close">Implement priority based preemptive scheduling with priority inheritance, then measure the worst case context switch latency and record the bound.</td>
+</tr><tr>
+<td class="req">Memory mapped I O and low level drivers</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../CYCLE/os/PROJECTS/Phase1_BareMetal/include/stm32_reg.h"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Phase1_BareMetal</span>/<span class="pseg">include</span>/<span class="pseg">stm32_reg.h</span></a><br><a href="../CYCLE/os/PROJECTS/Hackathon_AISEC_2026/Prototype/silent_gate.c"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Hackathon_AISEC_2026</span>/<span class="pseg">Prototype</span>/<span class="pseg">silent_gate.c</span></a></td>
+<td class="miss">A register header and one prototype exist. There is no driver layer, no interrupt vector table and no peripheral driver for anything.</td>
+<td class="close">Write one driver for a real peripheral, complete with its interrupt handler, and demonstrate the interrupt path end to end.</td>
+</tr><tr>
+<td class="req">Safety critical standards practice</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../CYCLE/os/PROJECTS/Reading_Materials"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Reading_Materials</span></a><br><a href="../CYCLE/os/PROJECTS/Hackathon_AISEC_2026/Research/EdgeGuard_Master_Spec.md"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Hackathon_AISEC_2026</span>/<span class="pseg">Research</span>/<span class="pseg">EdgeGuard_Master_Spec.md</span></a></td>
+<td class="miss">The safety and security reading material is present, but no MISRA analysis, no safety case and no requirements traceability exists.</td>
+<td class="close">Run a static MISRA checker over the bare metal code, triage every finding, and write the traceability from requirement to test.</td>
+</tr><tr>
+<td class="req">A real time operating system kernel</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../CYCLE/os/PROJECTS/Hackathon_AISEC_2026/Research/EdgeGuard_Master_Spec.md"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Hackathon_AISEC_2026</span>/<span class="pseg">Research</span>/<span class="pseg">EdgeGuard_Master_Spec.md</span></a><br><a href="../CYCLE/os/BOOKS/OPERATING%20SYSTEMS.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">BOOKS</span>/<span class="pseg">OPERATING SYSTEMS.pdf</span></a></td>
+<td class="miss">The resume describes a Cortex M4 microkernel with sub microsecond task switching. No corresponding source tree appears anywhere in this scan. The specification and the intent exist; the kernel does not.</td>
+<td class="close">Build it. The concurrency laboratory is the specification in disguise: context switch, priority scheduling, blocking primitives and a timer tick. Then measure and publish the switch latency instead of asserting it.</td>
+</tr><tr>
+<td class="req">Hardware in the loop verification</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../CYCLE/os/PROJECTS/Resources/DUI0553A_cortex_m4_dgug.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Resources</span>/<span class="pseg">DUI0553A_cortex_m4_dgug.pdf</span></a><br><a href="../CYCLE/os/PROJECTS/Phase1_BareMetal/main.c"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Phase1_BareMetal</span>/<span class="pseg">main.c</span></a></td>
+<td class="miss">The debug reference is on disk but no debugger session, no trace and no captured waveform exists.</td>
+<td class="close">Capture a real trace of the scheduler switching, save it as an artefact, and include the captured timings in the portfolio.</td>
+</tr><tr>
+<td class="req">Embedded systems theory</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../O%27Reilly%20-%20Programming%20Embedded%20Systems%20in%20C%20and%20C%2B%2B.pdf"><span class="pseg">O&#x27;Reilly - Programming Embedded Systems in C and C++.pdf</span></a><br><a href="../CYCLE/os/PROJECTS/Reading_Materials"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Reading_Materials</span></a><br><a href="../CYCLE/os/PROJECTS/C"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">C</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Requirements engineering</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../CYCLE/os/PROJECTS/Resources/Embended_Systems_requirements.txt"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Resources</span>/<span class="pseg">Embended_Systems_requirements.txt</span></a><br><a href="../CYCLE/os/PROJECTS/PLAN.md"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">PLAN.md</span></a><br><a href="../CYCLE/os/PROJECTS/DETAILED_PLAN.tex"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">DETAILED_PLAN.tex</span></a></td>
+<td class="miss">A requirements file exists in the embedded resources and a planning set exists in the research project, but neither is traced to an implemented and tested component.</td>
+<td class="close">Build the traceability matrix: requirement, design element, test, result. It is the same artefact the research project needs.</td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Toolchain</h2><span class="band-rule"></span><span class="band-note">what is installed or used, with the path that proves it</span></div>
+<ul class="artifact"><li><span class="kind">tool</span><a href="../CYCLE/os/PROJECTS/Phase1_BareMetal/main.c">CYCLE/os/PROJECTS/Phase1_BareMetal/main.c</a></li><li><span class="kind">tool</span><a href="../CYCLE/os/PROJECTS/Phase1_BareMetal/include/stm32_reg.h">CYCLE/os/PROJECTS/Phase1_BareMetal/include/stm32_reg.h</a></li><li><span class="kind">tool</span><a href="../CYCLE/os/PROJECTS/Resources/dm00104451-cortexm0-programming-manual-for-stm32l0-stm32g0-stm32wl-and-stm32wb-series-stmicroelectronics.pdf">CYCLE/os/PROJECTS/Resources/dm00104451-cortexm0-programming-manual-for-stm32l0-stm32g0-stm32wl-and-stm32wb-series-stmicroelectronics.pdf</a></li><li><span class="kind">tool</span><a href="../CYCLE/os/PROJECTS/Resources/DUI0553A_cortex_m4_dgug.pdf">CYCLE/os/PROJECTS/Resources/DUI0553A_cortex_m4_dgug.pdf</a></li><li><span class="kind">tool</span><a href="../CYCLE/os/Thread/threads.c">CYCLE/os/Thread/threads.c</a></li></ul>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Twelve week progression</h2><span class="band-rule"></span><span class="band-note">every checkpoint names a deliverable</span></div>
+<ol class="ledger"><li><span class="node"></span><span class="wk">Weeks 1 and 2</span><h3>Make phase one actually run</h3><ul><li>Write a linker script and a start-up file for the target.</li><li>Build the image and flash it to the board.</li><li>Capture the reset state of three registers and compare them against the manual.</li></ul><div class="ck"><b>Checkpoint</b> A flashing image, a build command and a register capture with the manual page beside it.</div></li><li><span class="node"></span><span class="wk">Weeks 3 and 4</span><h3>Write the first real driver</h3><ul><li>Choose one peripheral and write its driver from the vendor manual.</li><li>Implement the interrupt handler and its vector table entry.</li><li>Demonstrate the interrupt path end to end with a captured trace.</li></ul><div class="ck"><b>Checkpoint</b> A driver, an interrupt handler and a captured trace artefact.</div></li><li><span class="node"></span><span class="wk">Weeks 5 and 6</span><h3>Build the scheduler</h3><ul><li>Implement a context switch in assembly and a priority based preemptive scheduler in C.</li><li>Add blocking primitives with priority inheritance.</li><li>Measure the context switch latency over a thousand samples.</li></ul><div class="ck"><b>Checkpoint</b> A working scheduler with a measured latency distribution, not an asserted number.</div></li><li><span class="node"></span><span class="wk">Weeks 7 and 8</span><h3>Prove the timing bound</h3><ul><li>Derive the worst case execution time for the critical loop from the source.</li><li>Measure it on hardware across a long run and check for any violation.</li><li>Write the analysis as a short technical note.</li></ul><div class="ck"><b>Checkpoint</b> A derivation and a measurement that agree, with the test rig described.</div></li><li><span class="node"></span><span class="wk">Weeks 9 and 10</span><h3>Apply the safety standard</h3><ul><li>Run a MISRA checker over the driver and the scheduler.</li><li>Triage every finding and justify each deviation in writing.</li><li>Build the requirement to test traceability matrix.</li></ul><div class="ck"><b>Checkpoint</b> A triage table, a deviation list and a traceability matrix.</div></li><li><span class="node"></span><span class="wk">Weeks 11 and 12</span><h3>Publish the embedded record</h3><ul><li>Write the note covering the board, the drivers, the scheduler and the timing analysis.</li><li>Attach the traces and the measurements as artefacts.</li><li>Publish the repository and the waveforms.</li></ul><div class="ck"><b>Checkpoint</b> A published note with the hardware evidence attached.</div></li></ol>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Credential ladder</h2><span class="band-rule"></span><span class="band-note">held at the top, target at the bottom</span></div>
+<table class="matrix" data-ladder="true">
+<thead><tr><th>Credential</th><th>State</th><th>Detail</th><th>Evidence</th></tr></thead>
+<tbody><tr>
+<td class="req rung-held">Cisco Linux Essentials</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>held</span></td>
+<td class="detail">Completed 14 May 2026, certificate id b7598810-5b20-4f1a-8e2d-003126009164. It is a systems credential rather than an embedded one, and it is listed as such.</td>
+<td class="ev"><a href="../../Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf">~/Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf</a></td>
+</tr><tr>
+<td class="req rung-next">ARM accredited embedded course</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>next</span></td>
+<td class="detail">Would formalise the Cortex M work. The vendor manuals and the reference are already on disk.</td>
+<td class="ev"><a href="../CYCLE/os/PROJECTS/Resources/DUI0553A_cortex_m4_dgug.pdf">CYCLE/os/PROJECTS/Resources/DUI0553A_cortex_m4_dgug.pdf</a></td>
+</tr><tr>
+<td class="req rung-target">Functional safety training</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>target</span></td>
+<td class="detail">Would close the safety critical standards gap, which is currently a complete absence.</td>
+<td class="ev"><a href="../CYCLE/os/PROJECTS/Reading_Materials">CYCLE/os/PROJECTS/Reading_Materials</a></td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Interview surface</h2><span class="band-rule"></span><span class="band-note">what an interviewer would actually ask</span></div>
+<dl class="kv"><dt>Q1</dt><dd><strong>Describe the RTOS microkernel you built.</strong><br>I have to be careful here, because the resume says one thing and the disk says another. The resume describes a Cortex M4 microkernel with sub microsecond task switching. What is on disk is the bare metal phase one, the register header, the concurrency laboratory and the specification. The kernel source is not on this machine yet. The plan is to build it from the laboratory, because the laboratory already contains context switching and synchronisation exercises.</dd><dt>Q2</dt><dd><strong>What would a safety critical implementation require that this does not have yet?</strong><br>Requirements traceability from requirement through design to test, a static analysis pass against a safety standard with a written justification for every deviation, and a captured measurement rather than an asserted bound. None of the three exists yet, and all three are in the plan.</dd><dt>Q3</dt><dd><strong>How do you verify a timing requirement?</strong><br>By derivation and measurement agreeing. Derive the worst case path from the source, then measure it on hardware over a long run, and treat any single violation as a failure of the analysis rather than as noise. That is why the plan asks for a latency distribution over a thousand samples instead of a single number.</dd><dt>Q4</dt><dd><strong>Why register level rather than a board support package?</strong><br>Because the register header is the contract with the hardware and reading it teaches what the hardware actually does. A board support package hides exactly the part of the system an embedded engineer is supposed to understand.</dd><dt>Q5</dt><dd><strong>What would you do first with a board and two weeks?</strong><br>Make the existing phase one flash and run. It currently has no linker script and no start-up code, so the fastest progress is getting a verified reset state with the manual page open beside the capture.</dd></dl>
+</section><section class="band">
+<div class="band-head"><h2 class="band-label">Related dossiers</h2><span class="band-rule"></span></div>
+<nav class="related"><a href="career-linux-systems.html"><span class="t">Linux and Systems Engineer</span><span class="d">Understand what the machine actually does, and make its behaviour predictable.</span></a><a href="career-research.html"><span class="t">Research Engineer, AI Safety and Edge Systems</span><span class="d">Turn a hypothesis into a specification, and a specification into something another person can check.</span></a><a href="career-network-engineer.html"><span class="t">Network Engineer</span><span class="d">Build networks that route correctly, fail predictably and can be repaired by someone else at three in the morning.</span></a></nav>
+</section>
+</main>
+<footer class="statusbar" data-shell="statusbar"></footer>
+<script src="data.js"></script>
+<script src="site-index.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmic Trading Developer · Machine Map</title>
+<meta name="description" content="Turn a hypothesis about market behaviour into code that either earns its risk or is switched off. Evidence matrix, readiness meter and a twelve week plan, grounded in the real artefacts on this machine.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>:root { --hue: #b3876a; }</style>
+</head>
+<body data-page="career-quant-trading" data-hue="#b3876a">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"></div>
+<header class="topbar" data-shell="topbar"></header>
+<main class="page" id="main">
+<section class="dossier-head">
+<nav class="crumbline" aria-label="Breadcrumb"><a href="careers.html">Career Atlas</a><span class="sep">/</span><span>Algorithmic Trading Developer</span></nav>
+<h1 class="dossier-title">Algorithmic Trading Developer</h1>
+<p class="dossier-def">Turn a hypothesis about market behaviour into code that either earns its risk or is switched off.</p>
+<div class="dossier-meta">
+<div class="meter" role="img" aria-label="Readiness: 5 of 11 requirements met, 1 partial, 5 gap">
+<div class="gauge-wrap">
+<svg class="gauge-arc" viewBox="0 0 120 62" aria-hidden="true">
+<path class="gauge-bg" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56"/>
+<path class="gauge-met" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:45.45 54.55;stroke-dashoffset:0"/>
+<path class="gauge-part" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:9.09 90.91;stroke-dashoffset:-45.45"/>
+<path class="gauge-gap" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:45.45 54.55;stroke-dashoffset:-54.55"/>
+</svg>
+<div class="gauge-value"><b>5</b><span>of 11 met</span></div>
+</div>
+<div class="meter-side">
+<div class="meter-track"><i class="m-met" style="width:45.5%"></i><i class="m-part" style="width:9.1%"></i><i class="m-gap" style="width:45.5%"></i></div>
+<div class="meter-legend"><span class="g"><b>5</b> met</span><span class="g"><b>1</b> partial</span><span class="g"><b>5</b> gap</span></div>
+</div>
+</div>
+<div class="cell"><span class="v">11</span><span class="k">requirements</span></div>
+<div class="cell"><span class="v">Projects</span><span class="k">hue source</span></div>
+</div>
+</section><section class="band scroll-rise"><div class="two-col"><div><div class="prose"><p>Algorithmic trading is an engineering discipline with an adversarial environment. The code must be correct, the hypothesis must be testable, and the risk accounting has to be right before the strategy matters. Most published retail strategies fail for the third reason: they are profitable in backtest and unprofitable live because the backtest never modelled spread, slippage or the size of the position.</p><p>There is a substantial body of work on this machine. The MetaTrader project holds twenty three expert advisors, seventeen indicators, eleven scripts, a manifest of thirty five kilobytes, four hundred and sixty five include headers, and a twelve agent research system with its own claims ledger. The research directory holds seven dated lessons written on the thirteenth of November 2026. The trading directory holds eight expert advisors in the source form, including an order block implementation of twenty five kilobytes. What is missing is equally important: there is no backtest result, no performance report and no broker statement anywhere on disk.</p></div><div class="statekey">
+<h3 class="micro">Reading the states</h3>
+<ul>
+<li><span class="g met"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span><b>met</b><span>the artefact named in the row exists on disk</span></li>
+<li><span class="g part"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span><b>partial</b><span>part of it exists; the row names what is missing</span></li>
+<li><span class="g gap"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>gap</b><span>the evidence is absent; the row names how to close it</span></li>
+</ul>
+</div></div><div><div class="prose"><h3>The work on this machine</h3><ul class="ticks"><li><span>Write the guardrails before the strategy. The research lesson on expert advisor guardrails is dated and explicit, and the execution panel lesson shows the same discipline applied to the order path.</span></li><li><span>Keep a manifest. The thirty five kilobyte manifest file is the inventory of the system, and maintaining an inventory that large is what makes a codebase of this size navigable.</span></li><li><span>Version the research, not only the code. The seven dated lesson files are a research log, which is the difference between a system and a pile of strategies.</span></li><li><span>Work from a hypothesis, not from an indicator. The divergence and order block implementations have a stated market premise; an indicator without a premise cannot be tested.</span></li><li><span>Check the execution path first. The execution panel lesson suggests the order surface was treated as its own component, which is where retail systems usually fail.</span></li></ul></div></div></div></section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Requirements and evidence</h2><span class="band-rule"></span><span class="band-note">11 rows, computed readiness 5 met / 1 partial / 5 gap</span></div>
+<table class="matrix" data-ledger="true">
+<thead><tr><th>Requirement</th><th>State</th><th>Evidence</th><th>What is missing</th><th>How to close it</th></tr></thead>
+<tbody><tr>
+<td class="req">Expert advisor library</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../../MQL5/mql5/Experts"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">mql5</span>/<span class="pseg">Experts</span></a><br><a href="../../MQL5/mql5/Indicators"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">mql5</span>/<span class="pseg">Indicators</span></a><br><a href="../../MQL5/mql5/Scripts"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">mql5</span>/<span class="pseg">Scripts</span></a><br><a href="../../MQL5/mql5/Include"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">mql5</span>/<span class="pseg">Include</span></a><br><a href="../../MQL5/mql5/MANIFEST.md"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">mql5</span>/<span class="pseg">MANIFEST.md</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Strategy source code</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../TRADING/OrderBlock.mq5"><span class="pseg">TRADING</span>/<span class="pseg">OrderBlock.mq5</span></a><br><a href="../TRADING/Manual-Trading.mq5"><span class="pseg">TRADING</span>/<span class="pseg">Manual-Trading.mq5</span></a><br><a href="../TRADING/FractalMA.mq5"><span class="pseg">TRADING</span>/<span class="pseg">FractalMA.mq5</span></a><br><a href="../TRADING/Matrics.mq5"><span class="pseg">TRADING</span>/<span class="pseg">Matrics.mq5</span></a><br><a href="../TRADING/FalseBreaks.mq5"><span class="pseg">TRADING</span>/<span class="pseg">FalseBreaks.mq5</span></a><br><a href="../../MQL5/research"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">research</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">System documentation and manifest</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../../MQL5/mql5/MANIFEST.md"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">mql5</span>/<span class="pseg">MANIFEST.md</span></a><br><a href="../../MQL5/docs/learning-plan.md"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">docs</span>/<span class="pseg">learning-plan.md</span></a><br><a href="../../MQL5/docs/STATUS.md"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">docs</span>/<span class="pseg">STATUS.md</span></a><br><a href="../../MQL5/docs/research-dashboard.md"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">docs</span>/<span class="pseg">research-dashboard.md</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Dated research log</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../../MQL5/research"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">research</span></a><br><a href="../../MQL5/docs/lessons"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">docs</span>/<span class="pseg">lessons</span></a><br><a href="../../MQL5/research/2026-11-13-lesson-4-ea-guardrails-eurusd.md"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">research</span>/<span class="pseg">2026-11-13-lesson-4-ea-guardrails-eurusd.md</span></a><br><a href="../../MQL5/research/2026-11-13-lesson-6-execution-panel.md"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">research</span>/<span class="pseg">2026-11-13-lesson-6-execution-panel.md</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Agent assisted research workflow</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../../MQL5/agents"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">agents</span></a><br><a href="../../MQL5-AI"><span class="pseg">~</span>/<span class="pseg">MQL5-AI</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Statistical foundations</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-practicals.ipynb"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">lessons</span>/<span class="pseg">ml-practicals.ipynb</span></a><br><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/linear-regression-example.py"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">linear-regression-example.py</span></a><br><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/Naive-bayes"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Naive-bayes</span></a><br><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/Logistic%20Regression"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Logistic Regression</span></a></td>
+<td class="miss">The machine learning course supplies regression and classification with a reproducible protocol, but there is no time series treatment, no stationarity analysis and no walk forward evaluation anywhere.</td>
+<td class="close">Work through the time series material on stationarity, autocorrelation and the bias of overlapping windows, then apply it to one strategy&#x27;s returns.</td>
+</tr><tr>
+<td class="req">Backtesting with realistic costs</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../TRADING/OrderBlock.mq5"><span class="pseg">TRADING</span>/<span class="pseg">OrderBlock.mq5</span></a><br><a href="../../MQL5/research/2026-11-13-lesson-4-ea-guardrails-eurusd.md"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">research</span>/<span class="pseg">2026-11-13-lesson-4-ea-guardrails-eurusd.md</span></a></td>
+<td class="miss">No backtest report, no equity curve and no cost model exists on this machine. The guardrails lesson implies awareness of spread, but there is no measurement to show it.</td>
+<td class="close">Produce a backtest report for one strategy with spread, commission and slippage modelled explicitly, and publish the equity curve with the drawdown.</td>
+</tr><tr>
+<td class="req">Risk and performance metrics</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../TRADING/Matrics.mq5"><span class="pseg">TRADING</span>/<span class="pseg">Matrics.mq5</span></a></td>
+<td class="miss">A metrics module is written, but no output from it exists. There is no Sharpe ratio, no maximum drawdown, no win rate distribution and no profit factor anywhere.</td>
+<td class="close">Run the metrics module over a backtest and publish the full statistics, including the ones that are unflattering.</td>
+</tr><tr>
+<td class="req">Out of sample and walk forward validation</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><span class="muted">no artefact on this machine</span></td>
+<td class="miss">There is no evidence of any validation that separates training from evaluation data. Every published retail result on this machine would be in sample.</td>
+<td class="close">Split the history into an in sample and an out of sample window, optimise only on the first, and report the degradation on the second.</td>
+</tr><tr>
+<td class="req">Live execution and broker integration</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><span class="muted">no artefact on this machine</span></td>
+<td class="miss">No broker account, no statement, no live equity curve and no fill record exists. Nothing on this machine has traded with money.</td>
+<td class="close">Run a demo account for a fixed period and publish the fill record and the realised slippage against the modelled slippage.</td>
+</tr><tr>
+<td class="req">Portfolio risk and capital allocation</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><span class="muted">no artefact on this machine</span></td>
+<td class="miss">No position sizing logic, no portfolio level exposure limit and no correlation analysis between strategies.</td>
+<td class="close">Implement a fixed fractional position sizer with a portfolio level exposure cap, then demonstrate it during a simulated drawdown.</td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Toolchain</h2><span class="band-rule"></span><span class="band-note">what is installed or used, with the path that proves it</span></div>
+<ul class="artifact"><li><span class="kind">tool</span><a href="../../MQL5/mql5/Experts">~/MQL5/mql5/Experts</a></li><li><span class="kind">tool</span><a href="../../MQL5/mql5/MANIFEST.md">~/MQL5/mql5/MANIFEST.md</a></li><li><span class="kind">tool</span><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-practicals.ipynb">CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-practicals.ipynb</a></li><li><span class="kind">tool</span><a href="../../MQL5/agents">~/MQL5/agents</a></li></ul>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Twelve week progression</h2><span class="band-rule"></span><span class="band-note">every checkpoint names a deliverable</span></div>
+<ol class="ledger"><li><span class="node"></span><span class="wk">Weeks 1 and 2</span><h3>Pick one strategy and freeze its hypothesis</h3><ul><li>Choose the strategy with the clearest stated premise and write that premise in one sentence.</li><li>State what would falsify it and what the expected effect size is.</li><li>Do not change the code during these two weeks.</li></ul><div class="ck"><b>Checkpoint</b> A one page hypothesis document, dated and versioned.</div></li><li><span class="node"></span><span class="wk">Weeks 3 and 4</span><h3>Build the backtest with honest costs</h3><ul><li>Model spread, commission and slippage explicitly in the tester.</li><li>Run the strategy over at least five years of history.</li><li>Publish the equity curve and the drawdown, including the worst period.</li></ul><div class="ck"><b>Checkpoint</b> A backtest report with a cost model and a published equity curve.</div></li><li><span class="node"></span><span class="wk">Weeks 5 and 6</span><h3>Separate training from evaluation</h3><ul><li>Define an in sample window and an out of sample window before running anything.</li><li>Optimise only on the in sample window.</li><li>Report the degradation on the out of sample window without adjusting anything.</li></ul><div class="ck"><b>Checkpoint</b> A two window result table showing the degradation honestly.</div></li><li><span class="node"></span><span class="wk">Weeks 7 and 8</span><h3>Compute the risk statistics</h3><ul><li>Run the metrics module over the out of sample results.</li><li>Publish Sharpe, maximum drawdown, profit factor, win rate and the tail ratio.</li><li>State plainly whether the result clears a stated threshold.</li></ul><div class="ck"><b>Checkpoint</b> A published statistics table and a stated verdict.</div></li><li><span class="node"></span><span class="wk">Weeks 9 and 10</span><h3>Add position sizing and an exposure cap</h3><ul><li>Implement fixed fractional position sizing.</li><li>Add a portfolio level exposure cap and a per instrument cap.</li><li>Simulate a historical drawdown through the sizing logic.</li></ul><div class="ck"><b>Checkpoint</b> A sizing module and a simulated drawdown with the equity curve.</div></li><li><span class="node"></span><span class="wk">Weeks 11 and 12</span><h3>Run a demo account and publish the record</h3><ul><li>Deploy to a demo account with the guardrails enabled.</li><li>Record every fill for a fixed period.</li><li>Compare realised slippage against the modelled slippage and publish the difference.</li></ul><div class="ck"><b>Checkpoint</b> A fill record, a realised slippage measurement and a published write up.</div></li></ol>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Credential ladder</h2><span class="band-rule"></span><span class="band-note">held at the top, target at the bottom</span></div>
+<table class="matrix" data-ladder="true">
+<thead><tr><th>Credential</th><th>State</th><th>Detail</th><th>Evidence</th></tr></thead>
+<tbody><tr>
+<td class="req rung-coursework">MQL5 development library</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>coursework</span></td>
+<td class="detail">Evidenced by the artefact itself: twenty three expert advisors, seventeen indicators, eleven scripts, four hundred and sixty five include headers and a thirty five kilobyte manifest. This is a body of work, not a certificate, so the ladder records it as material.</td>
+<td class="ev"><a href="../../MQL5/mql5/MANIFEST.md">~/MQL5/mql5/MANIFEST.md</a></td>
+</tr><tr>
+<td class="req rung-next">Quantitative trading fundamentals</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>next</span></td>
+<td class="detail">The statistical side is the genuine gap. The time series treatment and walk forward validation are what the current work lacks.</td>
+<td class="ev"><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-practicals.ipynb">CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-practicals.ipynb</a></td>
+</tr><tr>
+<td class="req rung-target">Certified Financial Trading professional</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>target</span></td>
+<td class="detail">Would add an external standard to work that is currently self certified by its own artefacts.</td>
+<td class="ev"><a href="../../MQL5/docs/learning-plan.md">~/MQL5/docs/learning-plan.md</a></td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Interview surface</h2><span class="band-rule"></span><span class="band-note">what an interviewer would actually ask</span></div>
+<dl class="kv"><dt>Q1</dt><dd><strong>How do you know a strategy works?</strong><br>I do not yet, and the dossier is explicit about that. The system on this machine has twenty three expert advisors, a dated research log and a large manifest, but no backtest report with costs and no out of sample split. The first block of the plan freezes one hypothesis and the second produces an honest costed backtest.</dd><dt>Q2</dt><dd><strong>Why does an out of sample split matter so much?</strong><br>Because the in sample result is a measure of how well you fitted the past, not of how the strategy will behave. With enough degrees of freedom, an in sample result can be produced by almost any strategy. The degradation between the two windows is the only number that means anything.</dd><dt>Q3</dt><dd><strong>What are the guardrails in your expert advisors?</strong><br>They are written as a dated research lesson, which is the right form for a rule that must not be forgotten. The execution path has its own treatment in a separate lesson, which suggests the order surface was treated as its own component rather than part of the strategy logic.</dd><dt>Q4</dt><dd><strong>How do you handle the difference between a backtest and live trading?</strong><br>By assuming the backtest is wrong about costs and proving it. The first backtest has to model spread, commission and slippage explicitly, and then a demo account has to measure realised slippage against the modelled figure. The comparison is the deliverable.</dd><dt>Q5</dt><dd><strong>What is the agent system in the project for?</strong><br>A twelve role research pipeline with a claims ledger and separate auditor, tester and reference roles. Its purpose is to keep the research traceable: the claims file records what was asserted and the auditor role exists to check those claims against the artefacts.</dd></dl>
+</section><section class="band">
+<div class="band-head"><h2 class="band-label">Related dossiers</h2><span class="band-rule"></span></div>
+<nav class="related"><a href="career-data.html"><span class="t">Data Analyst and SQL Engineer</span><span class="d">Extract a defensible answer from a database, and be able to defend the query.</span></a><a href="career-ai-ml.html"><span class="t">AI and Machine Learning Engineer</span><span class="d">Build, evaluate and ship models that hold up on data nobody curated.</span></a><a href="career-backend.html"><span class="t">Backend and Software Engineer</span><span class="d">Build services that hold their invariants under concurrency, and prove the behaviour with tests.</span></a></nav>
+</section>
+</main>
+<footer class="statusbar" data-shell="statusbar"></footer>
+<script src="data.js"></script>
+<script src="site-index.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

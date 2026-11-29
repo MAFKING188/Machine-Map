@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Editor / OS
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Local runtime outputs (generated, not published)
+site-index.js
+

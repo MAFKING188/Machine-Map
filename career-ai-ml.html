@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and Machine Learning Engineer · Machine Map</title>
+<meta name="description" content="Build, evaluate and ship models that hold up on data nobody curated. Evidence matrix, readiness meter and a twelve week plan, grounded in the real artefacts on this machine.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>:root { --hue: #b9796a; }</style>
+</head>
+<body data-page="career-ai-ml" data-hue="#b9796a">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"></div>
+<header class="topbar" data-shell="topbar"></header>
+<main class="page" id="main">
+<section class="dossier-head">
+<nav class="crumbline" aria-label="Breadcrumb"><a href="careers.html">Career Atlas</a><span class="sep">/</span><span>AI and Machine Learning Engineer</span></nav>
+<h1 class="dossier-title">AI and Machine Learning Engineer</h1>
+<p class="dossier-def">Build, evaluate and ship models that hold up on data nobody curated.</p>
+<div class="dossier-meta">
+<div class="meter" role="img" aria-label="Readiness: 4 of 12 requirements met, 5 partial, 3 gap">
+<div class="gauge-wrap">
+<svg class="gauge-arc" viewBox="0 0 120 62" aria-hidden="true">
+<path class="gauge-bg" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56"/>
+<path class="gauge-met" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:33.33 66.67;stroke-dashoffset:0"/>
+<path class="gauge-part" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:41.67 58.33;stroke-dashoffset:-33.33"/>
+<path class="gauge-gap" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:25.00 75.00;stroke-dashoffset:-75.00"/>
+</svg>
+<div class="gauge-value"><b>4</b><span>of 12 met</span></div>
+</div>
+<div class="meter-side">
+<div class="meter-track"><i class="m-met" style="width:33.3%"></i><i class="m-part" style="width:41.7%"></i><i class="m-gap" style="width:25.0%"></i></div>
+<div class="meter-legend"><span class="g"><b>4</b> met</span><span class="g"><b>5</b> partial</span><span class="g"><b>3</b> gap</span></div>
+</div>
+</div>
+<div class="cell"><span class="v">12</span><span class="k">requirements</span></div>
+<div class="cell"><span class="v">Ai Ml</span><span class="k">hue source</span></div>
+</div>
+</section><section class="band scroll-rise"><div class="two-col"><div><div class="prose"><p>A machine learning engineer is judged on one thing: whether the model survives contact with reality. That means a clean evaluation protocol, a reproducible pipeline, and an honest account of where the model fails. The work is less about fitting a curve and more about designing the experiment that proves the curve is worth trusting.</p><p>This dossier is built from what is actually on disk. The machine learning course is a 33 page document that was written, executed and checked; the practicals notebook runs end to end; the OpenVINO lab tree carries a real inference stack with a Dockerfile and a Jenkins pipeline. What is missing is equally documented: nothing here has ever been deployed to a service that other people depend on.</p></div><div class="statekey">
+<h3 class="micro">Reading the states</h3>
+<ul>
+<li><span class="g met"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span><b>met</b><span>the artefact named in the row exists on disk</span></li>
+<li><span class="g part"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span><b>partial</b><span>part of it exists; the row names what is missing</span></li>
+<li><span class="g gap"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>gap</b><span>the evidence is absent; the row names how to close it</span></li>
+</ul>
+</div></div><div><div class="prose"><h3>The work on this machine</h3><ul class="ticks"><li><span>Reproduce a published result end to end and publish the run, not the claim. The practicals notebook on this machine does exactly this: scikit-learn at a fixed random seed, with every published number regenerated from an actual run.</span></li><li><span>Design the evaluation before the model. <code>ml-practicals-key.md</code> records the expected output for every practical so a regression is visible rather than arguable.</span></li><li><span>Port a model to an inference runtime. The OpenVINO lab tree holds 155 notebooks and a container recipe, which is the shape of an edge deployment even if the deployment itself has not happened.</span></li><li><span>Build retrieval and agent surfaces around a language model. The LANGCHAIN directory holds an assistant, a chatbot manager, a text to SQL bridge, a voice listener and a SQL schema, all written against a real database file.</span></li><li><span>Keep the training loop observable. The Java deep learning tree under <code>LLM&#x27;s AVAJ</code> separates the data loader, the evaluation pass, the training listener and the model config into distinct classes, which is the correct separation.</span></li><li><span>Keep the mathematical side honest. The reference sheet and the course walk through the derivations rather than importing a black box.</span></li></ul></div></div></div></section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Requirements and evidence</h2><span class="band-rule"></span><span class="band-note">12 rows, computed readiness 4 met / 5 partial / 3 gap</span></div>
+<table class="matrix" data-ledger="true">
+<thead><tr><th>Requirement</th><th>State</th><th>Evidence</th><th>What is missing</th><th>How to close it</th></tr></thead>
+<tbody><tr>
+<td class="req">Supervised learning from first principles</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-course.html"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">lessons</span>/<span class="pseg">ml-course.html</span></a><br><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-practicals.html"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">lessons</span>/<span class="pseg">ml-practicals.html</span></a><br><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/linear-regression-example.py"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">linear-regression-example.py</span></a><br><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/Naive-bayes"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Naive-bayes</span></a><br><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/Logistic%20Regression"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">Logistic Regression</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Reproducible evaluation with fixed seeds</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-practicals.ipynb"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">lessons</span>/<span class="pseg">ml-practicals.ipynb</span></a><br><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/reference/ml-practicals-key.md"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">reference</span>/<span class="pseg">ml-practicals-key.md</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Python scientific stack</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/reference/python-for-ml-cheatsheet.html"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">reference</span>/<span class="pseg">python-for-ml-cheatsheet.html</span></a><br><a href="../PYTHON/O%27REILLY_ML_PYTHON_COOKBOOK.pdf"><span class="pseg">PYTHON</span>/<span class="pseg">O&#x27;REILLY_ML_PYTHON_COOKBOOK.pdf</span></a><br><a href="../PYTHON/Machine%20learning.pdf"><span class="pseg">PYTHON</span>/<span class="pseg">Machine learning.pdf</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Model deployment to an inference runtime</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../OPENVINO-LABS/openvino_notebooks"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span></a><br><a href="../OPENVINO-LABS/OpenVINO_Quick_Start_Guide.pdf"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">OpenVINO_Quick_Start_Guide.pdf</span></a><br><a href="../OPENVINO-LABS/openvino_notebooks/Dockerfile"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span>/<span class="pseg">Dockerfile</span></a><br><a href="../OPENVINO-LABS/openvino_notebooks/Jenkinsfile"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span>/<span class="pseg">Jenkinsfile</span></a></td>
+<td class="miss">No model has actually been converted and served. The container and pipeline recipe exist; the deployed service does not.</td>
+<td class="close">Convert one trained model with the OpenVINO Model Optimizer, serve it behind a small HTTP endpoint, and record the latency and accuracy in the same document as the training curve.</td>
+</tr><tr>
+<td class="req">Retrieval augmented generation and agents</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../../LANGCHAIN/assistant_ai.py"><span class="pseg">~</span>/<span class="pseg">LANGCHAIN</span>/<span class="pseg">assistant_ai.py</span></a><br><a href="../../LANGCHAIN/chatbot_manager.py"><span class="pseg">~</span>/<span class="pseg">LANGCHAIN</span>/<span class="pseg">chatbot_manager.py</span></a><br><a href="../../LANGCHAIN/SQL_AI.py"><span class="pseg">~</span>/<span class="pseg">LANGCHAIN</span>/<span class="pseg">SQL_AI.py</span></a><br><a href="../../LANGCHAIN/chabot_db.sql"><span class="pseg">~</span>/<span class="pseg">LANGCHAIN</span>/<span class="pseg">chabot_db.sql</span></a><br><a href="../PYTHON/RAG.pdf"><span class="pseg">PYTHON</span>/<span class="pseg">RAG.pdf</span></a></td>
+<td class="miss">The applications exist as scripts with no evaluation harness and no guardrails against hallucinated SQL.</td>
+<td class="close">Wrap the text to SQL bridge in an execution sandbox, add a fixed question set with expected result shapes, and record accuracy per question.</td>
+</tr><tr>
+<td class="req">Speech and audio modelling</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../../DeepSpeech"><span class="pseg">~</span>/<span class="pseg">DeepSpeech</span></a><br><a href="../../DeepSpeech/DeepSpeech.py"><span class="pseg">~</span>/<span class="pseg">DeepSpeech</span>/<span class="pseg">DeepSpeech.py</span></a><br><a href="../../DeepSpeech/Makefile"><span class="pseg">~</span>/<span class="pseg">DeepSpeech</span>/<span class="pseg">Makefile</span></a><br><a href="../../LANGCHAIN/audio_listener.py"><span class="pseg">~</span>/<span class="pseg">LANGCHAIN</span>/<span class="pseg">audio_listener.py</span></a></td>
+<td class="miss">The Mozilla DeepSpeech repository is vendored with its build files, but there is no trained checkpoint and no recorded transcription accuracy.</td>
+<td class="close">Train or fine tune on a small public corpus, transcribe a fixed 30 minute set, and publish the word error rate against the baseline.</td>
+</tr><tr>
+<td class="req">Deep learning in a compiled language</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../LLM%27s%20AVAJ/Cifar10Example.java"><span class="pseg">LLM&#x27;s AVAJ</span>/<span class="pseg">Cifar10Example.java</span></a><br><a href="../LLM%27s%20AVAJ/DataLoader.java"><span class="pseg">LLM&#x27;s AVAJ</span>/<span class="pseg">DataLoader.java</span></a><br><a href="../LLM%27s%20AVAJ/Evaluation.java"><span class="pseg">LLM&#x27;s AVAJ</span>/<span class="pseg">Evaluation.java</span></a><br><a href="../LLM%27s%20AVAJ/TrainingListener.java"><span class="pseg">LLM&#x27;s AVAJ</span>/<span class="pseg">TrainingListener.java</span></a><br><a href="../LLM%27s%20AVAJ/ModelConfig.java"><span class="pseg">LLM&#x27;s AVAJ</span>/<span class="pseg">ModelConfig.java</span></a><br><a href="../LLM%27s%20AVAJ/roadmap.txt"><span class="pseg">LLM&#x27;s AVAJ</span>/<span class="pseg">roadmap.txt</span></a></td>
+<td class="miss">The Java training pipeline exists as a skeleton with an explicit roadmap, not as a trained model.</td>
+<td class="close">Complete the roadmap as written, train on CIFAR-10, and report test accuracy against the published baseline for the same architecture.</td>
+</tr><tr>
+<td class="req">MLOps: continuous integration for models</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../OPENVINO-LABS/openvino_notebooks/.ci"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span>/<span class="pseg">.ci</span></a><br><a href="../OPENVINO-LABS/openvino_notebooks/Jenkinsfile"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span>/<span class="pseg">Jenkinsfile</span></a></td>
+<td class="miss">No CI job trains a model, no model registry exists, and no pipeline promotes a candidate on a metric gate.</td>
+<td class="close">Add one Jenkins job that retrains on a schedule, runs the practicals as a regression suite, and publishes the artefact only when the fixed-seed results match the recorded expectations.</td>
+</tr><tr>
+<td class="req">GPU and accelerated training</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><span class="muted">no artefact on this machine</span></td>
+<td class="miss">Nothing on disk uses CUDA, ROCm or any accelerator. Every run recorded here is CPU only.</td>
+<td class="close">Profile one training job with and without an accelerator and publish the wall clock difference, so the claim is a measurement rather than an expectation.</td>
+</tr><tr>
+<td class="req">Production machine learning at scale</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><span class="muted">no artefact on this machine</span></td>
+<td class="miss">No model serves traffic. There is no feature store, no shadow deployment, no drift monitoring, no rollback path.</td>
+<td class="close">Ship one model behind a feature flag with a shadow traffic mode, a drift alarm, and a documented rollback, then measure it for a month.</td>
+</tr><tr>
+<td class="req">Data structures and algorithmic foundations</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../DATACAMP/DATASTRUCTURES/module2"><span class="pseg">DATACAMP</span>/<span class="pseg">DATASTRUCTURES</span>/<span class="pseg">module2</span></a><br><a href="../DATACAMP/DATASTRUCTURES/module3"><span class="pseg">DATACAMP</span>/<span class="pseg">DATASTRUCTURES</span>/<span class="pseg">module3</span></a><br><a href="../DATACAMP/DATASTRUCTURES/module4"><span class="pseg">DATACAMP</span>/<span class="pseg">DATASTRUCTURES</span>/<span class="pseg">module4</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Applied AI engineering framing</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../PYTHON/AI_Engineering.pdf"><span class="pseg">PYTHON</span>/<span class="pseg">AI_Engineering.pdf</span></a><br><a href="../PYTHON/Agents%20Intelligents%20%26%20Syst%C3%A8mes%20Autonomes%20%5B0.5cm%5D%20fstmblue0.752pt%20%5B0.5cm%5D%20Introduction%20%5B0.3cm%5D%20Concepts%20Fondamentaux%20et%20Contexte%20-%20S%C3%A9ance%201%20-%20Parties%201.1%20et%201.2%20%284%20heures%29.pdf"><span class="pseg">PYTHON</span>/<span class="pseg">Agents Intelligents &amp; Systèmes Autonomes [0.5cm] fstmblue0.752pt [0.5cm] Introduction [0.3cm] Concepts Fondamentaux et Contexte - Séance 1 - Parties 1.1 et 1.2 (4 heures).pdf</span></a><br><a href="../CYCLE/S3/MACHINE-LEARNING/Hands-On%20Machine%20Learning%20with%20Scikit-Learn%20and%20PyTorch%20Concepts%2C%20Tools%2C%20and%20Techniques%20to%20Build%20Intelligent%20Systems%20%28Aur%C3%A9lien%20G%C3%A9ron%29%20%28Z-Library%29.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">S3</span>/<span class="pseg">MACHINE-LEARNING</span>/<span class="pseg">Hands-On Machine Learning with Scikit-Learn and PyTorch Concepts, Tools, and Techniques to Build Intelligent Systems (Aurélien Géron) (Z-Library).pdf</span></a></td>
+<td class="miss">The framing is studied and applied across three separate projects, but it has not been applied to a business with a paying user.</td>
+<td class="close">Pick one internal process at the university or the association and automate it end to end, then measure the hours returned.</td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Toolchain</h2><span class="band-rule"></span><span class="band-note">what is installed or used, with the path that proves it</span></div>
+<ul class="artifact"><li><span class="kind">tool</span><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-practicals.ipynb">CYCLE/S3/MACHINE-LEARNING/PROJECTS/lessons/ml-practicals.ipynb</a></li><li><span class="kind">tool</span><a href="../CYCLE/S3/MACHINE-LEARNING/PROJECTS/reference/python-for-ml-cheatsheet.html">CYCLE/S3/MACHINE-LEARNING/PROJECTS/reference/python-for-ml-cheatsheet.html</a></li><li><span class="kind">tool</span><a href="../OPENVINO-LABS/OpenVINO_Quick_Start_Guide.pdf">OPENVINO-LABS/OpenVINO_Quick_Start_Guide.pdf</a></li><li><span class="kind">tool</span><a href="../../LANGCHAIN/assistant_ai.py">~/LANGCHAIN/assistant_ai.py</a></li><li><span class="kind">tool</span><a href="../CYCLE/S3/MACHINE-LEARNING/Hands-On%20Machine%20Learning%20with%20Scikit-Learn%20and%20PyTorch%20Concepts%2C%20Tools%2C%20and%20Techniques%20to%20Build%20Intelligent%20Systems%20%28Aur%C3%A9lien%20G%C3%A9ron%29%20%28Z-Library%29.pdf">CYCLE/S3/MACHINE-LEARNING/Hands-On Machine Learning with Scikit-Learn and PyTorch Concepts, Tools, and Techniques to Build Intelligent Systems (Aurélien Géron) (Z-Library).pdf</a></li><li><span class="kind">tool</span><a href="../../Downloads/certificate.pdf">~/Downloads/certificate.pdf</a></li><li><span class="kind">tool</span><a href="../OPENVINO-LABS/openvino_notebooks/Dockerfile">OPENVINO-LABS/openvino_notebooks/Dockerfile</a></li></ul>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Twelve week progression</h2><span class="band-rule"></span><span class="band-note">every checkpoint names a deliverable</span></div>
+<ol class="ledger"><li><span class="node"></span><span class="wk">Weeks 1 and 2</span><h3>Close the reproducibility loop</h3><ul><li>Re-run every practical in <code>ml-practicals.ipynb</code> from a clean environment and confirm each number matches <code>ml-practicals-key.md</code>.</li><li>Write a single script that runs the whole suite and prints a pass or fail line per practical.</li><li>Pin the environment in a lock file so a future run is byte identical.</li></ul><div class="ck"><b>Checkpoint</b> A <code>run_all.sh</code> that exits non zero on any mismatch, plus a dated results file.</div></li><li><span class="node"></span><span class="wk">Weeks 3 and 4</span><h3>Convert and serve one model</h3><ul><li>Take the logistic regression model from the practicals and convert it with the OpenVINO Model Optimizer.</li><li>Write a small FastAPI or Flask service that loads the compiled artefact and returns a prediction.</li><li>Measure p50 and p95 latency over a thousand requests.</li></ul><div class="ck"><b>Checkpoint</b> A running service, a compiled artefact on disk, and a latency table in the course document.</div></li><li><span class="node"></span><span class="wk">Weeks 5 and 6</span><h3>Harden the language model surface</h3><ul><li>Take the text to SQL bridge in <code>SQL_AI.py</code> and constrain it to a read only connection against the <code>chabot_db.sql</code> schema.</li><li>Write thirty fixed questions with the expected result shape, and score the assistant against them.</li><li>Add a refusal path for any query the schema cannot answer.</li></ul><div class="ck"><b>Checkpoint</b> A scored evaluation file and a documented refusal rule.</div></li><li><span class="node"></span><span class="wk">Weeks 7 and 8</span><h3>Build the model CI job</h3><ul><li>Add a Jenkins job that retrains the model on every commit to the notebooks directory.</li><li>Run the practicals as a regression gate, blocking the build when a fixed seed result changes.</li><li>Publish the artefact to a versioned directory rather than overwriting it.</li></ul><div class="ck"><b>Checkpoint</b> A CI run visible in the Jenkins interface with a failing case demonstrated deliberately.</div></li><li><span class="node"></span><span class="wk">Weeks 9 and 10</span><h3>Ship a shadow deployment</h3><ul><li>Deploy the model behind a feature flag with the previous heuristic still serving traffic.</li><li>Log inputs, outputs and confidence so a disagreement can be reviewed.</li><li>Add an alarm on input distribution drift.</li></ul><div class="ck"><b>Checkpoint</b> Two weeks of disagreement logs and a written decision on whether to promote.</div></li><li><span class="node"></span><span class="wk">Weeks 11 and 12</span><h3>Write the engineering note</h3><ul><li>Document the model, the evaluation protocol, the failure cases and the cost of serving it.</li><li>Present the result as a technical note with the numbers and the negative results.</li><li>Publish it alongside the code so the work is legible without a meeting.</li></ul><div class="ck"><b>Checkpoint</b> A published engineering note and a repository that a stranger can run.</div></li></ol>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Credential ladder</h2><span class="band-rule"></span><span class="band-note">held at the top, target at the bottom</span></div>
+<table class="matrix" data-ladder="true">
+<thead><tr><th>Credential</th><th>State</th><th>Detail</th><th>Evidence</th></tr></thead>
+<tbody><tr>
+<td class="req rung-held">MathWorks MATLAB Onramp</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>held</span></td>
+<td class="detail">100 percent of the self paced course, completed 8 September 2023.</td>
+<td class="ev"><a href="../../Downloads/certificate.pdf">~/Downloads/certificate.pdf</a></td>
+</tr><tr>
+<td class="req rung-next">Machine Learning with scikit-learn and PyTorch</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>next</span></td>
+<td class="detail">The course material is on disk as a full copy of Hands-On Machine Learning. The structured Coursera or Udemy certificate is not present.</td>
+<td class="ev"><a href="../CYCLE/S3/MACHINE-LEARNING/Hands-On%20Machine%20Learning%20with%20Scikit-Learn%20and%20PyTorch%20Concepts%2C%20Tools%2C%20and%20Techniques%20to%20Build%20Intelligent%20Systems%20%28Aur%C3%A9lien%20G%C3%A9ron%29%20%28Z-Library%29.pdf">CYCLE/S3/MACHINE-LEARNING/Hands-On Machine Learning with Scikit-Learn and PyTorch Concepts, Tools, and Techniques to Build Intelligent Systems (Aurélien Géron) (Z-Library).pdf</a></td>
+</tr><tr>
+<td class="req rung-target">Deep Learning Specialization</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>target</span></td>
+<td class="detail">The Java training tree already carries a roadmap written for this course. Register, then align the Java tree to the assignments.</td>
+<td class="ev"><a href="../LLM%27s%20AVAJ/roadmap.txt">LLM&#x27;s AVAJ/roadmap.txt</a></td>
+</tr><tr>
+<td class="req rung-target">OpenVINO certification track</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>target</span></td>
+<td class="detail">The inference stack is already vendored. The Intel certification would formalise what the lab tree already teaches.</td>
+<td class="ev"><a href="../OPENVINO-LABS/OpenVINO_Quick_Start_Guide.pdf">OPENVINO-LABS/OpenVINO_Quick_Start_Guide.pdf</a></td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Interview surface</h2><span class="band-rule"></span><span class="band-note">what an interviewer would actually ask</span></div>
+<dl class="kv"><dt>Q1</dt><dd><strong>How do you know your model is better than the baseline?</strong><br>The practicals pin a random seed and record the expected output for every exercise in `ml-practicals-key.md`. The comparison is against a recorded run, not against an intention, and the notebook is executed end to end so a broken environment is a visible failure.</dd><dt>Q2</dt><dd><strong>Walk me through a model you deployed. What was the latency and the failure mode?</strong><br>I would point at the OpenVINO tree, where the container recipe and the inference notebooks exist, and then say clearly that it has not been served. What I can show is the inference pipeline, the quick start guide and the tests. The honest answer is that I can show preparation but not deployment.</dd><dt>Q3</dt><dd><strong>How do you prevent a model regression from reaching users?</strong><br>The CI job I would build is already sketched in the OpenVINO tree, which ships a Jenkinsfile. The missing piece is the metric gate: I would train on commit, run the fixed seed practicals, and promote only on a match.</dd><dt>Q4</dt><dd><strong>What is the difference between a validation set and a test set, and when have you been burned?</strong><br>The course separates them deliberately. The burn comes from tuning against the test set, which is why the practicals record expected outputs rather than let them be re-derived.</dd><dt>Q5</dt><dd><strong>How would you build a text to SQL system you could put in front of a user?</strong><br>The `SQL_AI.py` bridge and the `chabot_db.sql` schema are the starting point. A read only connection, a fixed question set with expected result shapes, and an explicit refusal when the schema cannot answer the question.</dd></dl>
+</section><section class="band">
+<div class="band-head"><h2 class="band-label">Related dossiers</h2><span class="band-rule"></span></div>
+<nav class="related"><a href="career-computer-vision.html"><span class="t">Computer Vision Engineer</span><span class="d">Turn pixels into decisions, and prove the decision is correct on images the model has never seen.</span></a><a href="career-data.html"><span class="t">Data Analyst and SQL Engineer</span><span class="d">Extract a defensible answer from a database, and be able to defend the query.</span></a><a href="career-research.html"><span class="t">Research Engineer, AI Safety and Edge Systems</span><span class="d">Turn a hypothesis into a specification, and a specification into something another person can check.</span></a></nav>
+</section>
+</main>
+<footer class="statusbar" data-shell="statusbar"></footer>
+<script src="data.js"></script>
+<script src="site-index.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

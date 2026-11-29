@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps and Platform Engineer · Machine Map</title>
+<meta name="description" content="Make the path from a commit to a running service short, repeatable and observable. Evidence matrix, readiness meter and a twelve week plan, grounded in the real artefacts on this machine.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>:root { --hue: #8aa66c; }</style>
+</head>
+<body data-page="career-devops" data-hue="#8aa66c">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"></div>
+<header class="topbar" data-shell="topbar"></header>
+<main class="page" id="main">
+<section class="dossier-head">
+<nav class="crumbline" aria-label="Breadcrumb"><a href="careers.html">Career Atlas</a><span class="sep">/</span><span>DevOps and Platform Engineer</span></nav>
+<h1 class="dossier-title">DevOps and Platform Engineer</h1>
+<p class="dossier-def">Make the path from a commit to a running service short, repeatable and observable.</p>
+<div class="dossier-meta">
+<div class="meter" role="img" aria-label="Readiness: 5 of 12 requirements met, 3 partial, 4 gap">
+<div class="gauge-wrap">
+<svg class="gauge-arc" viewBox="0 0 120 62" aria-hidden="true">
+<path class="gauge-bg" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56"/>
+<path class="gauge-met" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:41.67 58.33;stroke-dashoffset:0"/>
+<path class="gauge-part" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:25.00 75.00;stroke-dashoffset:-41.67"/>
+<path class="gauge-gap" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:33.33 66.67;stroke-dashoffset:-66.67"/>
+</svg>
+<div class="gauge-value"><b>5</b><span>of 12 met</span></div>
+</div>
+<div class="meter-side">
+<div class="meter-track"><i class="m-met" style="width:41.7%"></i><i class="m-part" style="width:25.0%"></i><i class="m-gap" style="width:33.3%"></i></div>
+<div class="meter-legend"><span class="g"><b>5</b> met</span><span class="g"><b>3</b> partial</span><span class="g"><b>4</b> gap</span></div>
+</div>
+</div>
+<div class="cell"><span class="v">12</span><span class="k">requirements</span></div>
+<div class="cell"><span class="v">Devops</span><span class="k">hue source</span></div>
+</div>
+</section><section class="band scroll-rise"><div class="two-col"><div><div class="prose"><p>Platform engineering is the discipline of removing friction from the path between a change and a production service. The engineer's job is to encode the sequence once, so that the hundredth deployment is as safe and as observable as the first, and so that a new team member can ship without asking permission.</p><p>The raw material on this machine is broad: eighteen curated language notes spanning everything from Bash to Spring, a DevOps cheat sheet, a Docker reference, a hundred shell scripts, an automated CPU frequency governor, and a machine configuration directory holding more than thirty five thousand files. The craft of packaging and automation is real. The discipline of operating infrastructure as code is not, and the dossier says so.</p></div><div class="statekey">
+<h3 class="micro">Reading the states</h3>
+<ul>
+<li><span class="g met"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span><b>met</b><span>the artefact named in the row exists on disk</span></li>
+<li><span class="g part"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span><b>partial</b><span>part of it exists; the row names what is missing</span></li>
+<li><span class="g gap"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>gap</b><span>the evidence is absent; the row names how to close it</span></li>
+</ul>
+</div></div><div><div class="prose"><h3>The work on this machine</h3><ul class="ticks"><li><span>Encode the sequence. The video deliverable pipeline on this machine is three Python scripts that build a video CV and its demo from source assets, which is a real build pipeline with a real output, not a script collection.</span></li><li><span>Keep the reference material close. The eighteen language notes cover Bash, Git, Linux, Node, Spring, PHP, Python, Java, CSS, HTML5, LaTeX, Hibernate, MATLAB, .NET, Android and C#. That is the reference shelf a platform engineer consults rather than searches the web for.</span></li><li><span>Tune the machine deliberately. The <code>auto-cpufreq</code> directory holds a governor service that adjusts CPU frequency policy, which is the same reasoning as a production tuning policy, applied to a workstation.</span></li><li><span>Version the configuration. The dotfile directory is the largest single tree on this machine at more than thirty five thousand files, which makes it the most valuable configuration management artefact available here.</span></li><li><span>Use the container recipe that already exists. The OpenVINO notebook tree ships a Dockerfile and a Jenkinsfile, which is the skeleton of a continuous integration chain waiting for its content.</span></li></ul></div></div></div></section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Requirements and evidence</h2><span class="band-rule"></span><span class="band-note">12 rows, computed readiness 5 met / 3 partial / 4 gap</span></div>
+<table class="matrix" data-ledger="true">
+<thead><tr><th>Requirement</th><th>State</th><th>Evidence</th><th>What is missing</th><th>How to close it</th></tr></thead>
+<tbody><tr>
+<td class="req">Shell scripting</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../../BASH"><span class="pseg">~</span>/<span class="pseg">BASH</span></a><br><a href="../DEVOPS/Bash%20scripting%20cheatsheet.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">Bash scripting cheatsheet.pdf</span></a><br><a href="../DEVOPS/BOOKS/LinuxNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">LinuxNotesForProfessionals.pdf</span></a><br><a href="../../ELA-PYTHON/change_file_paths.sh"><span class="pseg">~</span>/<span class="pseg">ELA-PYTHON</span>/<span class="pseg">change_file_paths.sh</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Version control workflow</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../DEVOPS/BOOKS/GitNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">GitNotesForProfessionals.pdf</span></a><br><a href="../Stage/Portfolio/package.json"><span class="pseg">Stage</span>/<span class="pseg">Portfolio</span>/<span class="pseg">package.json</span></a><br><a href="../../MQL5/mql5/MANIFEST.md"><span class="pseg">~</span>/<span class="pseg">MQL5</span>/<span class="pseg">mql5</span>/<span class="pseg">MANIFEST.md</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Container fundamentals</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../DEVOPS/DOCKER.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">DOCKER.pdf</span></a><br><a href="../OPENVINO-LABS/openvino_notebooks/Dockerfile"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span>/<span class="pseg">Dockerfile</span></a></td>
+<td class="miss">The concept is studied and one real Dockerfile exists in a vendored tree. No image has been built and published by this author.</td>
+<td class="close">Write a multi stage Dockerfile for the machine map itself, build it, and run it to serve the site from a container.</td>
+</tr><tr>
+<td class="req">Continuous integration</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../OPENVINO-LABS/openvino_notebooks/Jenkinsfile"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span>/<span class="pseg">Jenkinsfile</span></a><br><a href="../OPENVINO-LABS/openvino_notebooks/.ci"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span>/<span class="pseg">.ci</span></a><br><a href="../Stage/VIDEO-DELIVERABLES/build_cv.py"><span class="pseg">Stage</span>/<span class="pseg">VIDEO-DELIVERABLES</span>/<span class="pseg">build_cv.py</span></a><br><a href="../Stage/VIDEO-DELIVERABLES/build_demo.py"><span class="pseg">Stage</span>/<span class="pseg">VIDEO-DELIVERABLES</span>/<span class="pseg">build_demo.py</span></a><br><a href="../Stage/VIDEO-DELIVERABLES/make_cv_cards.py"><span class="pseg">Stage</span>/<span class="pseg">VIDEO-DELIVERABLES</span>/<span class="pseg">make_cv_cards.py</span></a></td>
+<td class="miss">A Jenkinsfile exists in a vendored repository and three build scripts exist in the video pipeline. No pipeline of the author&#x27;s own runs on a schedule.</td>
+<td class="close">Write one Jenkins job that rebuilds the video deliverables on every commit and publishes the artefact, then let a failing build stand as a demonstration.</td>
+</tr><tr>
+<td class="req">Configuration management at scale</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../../auto-cpufreq"><span class="pseg">~</span>/<span class="pseg">auto-cpufreq</span></a><br><a href="../../Ubuntu-Hyprland"><span class="pseg">~</span>/<span class="pseg">Ubuntu-Hyprland</span></a></td>
+<td class="miss">Thirty five thousand configuration files exist as a working dotfile tree, managed by hand. Nothing is declared as code and nothing is applied idempotently.</td>
+<td class="close">Declare the shell configuration as code in a repository with a bootstrap script, then prove a fresh machine reaches the same state by running it.</td>
+</tr><tr>
+<td class="req">Observability and monitoring</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><span class="muted">no artefact on this machine</span></td>
+<td class="miss">No metrics, no structured logging, no alerting and no dashboard exist anywhere on this machine.</td>
+<td class="close">Instrument the machine map build with timings, publish them to a local metrics store, and alert when a build exceeds twice its median.</td>
+</tr><tr>
+<td class="req">Container orchestration</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><span class="muted">no artefact on this machine</span></td>
+<td class="miss">No Kubernetes, no Docker Compose deployment, no pod or manifest of any kind.</td>
+<td class="close">Stand up a single node Kubernetes cluster on this machine and deploy the machine map as a workload with a health probe and a resource limit.</td>
+</tr><tr>
+<td class="req">Infrastructure as code</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><span class="muted">no artefact on this machine</span></td>
+<td class="miss">No Terraform, no Ansible, no Pulumi and no CloudFormation. Nothing provisions anything.</td>
+<td class="close">Write one Terraform configuration that provisions a virtual machine and one Ansible playbook that configures it, then destroy and recreate from scratch.</td>
+</tr><tr>
+<td class="req">Cloud platform experience</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../PYTHON/azure.pdf"><span class="pseg">PYTHON</span>/<span class="pseg">azure.pdf</span></a><br><a href="../DEVOPS/DevOps_CheetSheet.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">DevOps_CheetSheet.pdf</span></a></td>
+<td class="miss">An Azure reference and a DevOps cheat sheet are on disk. No cloud account has been used and no cloud resource has been created.</td>
+<td class="close">Create a free tier account, deploy one small service, and record the cost and the steps precisely enough to repeat.</td>
+</tr><tr>
+<td class="req">Build and release tooling</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../Stage/Portfolio/vite.config.js"><span class="pseg">Stage</span>/<span class="pseg">Portfolio</span>/<span class="pseg">vite.config.js</span></a><br><a href="../Stage/Portfolio/package.json"><span class="pseg">Stage</span>/<span class="pseg">Portfolio</span>/<span class="pseg">package.json</span></a><br><a href="../Stage/VIDEO-DELIVERABLES/make_cv_cards.py"><span class="pseg">Stage</span>/<span class="pseg">VIDEO-DELIVERABLES</span>/<span class="pseg">make_cv_cards.py</span></a><br><a href="../Stage/VIDEO-DELIVERABLES/build_cv.py"><span class="pseg">Stage</span>/<span class="pseg">VIDEO-DELIVERABLES</span>/<span class="pseg">build_cv.py</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Operating system foundations</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../../Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf"><span class="pseg">~</span>/<span class="pseg">Downloads</span>/<span class="pseg">Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf</span></a><br><a href="../DEVOPS/BOOKS/LinuxNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">LinuxNotesForProfessionals.pdf</span></a><br><a href="../DEVOPS/BOOKS/NodeJSNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">NodeJSNotesForProfessionals.pdf</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Language breadth for glue code</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../DEVOPS/BOOKS/GitNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">GitNotesForProfessionals.pdf</span></a><br><a href="../DEVOPS/BOOKS/NodeJSNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">NodeJSNotesForProfessionals.pdf</span></a><br><a href="../DEVOPS/BOOKS/SpringFrameworkNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">SpringFrameworkNotesForProfessionals.pdf</span></a><br><a href="../DEVOPS/BOOKS/LinuxNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">LinuxNotesForProfessionals.pdf</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Toolchain</h2><span class="band-rule"></span><span class="band-note">what is installed or used, with the path that proves it</span></div>
+<ul class="artifact"><li><span class="kind">tool</span><a href="../../BASH">~/BASH</a></li><li><span class="kind">tool</span><a href="../DEVOPS/BOOKS/GitNotesForProfessionals.pdf">DEVOPS/BOOKS/GitNotesForProfessionals.pdf</a></li><li><span class="kind">tool</span><a href="../DEVOPS/DOCKER.pdf">DEVOPS/DOCKER.pdf</a></li><li><span class="kind">tool</span><a href="../OPENVINO-LABS/openvino_notebooks/Jenkinsfile">OPENVINO-LABS/openvino_notebooks/Jenkinsfile</a></li><li><span class="kind">tool</span><a href="../Stage/Portfolio/vite.config.js">Stage/Portfolio/vite.config.js</a></li><li><span class="kind">tool</span><a href="../../Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf">~/Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf</a></li></ul>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Twelve week progression</h2><span class="band-rule"></span><span class="band-note">every checkpoint names a deliverable</span></div>
+<ol class="ledger"><li><span class="node"></span><span class="wk">Weeks 1 and 2</span><h3>Containerise the thing you own</h3><ul><li>Write a multi stage Dockerfile for the machine map site.</li><li>Build it, run it, and confirm it serves identically to the file protocol version.</li><li>Pin every base image to a digest rather than a tag.</li></ul><div class="ck"><b>Checkpoint</b> A built image with a recorded digest and a one command run instruction.</div></li><li><span class="node"></span><span class="wk">Weeks 3 and 4</span><h3>Declare the configuration</h3><ul><li>Move the shell and editor configuration into a repository with a bootstrap script.</li><li>Write the bootstrap so it is safe to run twice.</li><li>Apply it to a clean test account and diff the resulting state.</li></ul><div class="ck"><b>Checkpoint</b> A configuration repository and a diff showing an identical end state.</div></li><li><span class="node"></span><span class="wk">Weeks 5 and 6</span><h3>Build the first pipeline of your own</h3><ul><li>Write a Jenkins job that rebuilds the video deliverables on every commit.</li><li>Publish the artefact to a versioned location.</li><li>Deliberately break a build and capture the failure notification.</li></ul><div class="ck"><b>Checkpoint</b> A pipeline with a green run and a captured red run.</div></li><li><span class="node"></span><span class="wk">Weeks 7 and 8</span><h3>Add observability</h3><ul><li>Instrument the build script to emit structured timing events.</li><li>Store them in a local metrics database.</li><li>Write one alert that fires when a build exceeds twice its median.</li></ul><div class="ck"><b>Checkpoint</b> A metrics dashboard and an alert that has fired for real.</div></li><li><span class="node"></span><span class="wk">Weeks 9 and 10</span><h3>Provision one machine as code</h3><ul><li>Write a Terraform configuration for a single virtual machine with a known image.</li><li>Write an Ansible playbook that installs the runtime and deploys the site.</li><li>Destroy the machine and rebuild it from scratch to prove the configuration is complete.</li></ul><div class="ck"><b>Checkpoint</b> A destroy and rebuild cycle that ends in an identical running service.</div></li><li><span class="node"></span><span class="wk">Weeks 11 and 12</span><h3>Add orchestration and write it up</h3><ul><li>Deploy the same image to a single node Kubernetes cluster with a probe and a resource limit.</li><li>Write a technical note covering the image, the pipeline, the metrics and the provisioning.</li><li>Publish it with the repositories.</li></ul><div class="ck"><b>Checkpoint</b> A running workload in a cluster and a published note.</div></li></ol>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Credential ladder</h2><span class="band-rule"></span><span class="band-note">held at the top, target at the bottom</span></div>
+<table class="matrix" data-ladder="true">
+<thead><tr><th>Credential</th><th>State</th><th>Detail</th><th>Evidence</th></tr></thead>
+<tbody><tr>
+<td class="req rung-held">Cisco Linux Essentials</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>held</span></td>
+<td class="detail">Completed 14 May 2026, certificate id b7598810-5b20-4f1a-8e2d-003126009164.</td>
+<td class="ev"><a href="../../Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf">~/Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf</a></td>
+</tr><tr>
+<td class="req rung-next">Docker Certified Associate</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>next</span></td>
+<td class="detail">The concepts are studied and one real Dockerfile exists. The certification would formalise the container path.</td>
+<td class="ev"><a href="../DEVOPS/DOCKER.pdf">DEVOPS/DOCKER.pdf</a></td>
+</tr><tr>
+<td class="req rung-target">Certified Kubernetes Application Developer</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>target</span></td>
+<td class="detail">Would close the orchestration gap, which is currently the largest gap in this dossier.</td>
+<td class="ev"><a href="../DEVOPS/DevOps_CheetSheet.pdf">DEVOPS/DevOps_CheetSheet.pdf</a></td>
+</tr><tr>
+<td class="req rung-target">HashiCorp Terraform Associate</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>target</span></td>
+<td class="detail">Would close the infrastructure as code gap. No cloud resource has been created so far.</td>
+<td class="ev"><a href="../PYTHON/azure.pdf">PYTHON/azure.pdf</a></td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Interview surface</h2><span class="band-rule"></span><span class="band-note">what an interviewer would actually ask</span></div>
+<dl class="kv"><dt>Q1</dt><dd><strong>What have you actually automated?</strong><br>Three Python scripts that build the video CV and its demo from source assets, and a CPU frequency governor service on this machine. The build scripts are the honest example: a defined input, a defined output, and a failure that is visible.</dd><dt>Q2</dt><dd><strong>How do you make a deployment reproducible?</strong><br>A pinned base image by digest, a multi stage build that keeps the runtime image small, and a configuration that is declared rather than typed. The machine map site is the right test case because it has no external dependencies.</dd><dt>Q3</dt><dd><strong>Where would you put the first observability investment?</strong><br>On the build, not on the runtime, because a build that takes twice its median is a defect that will eventually reach a user. The reference shelf and the Jenkinsfile in the OpenVINO tree give me the starting points, but nothing of mine runs on a schedule yet.</dd><dt>Q4</dt><dd><strong>Your configuration is thirty five thousand files of dotfiles. Is that configuration management?</strong><br>No. It is configuration that has been carefully maintained by hand. The distinction matters: managed configuration is declared in a repository, applied idempotently, and verifiable by diffing a fresh machine against a known state. That is the plan in week three.</dd><dt>Q5</dt><dd><strong>How would you explain the twelve week plan?</strong><br>It closes gaps in dependency order. Container first because it fixes the runtime. Then configuration as code because it fixes drift. Then a pipeline of my own, because a pipeline needs something to run. Then metrics, because a pipeline you cannot see is a pipeline you cannot trust. Then provisioning, then orchestration.</dd></dl>
+</section><section class="band">
+<div class="band-head"><h2 class="band-label">Related dossiers</h2><span class="band-rule"></span></div>
+<nav class="related"><a href="career-linux-systems.html"><span class="t">Linux and Systems Engineer</span><span class="d">Understand what the machine actually does, and make its behaviour predictable.</span></a><a href="career-network-engineer.html"><span class="t">Network Engineer</span><span class="d">Build networks that route correctly, fail predictably and can be repaired by someone else at three in the morning.</span></a><a href="career-backend.html"><span class="t">Backend and Software Engineer</span><span class="d">Build services that hold their invariants under concurrency, and prove the behaviour with tests.</span></a></nav>
+</section>
+</main>
+<footer class="statusbar" data-shell="statusbar"></footer>
+<script src="data.js"></script>
+<script src="site-index.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

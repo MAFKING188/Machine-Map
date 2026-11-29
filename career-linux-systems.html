@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux and Systems Engineer · Machine Map</title>
+<meta name="description" content="Understand what the machine actually does, and make its behaviour predictable. Evidence matrix, readiness meter and a twelve week plan, grounded in the real artefacts on this machine.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>:root { --hue: #c08497; }</style>
+</head>
+<body data-page="career-linux-systems" data-hue="#c08497">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"></div>
+<header class="topbar" data-shell="topbar"></header>
+<main class="page" id="main">
+<section class="dossier-head">
+<nav class="crumbline" aria-label="Breadcrumb"><a href="careers.html">Career Atlas</a><span class="sep">/</span><span>Linux and Systems Engineer</span></nav>
+<h1 class="dossier-title">Linux and Systems Engineer</h1>
+<p class="dossier-def">Understand what the machine actually does, and make its behaviour predictable.</p>
+<div class="dossier-meta">
+<div class="meter" role="img" aria-label="Readiness: 6 of 11 requirements met, 2 partial, 3 gap">
+<div class="gauge-wrap">
+<svg class="gauge-arc" viewBox="0 0 120 62" aria-hidden="true">
+<path class="gauge-bg" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56"/>
+<path class="gauge-met" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:54.55 45.45;stroke-dashoffset:0"/>
+<path class="gauge-part" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:18.18 81.82;stroke-dashoffset:-54.55"/>
+<path class="gauge-gap" pathLength="100" d="M8 56 A 52 52 0 0 1 112 56" style="stroke-dasharray:27.27 72.73;stroke-dashoffset:-72.73"/>
+</svg>
+<div class="gauge-value"><b>6</b><span>of 11 met</span></div>
+</div>
+<div class="meter-side">
+<div class="meter-track"><i class="m-met" style="width:54.5%"></i><i class="m-part" style="width:18.2%"></i><i class="m-gap" style="width:27.3%"></i></div>
+<div class="meter-legend"><span class="g"><b>6</b> met</span><span class="g"><b>2</b> partial</span><span class="g"><b>3</b> gap</span></div>
+</div>
+</div>
+<div class="cell"><span class="v">11</span><span class="k">requirements</span></div>
+<div class="cell"><span class="v">Linux Os</span><span class="k">hue source</span></div>
+</div>
+</section><section class="band scroll-rise"><div class="two-col"><div><div class="prose"><p>Systems engineering works from the bottom up: the scheduler, the memory model, the system call boundary, the filesystem, the process. Each layer explains the one above it. A systems engineer who has read the source of a scheduler can reason about why a workload is slow in a way that no amount of command line familiarity will provide.</p><p>This machine holds the operating systems course with its own books, a thread laboratory with twenty five entries including synchronisation exercises with solutions, a C laboratory with four parts, a Unix systems programming book, the operating systems course from zero to one, and a completed Cisco Linux Essentials credential from 14 May 2026. The largest artefact is the desktop configuration tree at more than eighteen thousand files, which is a working Hyprland environment maintained over time.</p></div><div class="statekey">
+<h3 class="micro">Reading the states</h3>
+<ul>
+<li><span class="g met"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span><b>met</b><span>the artefact named in the row exists on disk</span></li>
+<li><span class="g part"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span><b>partial</b><span>part of it exists; the row names what is missing</span></li>
+<li><span class="g gap"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><b>gap</b><span>the evidence is absent; the row names how to close it</span></li>
+</ul>
+</div></div><div><div class="prose"><h3>The work on this machine</h3><ul class="ticks"><li><span>Read the layers. The course books include the Unix programming environment, the internals and design principles text, and the from zero to one course, which together cover processes, memory and the system call interface.</span></li><li><span>Write the laboratory. The thread directory holds the exercises, the notes, the labs and the compiled executables side by side, which means the work was actually run rather than only read.</span></li><li><span>Work the C material. The operating systems project carries a C directory with materials, missions, reference answers and solutions, a structure that turns a course into a ladder.</span></li><li><span>Operate the real machine. The Hyprland configuration tree is more than eighteen thousand files of working desktop configuration, maintained as a real environment rather than an exercise.</span></li><li><span>Tune deliberately. The CPU frequency governor service on this machine is a small, self contained piece of systems work with a real effect on real hardware.</span></li></ul></div></div></div></section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Requirements and evidence</h2><span class="band-rule"></span><span class="band-note">11 rows, computed readiness 6 met / 2 partial / 3 gap</span></div>
+<table class="matrix" data-ledger="true">
+<thead><tr><th>Requirement</th><th>State</th><th>Evidence</th><th>What is missing</th><th>How to close it</th></tr></thead>
+<tbody><tr>
+<td class="req">C programming for systems work</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../CYCLE/os/TP/Tp3.c"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">TP</span>/<span class="pseg">Tp3.c</span></a><br><a href="../CYCLE/os/TP/testing.c"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">TP</span>/<span class="pseg">testing.c</span></a><br><a href="../CYCLE/os/Thread/threads.c"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span>/<span class="pseg">threads.c</span></a><br><a href="../CYCLE/os/PROJECTS/University_Work"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">University_Work</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Process and thread concepts</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../CYCLE/os/Thread"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span></a><br><a href="../CYCLE/os/Thread/threads.c"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span>/<span class="pseg">threads.c</span></a><br><a href="../CYCLE/os/Thread/Notes"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span>/<span class="pseg">Notes</span></a><br><a href="../CYCLE/os/Thread/Labs"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span>/<span class="pseg">Labs</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Unix systems programming</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../CYCLE/os/BOOKS/UNIXProgrammingEnvironment.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">BOOKS</span>/<span class="pseg">UNIXProgrammingEnvironment.pdf</span></a><br><a href="../CYCLE/linux/2018_Book_SystemsProgrammingInUnixLinux.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">linux</span>/<span class="pseg">2018_Book_SystemsProgrammingInUnixLinux.pdf</span></a><br><a href="../CYCLE/linux/Intro%20to%20Unix%202015.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">linux</span>/<span class="pseg">Intro to Unix 2015.pdf</span></a><br><a href="../CYCLE/os/BOOKS/POSIX"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">BOOKS</span>/<span class="pseg">POSIX</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Operating systems theory</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../CYCLE/os/BOOKS/OPERATING%20SYSTEMS.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">BOOKS</span>/<span class="pseg">OPERATING SYSTEMS.pdf</span></a><br><a href="../CYCLE/os/Operating_Systems_From_0_to_1.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Operating_Systems_From_0_to_1.pdf</span></a><br><a href="../CYCLE/os/PROJECTS/University_Work"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">PROJECTS</span>/<span class="pseg">University_Work</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Vendor credential in Linux administration</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../../Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf"><span class="pseg">~</span>/<span class="pseg">Downloads</span>/<span class="pseg">Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Real operating environment maintenance</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>met</span></td>
+<td class="ev"><a href="../../Ubuntu-Hyprland"><span class="pseg">~</span>/<span class="pseg">Ubuntu-Hyprland</span></a><br><a href="../../Ubuntu-Hyprland/README.md"><span class="pseg">~</span>/<span class="pseg">Ubuntu-Hyprland</span>/<span class="pseg">README.md</span></a><br><a href="../../auto-cpufreq"><span class="pseg">~</span>/<span class="pseg">auto-cpufreq</span></a></td>
+<td class="miss"><span class="muted">nothing outstanding</span></td>
+<td class="close"><span class="muted">maintain</span></td>
+</tr><tr>
+<td class="req">Concurrency under contention</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../CYCLE/os/Thread/threads.c"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span>/<span class="pseg">threads.c</span></a><br><a href="../CYCLE/os/Thread/Labs"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Thread</span>/<span class="pseg">Labs</span></a></td>
+<td class="miss">The exercises cover mutual exclusion and synchronisation, but there is no stress test, no lock contention measurement and no race detector run on any of them.</td>
+<td class="close">Compile the thread exercises under ThreadSanitizer, run them repeatedly, and record every report. A clean run is a result.</td>
+</tr><tr>
+<td class="req">Kernel level work</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../CYCLE/os/BOOKS/OPERATING%20SYSTEMS.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">BOOKS</span>/<span class="pseg">OPERATING SYSTEMS.pdf</span></a><br><a href="../CYCLE/os/Operating_Systems_From_0_to_1.pdf"><span class="pseg">CYCLE</span>/<span class="pseg">os</span>/<span class="pseg">Operating_Systems_From_0_to_1.pdf</span></a></td>
+<td class="miss">No kernel module, no eBPF program, no system call interception and no device driver has been written. Everything here is user space.</td>
+<td class="close">Write one eBPF program that traces a syscall and produces a histogram, then compare it against strace to show what user space cannot see.</td>
+</tr><tr>
+<td class="req">Performance profiling</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../../auto-cpufreq"><span class="pseg">~</span>/<span class="pseg">auto-cpufreq</span></a></td>
+<td class="miss">No perf trace, no flame graph, no allocator analysis and no benchmark suite exists on this machine.</td>
+<td class="close">Benchmark the thread laboratory with perf, identify the dominant cost, and record the before and after.</td>
+</tr><tr>
+<td class="req">Service management and hardening</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>gap</span></td>
+<td class="ev"><a href="../../Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf"><span class="pseg">~</span>/<span class="pseg">Downloads</span>/<span class="pseg">Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf</span></a><br><a href="../DEVOPS/BOOKS/LinuxNotesForProfessionals.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">BOOKS</span>/<span class="pseg">LinuxNotesForProfessionals.pdf</span></a></td>
+<td class="miss">No systemd unit has been authored, no service has been sandboxed and no system has been hardened with a recorded baseline.</td>
+<td class="close">Write one hardened systemd unit with resource limits, a read only filesystem and a restricted capability set, then record what it can and cannot reach.</td>
+</tr><tr>
+<td class="req">Virtualisation and containers at the systems level</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>partial</span></td>
+<td class="ev"><a href="../DEVOPS/DOCKER.pdf"><span class="pseg">DEVOPS</span>/<span class="pseg">DOCKER.pdf</span></a><br><a href="../OPENVINO-LABS/openvino_notebooks/Dockerfile"><span class="pseg">OPENVINO-LABS</span>/<span class="pseg">openvino_notebooks</span>/<span class="pseg">Dockerfile</span></a></td>
+<td class="miss">Containers are understood at the packaging level, but there is no namespace, cgroup or capability experiment.</td>
+<td class="close">Build a container, then inspect its namespaces and cgroup limits directly, and write down what a process inside can and cannot see.</td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Toolchain</h2><span class="band-rule"></span><span class="band-note">what is installed or used, with the path that proves it</span></div>
+<ul class="artifact"><li><span class="kind">tool</span><a href="../CYCLE/os/TP/Tp3.c">CYCLE/os/TP/Tp3.c</a></li><li><span class="kind">tool</span><a href="../CYCLE/os/BOOKS/UNIXProgrammingEnvironment.pdf">CYCLE/os/BOOKS/UNIXProgrammingEnvironment.pdf</a></li><li><span class="kind">tool</span><a href="../CYCLE/os/PROJECTS/Resources/DUI0553A_cortex_m4_dgug.pdf">CYCLE/os/PROJECTS/Resources/DUI0553A_cortex_m4_dgug.pdf</a></li><li><span class="kind">tool</span><a href="../../Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf">~/Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf</a></li><li><span class="kind">tool</span><a href="../../Ubuntu-Hyprland">~/Ubuntu-Hyprland</a></li></ul>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Twelve week progression</h2><span class="band-rule"></span><span class="band-note">every checkpoint names a deliverable</span></div>
+<ol class="ledger"><li><span class="node"></span><span class="wk">Weeks 1 and 2</span><h3>Run the thread laboratory under a race detector</h3><ul><li>Compile every thread exercise with ThreadSanitizer.</li><li>Run each repeatedly and collect every report.</li><li>Fix the races that appear, then re-run to confirm the reports are gone.</li></ul><div class="ck"><b>Checkpoint</b> A clean ThreadSanitizer log for every exercise and a written list of the races that were real.</div></li><li><span class="node"></span><span class="wk">Weeks 3 and 4</span><h3>Profile the workload</h3><ul><li>Benchmark the thread laboratory with perf and capture a flame graph.</li><li>Identify the dominant cost and write down why it dominates.</li><li>Make one change and re-measure.</li></ul><div class="ck"><b>Checkpoint</b> A flame graph and a before and after timing table.</div></li><li><span class="node"></span><span class="wk">Weeks 5 and 6</span><h3>Cross into the kernel</h3><ul><li>Write one eBPF program that traces a system call and builds a histogram.</li><li>Compare its output against strace and explain the difference in what each tool can see.</li><li>Document the setup so it is reproducible.</li></ul><div class="ck"><b>Checkpoint</b> A working eBPF program and a comparison write up.</div></li><li><span class="node"></span><span class="wk">Weeks 7 and 8</span><h3>Write and harden a service</h3><ul><li>Write a systemd unit with explicit resource limits, a read only filesystem and a restricted capability set.</li><li>Attempt the prohibited operations from inside the sandbox and record the failures.</li><li>Ship it as the way one of the machine map components runs.</li></ul><div class="ck"><b>Checkpoint</b> A hardened unit and a table of what the sandbox blocks.</div></li><li><span class="node"></span><span class="wk">Weeks 9 and 10</span><h3>Understand the container from the inside</h3><ul><li>Run a container and inspect its namespaces, cgroup limits and capabilities directly.</li><li>Write down what a process inside can and cannot see on the host.</li><li>Connect each observation to the kernel mechanism responsible.</li></ul><div class="ck"><b>Checkpoint</b> A written explanation that maps every observation to a kernel subsystem.</div></li><li><span class="node"></span><span class="wk">Weeks 11 and 12</span><h3>Publish the systems note</h3><ul><li>Write the note covering the scheduler work, the race detection, the profiling and the kernel experiments.</li><li>Be explicit about what remains user space.</li><li>Publish it with the code and the traces.</li></ul><div class="ck"><b>Checkpoint</b> A published note and a repository that reproduces the measurements.</div></li></ol>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Credential ladder</h2><span class="band-rule"></span><span class="band-note">held at the top, target at the bottom</span></div>
+<table class="matrix" data-ladder="true">
+<thead><tr><th>Credential</th><th>State</th><th>Detail</th><th>Evidence</th></tr></thead>
+<tbody><tr>
+<td class="req rung-held">Cisco Linux Essentials</td>
+<td class="st"><span class="state state-met"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="currentColor"/></svg></span>held</span></td>
+<td class="detail">Completed 14 May 2026, certificate id b7598810-5b20-4f1a-8e2d-003126009164.</td>
+<td class="ev"><a href="../../Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf">~/Downloads/Linux_Essentials_certificate_mafuleti-luwi-etu-etu-univh2c-ma_b7598810-5b20-4f1a-8e2d-003126009164.pdf</a></td>
+</tr><tr>
+<td class="req rung-next">Linux Foundation Certified System Administrator</td>
+<td class="st"><span class="state state-part"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.4a4.6 4.6 0 0 1 0 9.2Z" fill="currentColor"/></svg></span>next</span></td>
+<td class="detail">The natural progression from Linux Essentials, and it matches the service management and hardening gap above.</td>
+<td class="ev"><a href="../DEVOPS/BOOKS/LinuxNotesForProfessionals.pdf">DEVOPS/BOOKS/LinuxNotesForProfessionals.pdf</a></td>
+</tr><tr>
+<td class="req rung-target">Red Hat Certified Engineer</td>
+<td class="st"><span class="state state-gap"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>target</span></td>
+<td class="detail">Would add the certification-backed depth to the systems work, which is currently strong on practice but thin on credentials.</td>
+<td class="ev"><a href="../CYCLE/os/BOOKS/OPERATING%20SYSTEMS.pdf">CYCLE/os/BOOKS/OPERATING SYSTEMS.pdf</a></td>
+</tr></tbody>
+</table>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Interview surface</h2><span class="band-rule"></span><span class="band-note">what an interviewer would actually ask</span></div>
+<dl class="kv"><dt>Q1</dt><dd><strong>What is your strongest systems artefact?</strong><br>The thread laboratory: twenty five entries with the exercises, the notes, the labs and the compiled binaries together. It is the one place on this machine where the work was actually executed rather than only read, and the next step is running it under ThreadSanitizer to find out whether the synchronisation is correct.</dd><dt>Q2</dt><dd><strong>How do you find out why a program is slow?</strong><br>Not by guessing. Measure with perf, take a flame graph, and identify which frames dominate. There is no such trace on this machine yet, which is the honest answer, and the profiling block of the plan exists to fix that.</dd><dt>Q3</dt><dd><strong>Explain what a container does and does not isolate.</strong><br>It isolates namespaces, which control what a process can see: its own filesystem, its own process table, its own network stack. It limits resources through cgroups. It reduces privilege through capabilities. What it does not do is isolate the kernel, which is why a kernel bug reaches out of the container.</dd><dt>Q4</dt><dd><strong>Why did you earn the Linux Essentials credential?</strong><br>Because the systems work needs a vendor acknowledgement that the fundamentals are real rather than assumed. It was completed on 14 May 2026 and the certificate id is on file, which is the standard I hold every credential on this site to.</dd><dt>Q5</dt><dd><strong>What is on your machine that you would not show an employer?</strong><br>The desktop configuration tree is eighteen thousand files and is largely personal. What an employer gets from it is the evidence that a real environment has been maintained over time, not the configuration itself. The professional artefacts are the laboratory work and the report.</dd></dl>
+</section><section class="band">
+<div class="band-head"><h2 class="band-label">Related dossiers</h2><span class="band-rule"></span></div>
+<nav class="related"><a href="career-embedded.html"><span class="t">Embedded and RTOS Engineer</span><span class="d">Write software that meets a deadline, on hardware you do not fully control.</span></a><a href="career-devops.html"><span class="t">DevOps and Platform Engineer</span><span class="d">Make the path from a commit to a running service short, repeatable and observable.</span></a><a href="career-network-engineer.html"><span class="t">Network Engineer</span><span class="d">Build networks that route correctly, fail predictably and can be repaired by someone else at three in the morning.</span></a></nav>
+</section>
+</main>
+<footer class="statusbar" data-shell="statusbar"></footer>
+<script src="data.js"></script>
+<script src="site-index.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

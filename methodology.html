@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology · Machine Map</title>
+<meta name="description" content="How the Machine Map was produced: scan roots, depth and entry caps, known limits, and the regeneration commands.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>:root { --hue: #8d8ab5; }</style>
+</head>
+<body data-page="methodology" data-hue="#8d8ab5">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="atmos" aria-hidden="true"></div>
+<header class="topbar" data-shell="topbar"></header>
+<main class="page" id="main">
+<section class="hero">
+<h1 class="dossier-title">Methodology</h1>
+<p class="dossier-def">How this map was produced, what the scan does, what it does not cover, and how to regenerate it. The scan script and the roots table are in one file.</p>
+<div class="hero-meta">
+<div><span class="v">2026-11-23</span><span class="k">scan date</span></div>
+<div><span class="v">12</span><span class="k">domains</span></div>
+<div><span class="v">52</span><span class="k">roots visited</span></div>
+<div><span class="v">209,873</span><span class="k">files counted</span></div>
+<div><span class="v">26,210,669,131</span><span class="k">bytes</span></div>
+</div>
+</section><section class="band"><div class="prose"><p>This map was produced by walking the filesystem. The scan script, the roots it visits, the depth limits and the entry caps are all in one file, and the machine totals on every page come from its output. Project figures and credential facts come from named artefacts on disk, each of which is opened and read before it is quoted. Nothing here is estimated, rounded up, or copied from a template.</p><p>The scan ran on 23 November 2026 at 23:39:09 UTC. It visited fifty two roots across twelve domains and counted 209,873 files occupying 26,210,669,131 bytes. Of those files, 3,438 entries are indexed for browsing, because the rest live under directories that are skipped or would produce tens of thousands of duplicate rows.</p></div></section><section class="band">
+<div class="band-head"><h2 class="band-label">What the scan does</h2><span class="band-rule"></span></div>
+<ol class="pathlist"><li><div><b>Walk each root to a depth limit</b><span>Each root in the scan table is walked to a fixed depth, between one and three levels. Below that depth the walk stops descending, but the file and directory counts for the root are still computed with a full recursive walk, so the totals are complete even where the listing is not.</span></div></li><li><div><b>Skip the noise directories</b><span>Version control internals, dependency trees, virtual environments, build outputs and editor metadata are skipped by name. The lists are explicit and short, so it is possible to see exactly what was excluded.</span></div></li><li><div><b>Index a capped number of entries per root</b><span>Each root contributes at most its cap of entries, between 20 and 220. The cap applies to browsing, not to counting. A root with 105,861 files contributes 120 browsable entries and still reports its true file count.</span></div></li><li><div><b>Record name, size, modification time and child count</b><span>Every indexed entry carries its relative path, its size in bytes, its modification time as a Unix timestamp, whether it is a directory, and for directories the number of children beneath it. The modification time is what makes the deep time strata axis possible.</span></div></li><li><div><b>Record the recent file list</b><span>The scanner also collects the modification time of every file it walks and keeps the twelve hundred most recent. This is what drives the recently touched list on the home page.</span></div></li><li><div><b>Sort and publish</b><span>Entries are sorted directories first, then by path, and the whole structure is written to a single JavaScript file as a JSON assignment, so the site has no build step and no network dependency.</span></div></li></ol>
+</section><section class="band scroll-rise">
+<div class="band-head"><h2 class="band-label">Roots visited</h2><span class="band-rule"></span><span class="band-note">52 roots in scan order</span></div>
+<table class="dtable dtable-ledger">
+<thead><tr><th class="idx-head">#</th><th>Domain</th><th>Absolute root</th><th class="num">Files</th><th class="num hide-xs">Bytes</th><th class="hide-xs">Share</th></tr></thead>
+<tbody><tr>
+<td class="idx">01</td>
+<td class="nm">Programming</td>
+<td class="path"><a class="row-link" href="../C%2B%2B">/home/mafuleti/STCEJORP/C++</a></td>
+<td class="num">9</td>
+<td class="num hide-xs">9,152,831</td>
+<td class="share hide-xs"><i style="width:0.11%"></i></td>
+</tr><tr>
+<td class="idx">02</td>
+<td class="nm">Programming</td>
+<td class="path"><a class="row-link" href="../PYTHON">/home/mafuleti/STCEJORP/PYTHON</a></td>
+<td class="num">25</td>
+<td class="num hide-xs">137,676,603</td>
+<td class="share hide-xs"><i style="width:1.60%"></i></td>
+</tr><tr>
+<td class="idx">03</td>
+<td class="nm">Programming</td>
+<td class="path"><a class="row-link" href="../CYCLE">/home/mafuleti/STCEJORP/CYCLE</a></td>
+<td class="num">105,861</td>
+<td class="num hide-xs">5,646,358,006</td>
+<td class="share hide-xs"><i style="width:65.46%"></i></td>
+</tr><tr>
+<td class="idx">04</td>
+<td class="nm">Programming</td>
+<td class="path"><a class="row-link" href="../../C%20PROGRAMMING">/home/mafuleti/C PROGRAMMING</a></td>
+<td class="num">10</td>
+<td class="num hide-xs">88,236</td>
+<td class="share hide-xs"><i style="width:0.00%"></i></td>
+</tr><tr>
+<td class="idx">05</td>
+<td class="nm">Programming</td>
+<td class="path"><a class="row-link" href="../../Helidon">/home/mafuleti/Helidon</a></td>
+<td class="num">26</td>
+<td class="num hide-xs">4,486,134</td>
+<td class="share hide-xs"><i style="width:0.05%"></i></td>
+</tr><tr>
+<td class="idx">06</td>
+<td class="nm">Programming</td>
+<td class="path"><a class="row-link" href="../../IdeaProjects">/home/mafuleti/IdeaProjects</a></td>
+<td class="num">40</td>
+<td class="num hide-xs">52,215</td>
+<td class="share hide-xs"><i style="width:0.00%"></i></td>
+</tr><tr>
+<td class="idx">07</td>
+<td class="nm">Programming</td>
+<td class="path"><a class="row-link" href="../First_projects">/home/mafuleti/STCEJORP/First_projects</a></td>
+<td class="num">56</td>
+<td class="num hide-xs">205,461</td>
+<td class="share hide-xs"><i style="width:0.00%"></i></td>
+</tr><tr>
+<td class="idx">08</td>
+<td class="nm">Blockchain</td>
+<td class="path"><a class="row-link" href="../BLOCKCHAIN">/home/mafuleti/STCEJORP/BLOCKCHAIN</a></td>
+<td class="num">130</td>
+<td class="num hide-xs">99,561,374</td>
+<td class="share hide-xs"><i style="width:1.15%"></i></td>
+</tr><tr>
+<td class="idx">09</td>
+<td class="nm">Cybersecurity</td>
+<td class="path"><a class="row-link" href="../HACKERVERSE">/home/mafuleti/STCEJORP/HACKERVERSE</a></td>
+<td class="num">3</td>
+<td class="num hide-xs">1,728,437</td>
+<td class="share hide-xs"><i style="width:0.02%"></i></td>
+</tr><tr>
+<td class="idx">10</td>
+<td class="nm">Cybersecurity</td>
+<td class="path"><a class="row-link" href="../../GNS3">/home/mafuleti/GNS3</a></td>
+<td class="num">86</td>
+<td class="num hide-xs">105,647,109</td>
+<td class="share hide-xs"><i style="width:1.22%"></i></td>
+</tr><tr>
+<td class="idx">11</td>
+<td class="nm">Cybersecurity</td>
+<td class="path"><a class="row-link" href="../../.cert">/home/mafuleti/.cert</a></td>
+<td class="num">10</td>
+<td class="num hide-xs">13,055</td>
+<td class="share hide-xs"><i style="width:0.00%"></i></td>
+</tr><tr>
+<td class="idx">12</td>
+<td class="nm">AI and machine learning</td>
+<td class="path"><a class="row-link" href="../CYCLE/S3/MACHINE-LEARNING">/home/mafuleti/STCEJORP/CYCLE/S3/MACHINE-LEARNING</a></td>
+<td class="num">21,716</td>
+<td class="num hide-xs">816,668,850</td>
+<td class="share hide-xs"><i style="width:9.47%"></i></td>
+</tr><tr>
+<td class="idx">13</td>
+<td class="nm">AI and machine learning</td>
+<td class="path"><a class="row-link" href="../AI">/home/mafuleti/STCEJORP/AI</a></td>
+<td class="num">8</td>
+<td class="num hide-xs">40,227,936</td>
+<td class="share hide-xs"><i style="width:0.47%"></i></td>
+</tr><tr>
+<td class="idx">14</td>
+<td class="nm">AI and machine learning</td>
+<td class="path"><a class="row-link" href="../OPENVINO-LABS">/home/mafuleti/STCEJORP/OPENVINO-LABS</a></td>
+<td class="num">854</td>
+<td class="num hide-xs">536,329,442</td>
+<td class="share hide-xs"><i style="width:6.22%"></i></td>
+</tr><tr>
+<td class="idx">15</td>
+<td class="nm">AI and machine learning</td>
+<td class="path"><a class="row-link" href="../DATACAMP">/home/mafuleti/STCEJORP/DATACAMP</a></td>
+<td class="num">43</td>
+<td class="num hide-xs">5,866,268</td>
+<td class="share hide-xs"><i style="width:0.07%"></i></td>
+</tr><tr>
+<td class="idx">16</td>
+<td class="nm">AI and machine learning</td>
+<td class="path"><a class="row-link" href="../LLM%27s%20AVAJ">/home/mafuleti/STCEJORP/LLM&#x27;s AVAJ</a></td>
+<td class="num">8</td>
+<td class="num hide-xs">21,085</td>
+<td class="share hide-xs"><i style="width:0.00%"></i></td>
+</tr><tr>
+<td class="idx">17</td>
+<td class="nm">AI and machine learning</td>
+<td class="path"><a class="row-link" href="../../DeepSpeech">/home/mafuleti/DeepSpeech</a></td>
+<td class="num">2,235</td>
+<td class="num hide-xs">75,369,901</td>
+<td class="share hide-xs"><i style="width:0.87%"></i></td>
+</tr><tr>
+<td class="idx">18</td>
+<td class="nm">AI and machine learning</td>
+<td class="path"><a class="row-link" href="../../LANGCHAIN">/home/mafuleti/LANGCHAIN</a></td>
+<td class="num">56</td>
+<td class="num hide-xs">412,464</td>
+<td class="share hide-xs"><i style="width:0.00%"></i></td>
+</tr><tr>
+<td class="idx">19</td>
+<td class="nm">DevOps and infrastructure</td>
+<td class="path"><a class="row-link" href="../DEVOPS">/home/mafuleti/STCEJORP/DEVOPS</a></td>
+<td class="num">28</td>
+<td class="num hide-xs">89,811,435</td>
+<td class="share hide-xs"><i style="width:1.04%"></i></td>
+</tr><tr>
+<td class="idx">20</td>
+<td class="nm">DevOps and infrastructure</td>
+<td class="path"><a class="row-link" href="../../BASH">/home/mafuleti/BASH</a></td>
+<td class="num">101</td>
+<td class="num hide-xs">282,369,931</td>
+<td class="share hide-xs"><i style="width:3.27%"></i></td>
+</tr><tr>
+<td class="idx">21</td>
+<td class="nm">DevOps and infrastructure</td>
+<td class="path"><a class="row-link" href="../../auto-cpufreq">/home/mafuleti/auto-cpufreq</a></td>
+<td class="num">82</td>
+<td class="num hide-xs">1,601,725</td>
+<td class="share hide-xs"><i style="width:0.02%"></i></td>
+</tr><tr>
+<td class="idx">22</td>
+<td class="nm">DevOps and infrastructure</td>
+<td class="path"><a class="row-link" href="../../.config">/home/mafuleti/.config</a></td>
+<td class="num">35,346</td>
+<td class="num hide-xs">8,625,097,482</td>
+<td class="share hide-xs"><i style="width:100.00%"></i></td>
+</tr><tr>
+<td class="idx">23</td>
+<td class="nm">Mobile development</td>
+<td class="path"><a class="row-link" href="../MOBILE-DEV">/home/mafuleti/STCEJORP/MOBILE-DEV</a></td>
+<td class="num">1,384</td>
+<td class="num hide-xs">184,597,301</td>
+<td class="share hide-xs"><i style="width:2.14%"></i></td>
+</tr><tr>
+<td class="idx">24</td>
+<td class="nm">Mobile development</td>
+<td class="path"><a class="row-link" href="../CYCLE/S3/MOBILE-DEV">/home/mafuleti/STCEJORP/CYCLE/S3/MOBILE-DEV</a></td>
+<td class="num">6,818</td>
+<td class="num hide-xs">383,334,842</td>
+<td class="share hide-xs"><i style="width:4.44%"></i></td>
+</tr><tr>
+<td class="idx">25</td>
+<td class="nm">Mobile development</td>
+<td class="path"><a class="row-link" href="../../AndroidStudioProjects">/home/mafuleti/AndroidStudioProjects</a></td>
+<td class="num">6,008</td>
+<td class="num hide-xs">535,164,604</td>
+<td class="share hide-xs"><i style="width:6.20%"></i></td>
+</tr><tr>
+<td class="idx">26</td>
+<td class="nm">Web development</td>
+<td class="path"><a class="row-link" href="../CYCLE/S3/DEV-WEB-FRONT">/home/mafuleti/STCEJORP/CYCLE/S3/DEV-WEB-FRONT</a></td>
+<td class="num">182</td>
+<td class="num hide-xs">65,664,041</td>
+<td class="share hide-xs"><i style="width:0.76%"></i></td>
+</tr><tr>
+<td class="idx">27</td>
+<td class="nm">Web development</td>
+<td class="path"><a class="row-link" href="../../.vscode">/home/mafuleti/.vscode</a></td>
+<td class="num">2,032</td>
+<td class="num hide-xs">704,121,984</td>
+<td class="share hide-xs"><i style="width:8.16%"></i></td>
+</tr><tr>
+<td class="idx">28</td>
+<td class="nm">Web development</td>
+<td class="path"><a class="row-link" href="../../templates">/home/mafuleti/templates</a></td>
+<td class="num">7</td>
+<td class="num hide-xs">4,500,355</td>
+<td class="share hide-xs"><i style="width:0.05%"></i></td>
+</tr><tr>
+<td class="idx">29</td>
+<td class="nm">Linux and operating systems</td>
+<td class="path"><a class="row-link" href="../LINUX">/home/mafuleti/STCEJORP/LINUX</a></td>
+<td class="num">14</td>
+<td class="num hide-xs">3,209,469</td>
+<td class="share hide-xs"><i style="width:0.04%"></i></td>
+</tr><tr>
+<td class="idx">30</td>
+<td class="nm">Linux and operating systems</td>
+<td class="path"><a class="row-link" href="../CYCLE/linux">/home/mafuleti/STCEJORP/CYCLE/linux</a></td>
+<td class="num">3</td>
+<td class="num hide-xs">51,073,197</td>
+<td class="share hide-xs"><i style="width:0.59%"></i></td>
+</tr><tr>
+<td class="idx">31</td>
+<td class="nm">Linux and operating systems</td>
+<td class="path"><a class="row-link" href="../CYCLE/os">/home/mafuleti/STCEJORP/CYCLE/os</a></td>
+<td class="num">475</td>
+<td class="num hide-xs">340,698,847</td>
+<td class="share hide-xs"><i style="width:3.95%"></i></td>
+</tr><tr>
+<td class="idx">32</td>
+<td class="nm">Linux and operating systems</td>
+<td class="path"><a class="row-link" href="../../Ubuntu-Hyprland">/home/mafuleti/Ubuntu-Hyprland</a></td>
+<td class="num">18,547</td>
+<td class="num hide-xs">1,535,749,885</td>
+<td class="share hide-xs"><i style="width:17.81%"></i></td>
+</tr><tr>
+<td class="idx">33</td>
+<td class="nm">Networking</td>
+<td class="path"><a class="row-link" href="../CISCO%20COURSE">/home/mafuleti/STCEJORP/CISCO COURSE</a></td>
+<td class="num">61</td>
+<td class="num hide-xs">38,885,720</td>
+<td class="share hide-xs"><i style="width:0.45%"></i></td>
+</tr><tr>
+<td class="idx">34</td>
+<td class="nm">Networking</td>
+<td class="path"><a class="row-link" href="../CYCLE/networking">/home/mafuleti/STCEJORP/CYCLE/networking</a></td>
+<td class="num">141</td>
+<td class="num hide-xs">199,485,279</td>
+<td class="share hide-xs"><i style="width:2.31%"></i></td>
+</tr><tr>
+<td class="idx">35</td>
+<td class="nm">Networking</td>
+<td class="path"><a class="row-link" href="../../GNS3">/home/mafuleti/GNS3</a></td>
+<td class="num">86</td>
+<td class="num hide-xs">105,647,109</td>
+<td class="share hide-xs"><i style="width:1.22%"></i></td>
+</tr><tr>
+<td class="idx">36</td>
+<td class="nm">Data and databases</td>
+<td class="path"><a class="row-link" href="../SQL">/home/mafuleti/STCEJORP/SQL</a></td>
+<td class="num">163</td>
+<td class="num hide-xs">690,327,425</td>
+<td class="share hide-xs"><i style="width:8.00%"></i></td>
+</tr><tr>
+<td class="idx">37</td>
+<td class="nm">Data and databases</td>
+<td class="path"><a class="row-link" href="../../DATASETS">/home/mafuleti/DATASETS</a></td>
+<td class="num">1</td>
+<td class="num hide-xs">2,040,718</td>
+<td class="share hide-xs"><i style="width:0.02%"></i></td>
+</tr><tr>
+<td class="idx">38</td>
+<td class="nm">Data and databases</td>
+<td class="path"><a class="row-link" href="../../scikit_learn_data">/home/mafuleti/scikit_learn_data</a></td>
+<td class="num">1</td>
+<td class="num hide-xs">366,871</td>
+<td class="share hide-xs"><i style="width:0.00%"></i></td>
+</tr><tr>
+<td class="idx">39</td>
+<td class="nm">Data and databases</td>
+<td class="path"><a class="row-link" href="../../Ela-Python">/home/mafuleti/Ela-Python</a></td>
+<td class="num">247</td>
+<td class="num hide-xs">877,818,583</td>
+<td class="share hide-xs"><i style="width:10.18%"></i></td>
+</tr><tr>
+<td class="idx">40</td>
+<td class="nm">Data and databases</td>
+<td class="path"><a class="row-link" href="../../ELA-PYTHON">/home/mafuleti/ELA-PYTHON</a></td>
+<td class="num">132</td>
+<td class="num hide-xs">76,981,399</td>
+<td class="share hide-xs"><i style="width:0.89%"></i></td>
+</tr><tr>
+<td class="idx">41</td>
+<td class="nm">Research and reading</td>
+<td class="path"><a class="row-link" href="../IEEE">/home/mafuleti/STCEJORP/IEEE</a></td>
+<td class="num">34</td>
+<td class="num hide-xs">261,397,668</td>
+<td class="share hide-xs"><i style="width:3.03%"></i></td>
+</tr><tr>
+<td class="idx">42</td>
+<td class="nm">Research and reading</td>
+<td class="path"><a class="row-link" href="../JOURNALS">/home/mafuleti/STCEJORP/JOURNALS</a></td>
+<td class="num">41</td>
+<td class="num hide-xs">752,677,183</td>
+<td class="share hide-xs"><i style="width:8.73%"></i></td>
+</tr><tr>
+<td class="idx">43</td>
+<td class="nm">Research and reading</td>
+<td class="path"><a class="row-link" href="../RESEARCH">/home/mafuleti/STCEJORP/RESEARCH</a></td>
+<td class="num">0</td>
+<td class="num hide-xs">0</td>
+<td class="share hide-xs"><i style="width:0.00%"></i></td>
+</tr><tr>
+<td class="idx">44</td>
+<td class="nm">Research and reading</td>
+<td class="path"><a class="row-link" href="../QUANTUM">/home/mafuleti/STCEJORP/QUANTUM</a></td>
+<td class="num">1</td>
+<td class="num hide-xs">1,355,556</td>
+<td class="share hide-xs"><i style="width:0.02%"></i></td>
+</tr><tr>
+<td class="idx">45</td>
+<td class="nm">Research and reading</td>
+<td class="path"><a class="row-link" href="../../LEARNING">/home/mafuleti/LEARNING</a></td>
+<td class="num">423</td>
+<td class="num hide-xs">683,951,159</td>
+<td class="share hide-xs"><i style="width:7.93%"></i></td>
+</tr><tr>
+<td class="idx">46</td>
+<td class="nm">Research and reading</td>
+<td class="path"><a class="row-link" href="../../LEARNINGS">/home/mafuleti/LEARNINGS</a></td>
+<td class="num">1,227</td>
+<td class="num hide-xs">1,351,087,217</td>
+<td class="share hide-xs"><i style="width:15.66%"></i></td>
+</tr><tr>
+<td class="idx">47</td>
+<td class="nm">Personal projects</td>
+<td class="path"><a class="row-link" href="../Stage">/home/mafuleti/STCEJORP/Stage</a></td>
+<td class="num">1,945</td>
+<td class="num hide-xs">316,940,569</td>
+<td class="share hide-xs"><i style="width:3.67%"></i></td>
+</tr><tr>
+<td class="idx">48</td>
+<td class="nm">Personal projects</td>
+<td class="path"><a class="row-link" href="../TRADING">/home/mafuleti/STCEJORP/TRADING</a></td>
+<td class="num">23</td>
+<td class="num hide-xs">19,576,208</td>
+<td class="share hide-xs"><i style="width:0.23%"></i></td>
+</tr><tr>
+<td class="idx">49</td>
+<td class="nm">Personal projects</td>
+<td class="path"><a class="row-link" href="../ZASAM">/home/mafuleti/STCEJORP/ZASAM</a></td>
+<td class="num">99</td>
+<td class="num hide-xs">50,613,502</td>
+<td class="share hide-xs"><i style="width:0.59%"></i></td>
+</tr><tr>
+<td class="idx">50</td>
+<td class="nm">Personal projects</td>
+<td class="path"><a class="row-link" href="../../MQL5">/home/mafuleti/MQL5</a></td>
+<td class="num">1,207</td>
+<td class="num hide-xs">135,069,097</td>
+<td class="share hide-xs"><i style="width:1.57%"></i></td>
+</tr><tr>
+<td class="idx">51</td>
+<td class="nm">Personal projects</td>
+<td class="path"><a class="row-link" href="../../MQL5-AI">/home/mafuleti/MQL5-AI</a></td>
+<td class="num">1,207</td>
+<td class="num hide-xs">135,069,097</td>
+<td class="share hide-xs"><i style="width:1.57%"></i></td>
+</tr><tr>
+<td class="idx">52</td>
+<td class="nm">Personal projects</td>
+<td class="path"><a class="row-link" href="../New%20Folder">/home/mafuleti/STCEJORP/New Folder</a></td>
+<td class="num">631</td>
+<td class="num hide-xs">224,518,266</td>
+<td class="share hide-xs"><i style="width:2.60%"></i></td>
+</tr></tbody>
+</table>
+</section><section class="band">
+<div class="band-head"><h2 class="band-label">Limits, stated plainly</h2><span class="band-rule"></span></div>
+<ul class="ticks"><li><span><b>The listing is capped, the counts are not</b> A root can report 105,861 files and contribute 120 browsable rows. The two numbers answer different questions and the interface keeps them separate.</span></li><li><span><b>Depth limits hide structure</b> At a depth of two, the listing shows the shape of a root but not its deep tree. The roots that matter are opened directly from the domain page if the full tree is needed.</span></li><li><span><b>Two roots are the same directory seen twice</b> The GNS3 laboratory appears under networking and under cybersecurity, and the two SQL project roots differ only by capitalisation. Both are real entries in the scan table and both are shown.</span></li><li><span><b>Files and directories are counted differently</b> The file count is a full recursive count. The directory count is the number of directories encountered, not the number of entries in the tree.</span></li><li><span><b>Modification times are local</b> Every timestamp is the filesystem time on the machine at the moment of the scan. The strata axis buckets by calendar year, so timezone differences do not affect the shape.</span></li><li><span><b>This map is not the whole machine</b> The scan visits fifty two selected roots. It is not a census of the filesystem, and the site says so rather than implying coverage it does not have.</span></li></ul>
+</section><section class="band">
+<div class="band-head"><h2 class="band-label">Regenerating</h2><span class="band-rule"></span></div>
+<div class="callout">The scan script lives in the site directory and takes the output path as its only argument. It writes one JavaScript file as a JSON assignment, which is why the site has no build step and no network dependency. After regenerating <code>data.js</code>, run the page generator to rebuild the HTML.</div>
+<p style="margin-top:16px"><dl class="kv"><dt>Regenerate the scan</dt><dd><code>python3 scan.py data.js</code></dd><dt>Rebuild the pages</dt><dd><code>python3 build/generate.py</code></dd><dt>Validate the content</dt><dd><code>python3 build/generate.py --check</code></dd></dl></p>
+</section>
+</main>
+<footer class="statusbar" data-shell="statusbar"></footer>
+<script src="data.js"></script>
+<script src="site-index.js"></script>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
