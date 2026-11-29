@@ -269,6 +269,36 @@ python3 build/shot_element.py --el .plate --out plate   # one component, one vie
 stylesheet, so the sheet cannot drift from what the reader gets. It shows every
 primitive in every state, in both themes, at 1440 and 390.
 
+## Production commands
+
+Regenerate the site and run every gate in one command:
+
+```bash
+./bin/test
+```
+
+`bin/test` runs, in order: `build/generate.py --check` (content validation, 31 pages),
+`build/css_audit.py` (stylesheet hygiene), `build/qa.py` (behaviour and accessibility,
+866 checks), `build/ui_audit.py` (display defects, dark theme),
+`build/ui_audit.py --light` (display defects, light theme),
+`build/layout_probe.py --width 1440` (layout quality) and
+`build/layout_probe.py --width 390` (layout quality). It exits non-zero on the first
+failure, so it is the command CI runs on every change.
+
+Individual gates:
+
+```bash
+python3 build/generate.py --check   # content validation, 31 pages
+python3 build/css_audit.py          # stylesheet hygiene
+python3 build/qa.py                 # behaviour & accessibility, 866 checks
+python3 build/ui_audit.py           # display defects, dark theme
+python3 build/ui_audit.py --light   # display defects, light theme
+python3 build/layout_probe.py       # layout quality, 1440px
+python3 build/layout_probe.py --width 390  # layout quality, 390px
+```
+
+CI runs `./bin/test` on every push and pull request and blocks merge on any failure.
+
 `build/css_audit.py` reads the stylesheet in both directions. Forward, it reports a class
 that the markup or the runtime names but the sheet never defines, which is how a
 component silently loses its design. Backward, it reports a rule nothing uses, which is
