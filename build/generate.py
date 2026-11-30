@@ -1401,7 +1401,34 @@ def render_domain(dkey, machine):
 {explorer_twin(d)}
 </section>"""
 
-    body = head + narrative_block + highlights_block + path_block + tree_block + strata + careers_block + explorer
+    # setup wizard: one-time per domain, asks career goal + self-assessment
+    wizard_options = "".join(
+        f'<label><input type="radio" name="career" value="{esc(s)}"> {esc(ROLES_BY_SLUG[s]["title"])}</label>'
+        for s in nd["careers"]
+    )
+    wizard = f"""<div class="dt-wizard" id="dt-wizard-{dkey}">
+<div class="dt-wizard-panel">
+<h2>Set up your path through {esc(d['label'])}</h2>
+<p>This runs once. Pick the career direction that interests you most, and your experience level. You can change your mind later by clearing site data.</p>
+<form>
+<div class="dt-wizard-options">
+{wizard_options}
+</div>
+<p style="margin-top:16px; font-size:0.78rem; color:var(--ink-3);">Experience level</p>
+<div class="dt-wizard-options">
+<label><input type="radio" name="level" value="beginner" checked> Beginner: I am new to this domain</label>
+<label><input type="radio" name="level" value="intermediate"> Intermediate: I know some of this already</label>
+<label><input type="radio" name="level" value="advanced"> Advanced: I have built real projects here</label>
+</div>
+<div class="dt-wizard-foot">
+<button type="button" class="btn" onclick="this.closest('.dt-wizard').classList.remove('open');">Skip</button>
+<button type="submit" class="btn">Start</button>
+</div>
+</form>
+</div>
+</div>"""
+
+    body = head + narrative_block + highlights_block + path_block + tree_block + wizard + strata + careers_block + explorer
     return shell(d["label"], f"{d['blurb']} {fmt_count(d['files'])} files, {len(d['roots'])} roots, with narrative, highlights, learning path and career links.", dkey, hue, body)
 
 

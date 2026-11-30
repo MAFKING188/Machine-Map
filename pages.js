@@ -799,6 +799,131 @@
     var d = MM.domainByKey(key);
     if (d) renderDomainPage(d);
     renderSortable();
+    initDecisionTree(d.key);
+  }
+
+  /* ------------------------------------------------------ decision tree */
+
+  /* localStorage key per domain. Progress is a map of nodeId -> true. */
+  function dtStorageKey(domainKey) {
+    return 'mm-dt-progress-' + domainKey;
+  }
+
+  function dtLoadProgress(domainKey) {
+    try {
+      var raw = localStorage.getItem(dtStorageKey(domainKey));
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return {};
+  }
+
+  function dtSaveProgress(domainKey, progress) {
+    try {
+      localStorage.setItem(dtStorageKey(domainKey), JSON.stringify(progress));
+    } catch (e) {}
+  }
+
+  function dtIsDone(progress, nodeId) {
+    return !!progress[nodeId];
+  }
+
+  /* A node can be unlocked when all its prerequisites are done. Root nodes
+     (no prereqs) are always unlockable. */
+  function dtCanUnlock(node, progress) {
+    var prereqs = node.getAttribute('data-prereqs');
+    if (!prereqs || !prereqs.trim()) return true;
+    var list = prereqs.split(',').filter(Boolean);
+    return list.every(function (p) { return dtIsDone(progress, p); });
+  }
+
+  function dtRender(domainKey) {
+    var progress = dtLoadProgress(domainKey);
+    var nodes = document.querySelectorAll('.dt-node[data-node-id]');
+    nodes.forEach(function (node) {
+      var id = node.getAttribute('data-node-id');
+      var done = dtIsDone(progress, id);
+      var canUnlock = dtCanUnlock(node, progress);
+
+      node.classList.toggle('done', done);
+      node.classList.toggle('locked', !done && !canUnlock);
+      node.classList.toggle('available', !done && canUnlock);
+
+      node.setAttribute('aria-expanded', done ? 'true' : 'false');
+      if (done) {
+        node.setAttribute('aria-label', 'Completed');
+      } else if (!canUnlock) {
+        node.setAttribute('aria-label', 'Locked: complete prerequisites first');
+      } else {
+        node.setAttribute('aria-label', 'Click to mark complete');
+      }
+    });
+  }
+
+  function dtToggle(node, domainKey) {
+    var id = node.getAttribute('data-node-id');
+    var progress = dtLoadProgress(domainKey);
+
+    if (dtIsDone(progress, id)) {
+      delete progress[id];
+    } else {
+      if (!dtCanUnlock(node, progress)) return;
+      progress[id] = true;
+    }
+
+    dtSaveProgress(domainKey, progress);
+    dtRender(domainKey);
+  }
+
+  function initDecisionTree(domainKey) {
+    var container = document.querySelector('.dt-glass');
+    if (!container) return;
+
+    /* check wizard: if not yet completed for this domain, show it */
+    try {
+      var wizardDone = localStorage.getItem('mm-dt-wizard-' + domainKey);
+    } catch (e) {
+      var wizardDone = null;
+    }
+    if (!wizardDone) {
+      var wizard = document.getElementById('dt-wizard-' + domainKey);
+      if (wizard) {
+        wizard.classList.add('open');
+        var form = wizard.querySelector('form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var career = form.querySelector('input[name="career"]:checked');
+            var level = form.querySelector('input[name="level"]:checked');
+            if (!career || !level) return;
+            try {
+              localStorage.setItem('mm-dt-wizard-' + domainKey, '1');
+              /* bias: mark the career-relevant starter node as available */
+              var progress = dtLoadProgress(domainKey);
+              var starter = container.querySelector('[data-career="' + career.value + '"]:not([data-prereqs])');
+              if (starter && level.value === 'advanced') {
+                progress[starter.getAttribute('data-node-id')] = true;
+              }
+              dtSaveProgress(domainKey, progress);
+            } catch (e2) {}
+            wizard.classList.remove('open');
+            dtRender(domainKey);
+          });
+        }
+        return;
+      }
+    }
+
+    dtRender(domainKey);
+
+    /* click handlers on node cards */
+    container.addEventListener('click', function (e) {
+      var card = e.target.closest('.dt-node-card');
+      if (!card) return;
+      var node = card.closest('.dt-node');
+      if (!node) return;
+      if (node.classList.contains('locked')) return;
+      dtToggle(node, domainKey);
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -57,7 +57,27 @@
 </section><section class="band scroll-rise">
 <div class="band-head"><h2 class="band-label">Learning decision tree</h2><span class="band-rule"></span><span class="band-note">branch by prerequisite, career outcome at each leaf</span></div>
 <div class="dt-glass"><div class="dt-branch"><div class="dt-node" data-node-id="do-root" data-prereqs="" data-career="" role="treeitem" aria-expanded="true"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">DevOps entry</span></div><p class="dt-desc">Reference shelf first, then containers and pipelines, then infrastructure as code versus observability.</p></div></div><div class="dt-node" data-node-id="do-shelf" data-prereqs="" data-career="backend" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">The reference shelf</span><span class="dt-badge dt-hours">6h</span><span class="dt-badge dt-diff">1/5</span><span class="dt-badge dt-career">backend</span></div><p class="dt-desc">Eighteen language notes, used as a shelf rather than as a syllabus.</p><a class="dt-evidence" href="../DEVOPS/BOOKS/GitNotesForProfessionals.pdf">DEVOPS/BOOKS/GitNotesForProfessionals.pdf</a></div></div><div class="dt-node" data-node-id="do-shell" data-prereqs="do-shelf" data-career="linux-systems" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Shell and automation</span><span class="dt-badge dt-hours">8h</span><span class="dt-badge dt-diff">2/5</span><span class="dt-badge dt-career">linux-systems</span></div><p class="dt-desc">The hundred scripts in the bash directory and the CPU governor service.</p><a class="dt-evidence" href="../../auto-cpufreq">~/auto-cpufreq</a></div></div><div class="dt-node" data-node-id="do-containers" data-prereqs="do-shell" data-career="devops" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Containers</span><span class="dt-badge dt-hours">8h</span><span class="dt-badge dt-diff">3/5</span><span class="dt-badge dt-career">devops</span></div><p class="dt-desc">The Docker reference, then the real Dockerfile in the OpenVINO tree.</p><a class="dt-evidence" href="../DEVOPS/DOCKER.pdf">DEVOPS/DOCKER.pdf</a></div></div><div class="dt-node" data-node-id="do-pipeline" data-prereqs="do-containers" data-career="devops" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Build pipelines</span><span class="dt-badge dt-hours">8h</span><span class="dt-badge dt-diff">3/5</span><span class="dt-badge dt-career">devops</span></div><p class="dt-desc">The Vite pipeline in the portfolio and the Jenkinsfile in the notebook tree.</p><a class="dt-evidence" href="../Stage/Portfolio/vite.config.js">Stage/Portfolio/vite.config.js</a></div></div><div class="dt-node" data-node-id="do-iac" data-prereqs="do-pipeline" data-career="devops" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Configuration as code</span><span class="dt-badge dt-hours">12h</span><span class="dt-badge dt-diff">4/5</span><span class="dt-badge dt-career">devops</span></div><p class="dt-desc">The dotfile tree, maintained by hand, the largest opportunity in this domain.</p><a class="dt-evidence" href="../../Ubuntu-Hyprland">~/Ubuntu-Hyprland</a></div></div><div class="dt-node" data-node-id="do-obs" data-prereqs="do-pipeline" data-career="linux-systems" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Observability and provisioning</span><span class="dt-badge dt-hours">10h</span><span class="dt-badge dt-diff">4/5</span><span class="dt-badge dt-career">linux-systems</span></div><p class="dt-desc">The two things that do not exist yet and are the plan in the DevOps dossier.</p><a class="dt-evidence" href="../DEVOPS/DevOps_CheetSheet.pdf">DEVOPS/DevOps_CheetSheet.pdf</a></div></div></div></div>
-</section><section class="band scroll-rise" data-mount="strata">
+</section><div class="dt-wizard" id="dt-wizard-devops">
+<div class="dt-wizard-panel">
+<h2>Set up your path through DevOps and infrastructure</h2>
+<p>This runs once. Pick the career direction that interests you most, and your experience level. You can change your mind later by clearing site data.</p>
+<form>
+<div class="dt-wizard-options">
+<label><input type="radio" name="career" value="devops"> DevOps and Platform Engineer</label><label><input type="radio" name="career" value="linux-systems"> Linux and Systems Engineer</label><label><input type="radio" name="career" value="backend"> Backend and Software Engineer</label>
+</div>
+<p style="margin-top:16px; font-size:0.78rem; color:var(--ink-3);">Experience level</p>
+<div class="dt-wizard-options">
+<label><input type="radio" name="level" value="beginner" checked> Beginner: I am new to this domain</label>
+<label><input type="radio" name="level" value="intermediate"> Intermediate: I know some of this already</label>
+<label><input type="radio" name="level" value="advanced"> Advanced: I have built real projects here</label>
+</div>
+<div class="dt-wizard-foot">
+<button type="button" class="btn" onclick="this.closest('.dt-wizard').classList.remove('open');">Skip</button>
+<button type="submit" class="btn">Start</button>
+</div>
+</form>
+</div>
+</div><section class="band scroll-rise" data-mount="strata">
 <div class="live-region">
 <div class="strata-head">
 <span class="band-label">Deep time strata</span>

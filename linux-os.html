@@ -57,7 +57,27 @@
 </section><section class="band scroll-rise">
 <div class="band-head"><h2 class="band-label">Learning decision tree</h2><span class="band-rule"></span><span class="band-note">branch by prerequisite, career outcome at each leaf</span></div>
 <div class="dt-glass"><div class="dt-branch"><div class="dt-node" data-node-id="os-root" data-prereqs="" data-career="" role="treeitem" aria-expanded="true"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Linux and OS entry</span></div><p class="dt-desc">Operating systems theory first, then Unix programming and concurrency, then bare metal or operating the real machine.</p></div></div><div class="dt-node" data-node-id="os-theory" data-prereqs="" data-career="linux-systems" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Operating systems theory</span><span class="dt-badge dt-hours">10h</span><span class="dt-badge dt-diff">2/5</span><span class="dt-badge dt-career">linux-systems</span></div><p class="dt-desc">The course books and the from zero to one text.</p><a class="dt-evidence" href="../CYCLE/os/Operating_Systems_From_0_to_1.pdf">CYCLE/os/Operating_Systems_From_0_to_1.pdf</a></div></div><div class="dt-node" data-node-id="os-unix" data-prereqs="os-theory" data-career="linux-systems" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Unix programming</span><span class="dt-badge dt-hours">10h</span><span class="dt-badge dt-diff">3/5</span><span class="dt-badge dt-career">linux-systems</span></div><p class="dt-desc">The Unix programming environment and the systems programming book.</p><a class="dt-evidence" href="../CYCLE/os/BOOKS/UNIXProgrammingEnvironment.pdf">CYCLE/os/BOOKS/UNIXProgrammingEnvironment.pdf</a></div></div><div class="dt-node" data-node-id="os-concurrency" data-prereqs="os-unix" data-career="linux-systems" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Concurrency laboratory</span><span class="dt-badge dt-hours">10h</span><span class="dt-badge dt-diff">3/5</span><span class="dt-badge dt-career">linux-systems</span></div><p class="dt-desc">The thread exercises, run and compiled, with solutions available.</p><a class="dt-evidence" href="../CYCLE/os/Thread/threads.c">CYCLE/os/Thread/threads.c</a></div></div><div class="dt-node" data-node-id="os-c" data-prereqs="os-concurrency" data-career="embedded" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">C practicals</span><span class="dt-badge dt-hours">8h</span><span class="dt-badge dt-diff">2/5</span><span class="dt-badge dt-career">embedded</span></div><p class="dt-desc">The operating systems practical directory, sources and binaries together.</p><a class="dt-evidence" href="../CYCLE/os/TP/Tp3.c">CYCLE/os/TP/Tp3.c</a></div></div><div class="dt-node" data-node-id="os-bare" data-prereqs="os-c" data-career="embedded" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Bare metal</span><span class="dt-badge dt-hours">12h</span><span class="dt-badge dt-diff">5/5</span><span class="dt-badge dt-career">embedded</span></div><p class="dt-desc">Phase one STM32 work: a main file and a register header.</p><a class="dt-evidence" href="../CYCLE/os/PROJECTS/Phase1_BareMetal/main.c">CYCLE/os/PROJECTS/Phase1_BareMetal/main.c</a></div></div><div class="dt-node" data-node-id="os-operate" data-prereqs="os-concurrency" data-career="devops" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Operating the real machine</span><span class="dt-badge dt-hours">10h</span><span class="dt-badge dt-diff">3/5</span><span class="dt-badge dt-career">devops</span></div><p class="dt-desc">The eighteen thousand file desktop environment and the governor service.</p><a class="dt-evidence" href="../../auto-cpufreq">~/auto-cpufreq</a></div></div></div></div>
-</section><section class="band scroll-rise" data-mount="strata">
+</section><div class="dt-wizard" id="dt-wizard-linux-os">
+<div class="dt-wizard-panel">
+<h2>Set up your path through Linux and operating systems</h2>
+<p>This runs once. Pick the career direction that interests you most, and your experience level. You can change your mind later by clearing site data.</p>
+<form>
+<div class="dt-wizard-options">
+<label><input type="radio" name="career" value="linux-systems"> Linux and Systems Engineer</label><label><input type="radio" name="career" value="embedded"> Embedded and RTOS Engineer</label><label><input type="radio" name="career" value="devops"> DevOps and Platform Engineer</label>
+</div>
+<p style="margin-top:16px; font-size:0.78rem; color:var(--ink-3);">Experience level</p>
+<div class="dt-wizard-options">
+<label><input type="radio" name="level" value="beginner" checked> Beginner: I am new to this domain</label>
+<label><input type="radio" name="level" value="intermediate"> Intermediate: I know some of this already</label>
+<label><input type="radio" name="level" value="advanced"> Advanced: I have built real projects here</label>
+</div>
+<div class="dt-wizard-foot">
+<button type="button" class="btn" onclick="this.closest('.dt-wizard').classList.remove('open');">Skip</button>
+<button type="submit" class="btn">Start</button>
+</div>
+</form>
+</div>
+</div><section class="band scroll-rise" data-mount="strata">
 <div class="live-region">
 <div class="strata-head">
 <span class="band-label">Deep time strata</span>

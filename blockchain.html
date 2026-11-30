@@ -57,7 +57,27 @@
 </section><section class="band scroll-rise">
 <div class="band-head"><h2 class="band-label">Learning decision tree</h2><span class="band-rule"></span><span class="band-note">branch by prerequisite, career outcome at each leaf</span></div>
 <div class="dt-glass"><div class="dt-branch"><div class="dt-node" data-node-id="bc-root" data-prereqs="" data-career="" role="treeitem" aria-expanded="true"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Blockchain entry</span></div><p class="dt-desc">Read primary sources before courses, then choose between building contracts and adversarial analysis.</p></div></div><div class="dt-node" data-node-id="bc-sources" data-prereqs="" data-career="research" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Primary sources first</span><span class="dt-badge dt-hours">5h</span><span class="dt-badge dt-diff">2/5</span><span class="dt-badge dt-career">research</span></div><p class="dt-desc">The Bitcoin and Ethereum white papers, read before any course.</p><a class="dt-evidence" href="../BLOCKCHAIN/WHITEPAPER/3134434.3136559.pdf">BLOCKCHAIN/WHITEPAPER/3134434.3136559.pdf</a></div></div><div class="dt-node" data-node-id="bc-protocol" data-prereqs="bc-sources" data-career="research" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Protocol layer</span><span class="dt-badge dt-hours">10h</span><span class="dt-badge dt-diff">3/5</span><span class="dt-badge dt-career">research</span></div><p class="dt-desc">The MIT sessions in order, where the consensus arguments actually live.</p><a class="dt-evidence" href="../BLOCKCHAIN/MIT-COURSE">BLOCKCHAIN/MIT-COURSE</a></div></div><div class="dt-node" data-node-id="bc-contract" data-prereqs="bc-protocol" data-career="blockchain" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Write and test a contract</span><span class="dt-badge dt-hours">8h</span><span class="dt-badge dt-diff">4/5</span><span class="dt-badge dt-career">blockchain</span></div><p class="dt-desc">The Solidity project directory, where this path stops.</p><a class="dt-evidence" href="../BLOCKCHAIN/PROJECTS/Solidity">BLOCKCHAIN/PROJECTS/Solidity</a></div></div><div class="dt-node" data-node-id="bc-adversarial" data-prereqs="bc-protocol" data-career="research" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Adversarial reading</span><span class="dt-badge dt-hours">6h</span><span class="dt-badge dt-diff">3/5</span><span class="dt-badge dt-career">research</span></div><p class="dt-desc">Post quantum and electronic voting papers, where the answer is not obviously yes.</p><a class="dt-evidence" href="../BLOCKCHAIN/Towards_Post-Quantum_Blockchain_A_Review_on_Blockchain_Cryptography_Resistant_to_Quantum_Computing_Attacks.pdf">BLOCKCHAIN/Towards_Post-Quantum_Blockchain_A_Review_on_Blockchain_Cryptography_Resistant_to_Quantum_Computing_Attacks.pdf</a></div></div><div class="dt-node" data-node-id="bc-backend" data-prereqs="bc-protocol" data-career="backend" role="treeitem" aria-expanded="false"><div class="dt-node-card"><div class="dt-node-head"><span class="dt-title">Specialisation and project</span><span class="dt-badge dt-hours">10h</span><span class="dt-badge dt-diff">3/5</span><span class="dt-badge dt-career">backend</span></div><p class="dt-desc">The Coursera directories and the submitted basic blockchain project.</p><a class="dt-evidence" href="../BLOCKCHAIN/COURSERA/U6rSbwB8RBqq0m8AfIQa9g_c611e7e5ef574528b47e5a251064bef1_Blockchain_Basic_Project_July_19_2021.pdf">BLOCKCHAIN/COURSERA/U6rSbwB8RBqq0m8AfIQa9g_c611e7e5ef574528b47e5a251064bef1_Blockchain_Basic_Project_July_19_2021.pdf</a></div></div></div></div>
-</section><section class="band scroll-rise" data-mount="strata">
+</section><div class="dt-wizard" id="dt-wizard-blockchain">
+<div class="dt-wizard-panel">
+<h2>Set up your path through Blockchain</h2>
+<p>This runs once. Pick the career direction that interests you most, and your experience level. You can change your mind later by clearing site data.</p>
+<form>
+<div class="dt-wizard-options">
+<label><input type="radio" name="career" value="blockchain"> Blockchain Engineer</label><label><input type="radio" name="career" value="backend"> Backend and Software Engineer</label><label><input type="radio" name="career" value="research"> Research Engineer, AI Safety and Edge Systems</label>
+</div>
+<p style="margin-top:16px; font-size:0.78rem; color:var(--ink-3);">Experience level</p>
+<div class="dt-wizard-options">
+<label><input type="radio" name="level" value="beginner" checked> Beginner: I am new to this domain</label>
+<label><input type="radio" name="level" value="intermediate"> Intermediate: I know some of this already</label>
+<label><input type="radio" name="level" value="advanced"> Advanced: I have built real projects here</label>
+</div>
+<div class="dt-wizard-foot">
+<button type="button" class="btn" onclick="this.closest('.dt-wizard').classList.remove('open');">Skip</button>
+<button type="submit" class="btn">Start</button>
+</div>
+</form>
+</div>
+</div><section class="band scroll-rise" data-mount="strata">
 <div class="live-region">
 <div class="strata-head">
 <span class="band-label">Deep time strata</span>
