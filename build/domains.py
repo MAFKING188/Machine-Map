@@ -33,6 +33,71 @@ DOMAINS = {
         ("Polyglot maintenance", "Six languages across the domain, each with its own toolchain already configured on this machine.", E["helidon_dir"]),
     ],
     "careers": ["backend", "embedded", "devops"],
+    "decision_tree": {
+        "id": "prog-root",
+        "title": "Programming entry",
+        "description": "Start with language foundations or jump to a specialty based on what you already know.",
+        "children": [
+            {
+                "id": "prog-c-fundamentals",
+                "title": "C fundamentals",
+                "description": "Pointers, memory layout and the call boundary, written as exercises rather than read as theory.",
+                "evidence": E["tp3_c"],
+                "hours": 6,
+                "difficulty": 2,
+                "career": "embedded"
+            },
+            {
+                "id": "prog-three-ways",
+                "title": "The same problem three ways",
+                "description": "Stock simulator in procedural C, then object oriented C, then a trading expert advisor.",
+                "evidence": E["tr_metrics"],
+                "hours": 8,
+                "difficulty": 3,
+                "prereqs": ["prog-c-fundamentals"],
+                "career": "backend"
+            },
+            {
+                "id": "prog-systems",
+                "title": "Systems and embedded C",
+                "description": "Bare metal phase one: a main file and a hand written register header.",
+                "evidence": E["bare_main"],
+                "hours": 10,
+                "difficulty": 4,
+                "prereqs": ["prog-c-fundamentals"],
+                "career": "embedded"
+            },
+            {
+                "id": "prog-runtime",
+                "title": "A compiled managed runtime",
+                "description": "Helidon and Netty HTTP2, the first production-shaped Java stack.",
+                "evidence": E["helidon_http2"],
+                "hours": 8,
+                "difficulty": 3,
+                "prereqs": ["prog-three-ways"],
+                "career": "backend"
+            },
+            {
+                "id": "prog-backend",
+                "title": "Backend application engineering",
+                "description": "Laravel modular monolith across four bounded contexts with 165 PHPUnit tests.",
+                "evidence": E["atlas_zip"],
+                "hours": 12,
+                "difficulty": 4,
+                "prereqs": ["prog-runtime"],
+                "career": "backend"
+            },
+            {
+                "id": "prog-polyglot",
+                "title": "Polyglot maintenance",
+                "description": "Six languages across the domain, each with its own toolchain configured.",
+                "evidence": E["helidon_dir"],
+                "hours": 6,
+                "difficulty": 3,
+                "career": "devops"
+            },
+        ]
+    },
 },
 
 "blockchain": {
@@ -58,6 +123,62 @@ DOMAINS = {
         ("Write and test a contract", "The Solidity project directory, which is where this path stops.", E["bc_solidity"]),
     ],
     "careers": ["blockchain", "backend", "research"],
+    "decision_tree": {
+        "id": "bc-root",
+        "title": "Blockchain entry",
+        "description": "Read primary sources before courses, then choose between building contracts and adversarial analysis.",
+        "children": [
+            {
+                "id": "bc-sources",
+                "title": "Primary sources first",
+                "description": "The Bitcoin and Ethereum white papers, read before any course.",
+                "evidence": E["bc_eth_white"],
+                "hours": 5,
+                "difficulty": 2,
+                "career": "research"
+            },
+            {
+                "id": "bc-protocol",
+                "title": "Protocol layer",
+                "description": "The MIT sessions in order, where the consensus arguments actually live.",
+                "evidence": E["bc_mit"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["bc-sources"],
+                "career": "research"
+            },
+            {
+                "id": "bc-contract",
+                "title": "Write and test a contract",
+                "description": "The Solidity project directory, where this path stops.",
+                "evidence": E["bc_solidity"],
+                "hours": 8,
+                "difficulty": 4,
+                "prereqs": ["bc-protocol"],
+                "career": "blockchain"
+            },
+            {
+                "id": "bc-adversarial",
+                "title": "Adversarial reading",
+                "description": "Post quantum and electronic voting papers, where the answer is not obviously yes.",
+                "evidence": E["bc_postquantum"],
+                "hours": 6,
+                "difficulty": 3,
+                "prereqs": ["bc-protocol"],
+                "career": "research"
+            },
+            {
+                "id": "bc-backend",
+                "title": "Specialisation and project",
+                "description": "The Coursera directories and the submitted basic blockchain project.",
+                "evidence": E["bc_project_pdf"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["bc-protocol"],
+                "career": "backend"
+            },
+        ]
+    },
 },
 
 "cybersecurity": {
@@ -84,6 +205,72 @@ DOMAINS = {
         ("Reproduce and explain", "The HackerVerse script, written up with its vulnerability class and a safe test target.", E["hack_py"]),
     ],
     "careers": ["cybersecurity", "network-engineer", "linux-systems"],
+    "decision_tree": {
+        "id": "cs-root",
+        "title": "Cybersecurity entry",
+        "description": "Vendor curriculum first, then choose between laboratory work, packet analysis, or exploit reproduction.",
+        "children": [
+            {
+                "id": "cs-vendor",
+                "title": "Vendor curriculum",
+                "description": "Cisco Networking Academy module on devices and initial configuration, mirrored locally.",
+                "evidence": E["cisco_module1"],
+                "hours": 8,
+                "difficulty": 2,
+                "career": "network-engineer"
+            },
+            {
+                "id": "cs-challenge",
+                "title": "The thirty day challenge",
+                "description": "The structured Cybersecurity Month document with its own score sheet.",
+                "evidence": E["cyber_challenge"],
+                "hours": 6,
+                "difficulty": 2,
+                "prereqs": ["cs-vendor"],
+                "career": "cybersecurity"
+            },
+            {
+                "id": "cs-check",
+                "title": "The knowledge check, retaken",
+                "description": "First result is 56; target the second attempt using the per-module score sheet.",
+                "evidence": E["check_cyber"],
+                "hours": 4,
+                "difficulty": 2,
+                "prereqs": ["cs-challenge"],
+                "career": "cybersecurity"
+            },
+            {
+                "id": "cs-lab",
+                "title": "Network laboratory",
+                "description": "GNS3 topologies that turn the curriculum into something breakable.",
+                "evidence": E["gns3_vlans"],
+                "hours": 10,
+                "difficulty": 4,
+                "prereqs": ["cs-vendor"],
+                "career": "network-engineer"
+            },
+            {
+                "id": "cs-packet",
+                "title": "Packet analysis",
+                "description": "Link discovery captures and the switch configuration that produced them.",
+                "evidence": E["pcap_lldp"],
+                "hours": 6,
+                "difficulty": 3,
+                "prereqs": ["cs-lab"],
+                "career": "network-engineer"
+            },
+            {
+                "id": "cs-reproduce",
+                "title": "Reproduce and explain",
+                "description": "The HackerVerse script, written up with its vulnerability class and safe test target.",
+                "evidence": E["hack_py"],
+                "hours": 8,
+                "difficulty": 4,
+                "prereqs": ["cs-check", "cs-packet"],
+                "career": "cybersecurity"
+            },
+        ]
+    },
 },
 
 "ai-ml": {
@@ -110,6 +297,72 @@ DOMAINS = {
         ("Compiled deep learning", "The Java tree, whose roadmap is written against a specific course.", E["dl_roadmap"]),
     ],
     "careers": ["ai-ml", "computer-vision", "research"],
+    "decision_tree": {
+        "id": "ai-root",
+        "title": "AI and ML entry",
+        "description": "Foundations first, then choose between computer vision, language models, or compiled deep learning.",
+        "children": [
+            {
+                "id": "ai-foundations",
+                "title": "Foundations",
+                "description": "The course document, read in order, with derivations rather than only imports.",
+                "evidence": E["ml_course"],
+                "hours": 10,
+                "difficulty": 2,
+                "career": "research"
+            },
+            {
+                "id": "ai-practice",
+                "title": "Executed practice",
+                "description": "The practicals notebook, run clean, results checked against the recorded key.",
+                "evidence": E["ml_practicals"],
+                "hours": 12,
+                "difficulty": 3,
+                "prereqs": ["ai-foundations"],
+                "career": "ai-ml"
+            },
+            {
+                "id": "ai-vision",
+                "title": "Computer vision",
+                "description": "The vision course and notebook, plus the three graded IRSI series.",
+                "evidence": E["cv_course"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["ai-practice"],
+                "career": "computer-vision"
+            },
+            {
+                "id": "ai-inference",
+                "title": "Inference runtime",
+                "description": "The OpenVINO laboratory, with container recipe and pipeline skeleton.",
+                "evidence": E["openvino_nb"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["ai-practice"],
+                "career": "ai-ml"
+            },
+            {
+                "id": "ai-llm",
+                "title": "Language model applications",
+                "description": "LangChain set: assistant, chatbot manager, text to SQL bridge, voice listener.",
+                "evidence": E["lc_chatbot"],
+                "hours": 12,
+                "difficulty": 4,
+                "prereqs": ["ai-practice"],
+                "career": "ai-ml"
+            },
+            {
+                "id": "ai-java",
+                "title": "Compiled deep learning",
+                "description": "The Java training pipeline with its roadmap against a specific course.",
+                "evidence": E["dl_roadmap"],
+                "hours": 12,
+                "difficulty": 4,
+                "prereqs": ["ai-inference"],
+                "career": "ai-ml"
+            },
+        ]
+    },
 },
 
 "devops": {
@@ -136,6 +389,72 @@ DOMAINS = {
         ("Observability and provisioning", "The two things that do not exist yet and are the plan in the DevOps dossier.", E["devops_cheat"]),
     ],
     "careers": ["devops", "linux-systems", "backend"],
+    "decision_tree": {
+        "id": "do-root",
+        "title": "DevOps entry",
+        "description": "Reference shelf first, then containers and pipelines, then infrastructure as code versus observability.",
+        "children": [
+            {
+                "id": "do-shelf",
+                "title": "The reference shelf",
+                "description": "Eighteen language notes, used as a shelf rather than as a syllabus.",
+                "evidence": E["books_git"],
+                "hours": 6,
+                "difficulty": 1,
+                "career": "backend"
+            },
+            {
+                "id": "do-shell",
+                "title": "Shell and automation",
+                "description": "The hundred scripts in the bash directory and the CPU governor service.",
+                "evidence": E["cpufreq"],
+                "hours": 8,
+                "difficulty": 2,
+                "prereqs": ["do-shelf"],
+                "career": "linux-systems"
+            },
+            {
+                "id": "do-containers",
+                "title": "Containers",
+                "description": "The Docker reference, then the real Dockerfile in the OpenVINO tree.",
+                "evidence": E["docker_pdf"],
+                "hours": 8,
+                "difficulty": 3,
+                "prereqs": ["do-shell"],
+                "career": "devops"
+            },
+            {
+                "id": "do-pipeline",
+                "title": "Build pipelines",
+                "description": "The Vite pipeline in the portfolio and the Jenkinsfile in the notebook tree.",
+                "evidence": E["portfolio_vite"],
+                "hours": 8,
+                "difficulty": 3,
+                "prereqs": ["do-containers"],
+                "career": "devops"
+            },
+            {
+                "id": "do-iac",
+                "title": "Configuration as code",
+                "description": "The dotfile tree, maintained by hand, the largest opportunity in this domain.",
+                "evidence": E["hyprland"],
+                "hours": 12,
+                "difficulty": 4,
+                "prereqs": ["do-pipeline"],
+                "career": "devops"
+            },
+            {
+                "id": "do-obs",
+                "title": "Observability and provisioning",
+                "description": "The two things that do not exist yet and are the plan in the DevOps dossier.",
+                "evidence": E["devops_cheat"],
+                "hours": 10,
+                "difficulty": 4,
+                "prereqs": ["do-pipeline"],
+                "career": "linux-systems"
+            },
+        ]
+    },
 },
 
 "mobile-dev": {
@@ -162,6 +481,72 @@ DOMAINS = {
         ("Delivery", "The dated archives and the submission packages, which are the shape of work handed to a marker.", E["mob_zip"]),
     ],
     "careers": ["mobile", "frontend", "backend"],
+    "decision_tree": {
+        "id": "mob-root",
+        "title": "Mobile development entry",
+        "description": "Kotlin language first, then Compose, then applied projects, then architecture versus delivery.",
+        "children": [
+            {
+                "id": "mob-kotlin",
+                "title": "The Kotlin language",
+                "description": "Course material and the two graded practical scripts, with the diagram document.",
+                "evidence": E["mob_kotlin_pdf"],
+                "hours": 8,
+                "difficulty": 2,
+                "career": "mobile"
+            },
+            {
+                "id": "mob-platform",
+                "title": "The platform",
+                "description": "The Android and Kotlin lesson document and its PDF companion.",
+                "evidence": E["mob_lesson"],
+                "hours": 6,
+                "difficulty": 2,
+                "prereqs": ["mob-kotlin"],
+                "career": "mobile"
+            },
+            {
+                "id": "mob-compose",
+                "title": "Compose",
+                "description": "The official training path reply application, anchoring the mental model.",
+                "evidence": E["as_compose"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["mob-platform"],
+                "career": "mobile"
+            },
+            {
+                "id": "mob-projects",
+                "title": "Applied projects",
+                "description": "Calculator, unit converter, grade manager, list view and detail activity applications.",
+                "evidence": E["as_listview"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["mob-compose"],
+                "career": "frontend"
+            },
+            {
+                "id": "mob-arch",
+                "title": "Architecture before code",
+                "description": "Knowledge platform schema and university attendance report.",
+                "evidence": E["mob_swarm"],
+                "hours": 8,
+                "difficulty": 4,
+                "prereqs": ["mob-projects"],
+                "career": "backend"
+            },
+            {
+                "id": "mob-delivery",
+                "title": "Delivery",
+                "description": "Dated archives and submission packages, the shape of work handed to a marker.",
+                "evidence": E["mob_zip"],
+                "hours": 6,
+                "difficulty": 3,
+                "prereqs": ["mob-projects"],
+                "career": "mobile"
+            },
+        ]
+    },
 },
 
 "web-dev": {
@@ -188,6 +573,72 @@ DOMAINS = {
         ("Offline and progressive enhancement", "The service worker and background sync in the Atlas archive.", E["atlas_zip"]),
     ],
     "careers": ["frontend", "mobile", "backend"],
+    "decision_tree": {
+        "id": "web-root",
+        "title": "Web development entry",
+        "description": "HTML and CSS from scratch, then component systems, then a personal application, then build tooling or design systems.",
+        "children": [
+            {
+                "id": "web-html",
+                "title": "HTML and CSS from scratch",
+                "description": "Assignment one, with the report written in HTML, PDF and LaTeX.",
+                "evidence": E["web_tp1_html"],
+                "hours": 8,
+                "difficulty": 1,
+                "career": "frontend"
+            },
+            {
+                "id": "web-components",
+                "title": "Component systems",
+                "description": "The Bootstrap migration practical, where hand written layout must give way to components.",
+                "evidence": E["web_tp2_pdf"],
+                "hours": 8,
+                "difficulty": 2,
+                "prereqs": ["web-html"],
+                "career": "frontend"
+            },
+            {
+                "id": "web-app",
+                "title": "A personal application",
+                "description": "The portfolio application and its stylesheet, through to assignment six.",
+                "evidence": E["web_portfolio"],
+                "hours": 12,
+                "difficulty": 3,
+                "prereqs": ["web-components"],
+                "career": "mobile"
+            },
+            {
+                "id": "web-build",
+                "title": "Build tooling",
+                "description": "The professional portfolio pipeline: Vite, Tailwind version 4, component injection.",
+                "evidence": E["portfolio_vite"],
+                "hours": 8,
+                "difficulty": 3,
+                "prereqs": ["web-app"],
+                "career": "frontend"
+            },
+            {
+                "id": "web-design",
+                "title": "Design systems",
+                "description": "The Atlas engine rule: all styles in CSS files, no inline utility classes.",
+                "evidence": E["atlas_report"],
+                "hours": 8,
+                "difficulty": 3,
+                "prereqs": ["web-app"],
+                "career": "backend"
+            },
+            {
+                "id": "web-offline",
+                "title": "Offline and progressive enhancement",
+                "description": "The service worker and background sync in the Atlas archive.",
+                "evidence": E["atlas_zip"],
+                "hours": 10,
+                "difficulty": 4,
+                "prereqs": ["web-build"],
+                "career": "frontend"
+            },
+        ]
+    },
 },
 
 "linux-os": {
@@ -214,6 +665,72 @@ DOMAINS = {
         ("Operating the real machine", "The eighteen thousand file desktop environment and the governor service.", E["cpufreq"]),
     ],
     "careers": ["linux-systems", "embedded", "devops"],
+    "decision_tree": {
+        "id": "os-root",
+        "title": "Linux and OS entry",
+        "description": "Operating systems theory first, then Unix programming and concurrency, then bare metal or operating the real machine.",
+        "children": [
+            {
+                "id": "os-theory",
+                "title": "Operating systems theory",
+                "description": "The course books and the from zero to one text.",
+                "evidence": E["os_zero_one"],
+                "hours": 10,
+                "difficulty": 2,
+                "career": "linux-systems"
+            },
+            {
+                "id": "os-unix",
+                "title": "Unix programming",
+                "description": "The Unix programming environment and the systems programming book.",
+                "evidence": E["os_unix_env"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["os-theory"],
+                "career": "linux-systems"
+            },
+            {
+                "id": "os-concurrency",
+                "title": "Concurrency laboratory",
+                "description": "The thread exercises, run and compiled, with solutions available.",
+                "evidence": E["thread_c"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["os-unix"],
+                "career": "linux-systems"
+            },
+            {
+                "id": "os-c",
+                "title": "C practicals",
+                "description": "The operating systems practical directory, sources and binaries together.",
+                "evidence": E["tp3_c"],
+                "hours": 8,
+                "difficulty": 2,
+                "prereqs": ["os-concurrency"],
+                "career": "embedded"
+            },
+            {
+                "id": "os-bare",
+                "title": "Bare metal",
+                "description": "Phase one STM32 work: a main file and a register header.",
+                "evidence": E["bare_main"],
+                "hours": 12,
+                "difficulty": 5,
+                "prereqs": ["os-c"],
+                "career": "embedded"
+            },
+            {
+                "id": "os-operate",
+                "title": "Operating the real machine",
+                "description": "The eighteen thousand file desktop environment and the governor service.",
+                "evidence": E["cpufreq"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["os-concurrency"],
+                "career": "devops"
+            },
+        ]
+    },
 },
 
 "networking": {
@@ -240,6 +757,72 @@ DOMAINS = {
         ("The gaps, in order", "OSPF, then IPv6, then automation, then monitoring, then the certification.", E["net_project"]),
     ],
     "careers": ["network-engineer", "cybersecurity", "devops"],
+    "decision_tree": {
+        "id": "net-root",
+        "title": "Networking entry",
+        "description": "Vendor curriculum first, then virtual laboratory and packet tracer, then applied reports and named gaps.",
+        "children": [
+            {
+                "id": "net-vendor",
+                "title": "Vendor curriculum",
+                "description": "The Networking Academy module on devices and initial configuration, mirrored locally.",
+                "evidence": E["cisco_module1"],
+                "hours": 10,
+                "difficulty": 2,
+                "career": "network-engineer"
+            },
+            {
+                "id": "net-reference",
+                "title": "Reference",
+                "description": "The CCNA material and Tanenbaum, read in parallel rather than sequentially.",
+                "evidence": E["ccna_pdf"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["net-vendor"],
+                "career": "network-engineer"
+            },
+            {
+                "id": "net-lab",
+                "title": "Virtual laboratory",
+                "description": "GNS3 topologies: VLANs, then VTP, then RIP, each with its own configuration.",
+                "evidence": E["gns3_vlans"],
+                "hours": 12,
+                "difficulty": 4,
+                "prereqs": ["net-reference"],
+                "career": "network-engineer"
+            },
+            {
+                "id": "net-packet",
+                "title": "Packet tracer practicals",
+                "description": "The activity set: basic connectivity, logical and physical exploration, IOS show commands.",
+                "evidence": E["pt_basic"],
+                "hours": 8,
+                "difficulty": 3,
+                "prereqs": ["net-lab"],
+                "career": "network-engineer"
+            },
+            {
+                "id": "net-reports",
+                "title": "Applied reports",
+                "description": "The signed practical documents for the second year networking course.",
+                "evidence": E["net_tp2"],
+                "hours": 6,
+                "difficulty": 2,
+                "prereqs": ["net-packet"],
+                "career": "cybersecurity"
+            },
+            {
+                "id": "net-gaps",
+                "title": "The gaps, in order",
+                "description": "OSPF, then IPv6, then automation, then monitoring, then certification.",
+                "evidence": E["net_project"],
+                "hours": 12,
+                "difficulty": 4,
+                "prereqs": ["net-reports"],
+                "career": "devops"
+            },
+        ]
+    },
 },
 
 "data-sql": {
@@ -266,6 +849,72 @@ DOMAINS = {
         ("Scenario modelling", "The final module, answered with a written conclusion and the query published beside it.", E["sql_scenario"]),
     ],
     "careers": ["data", "ai-ml", "backend"],
+    "decision_tree": {
+        "id": "sql-root",
+        "title": "Data and SQL entry",
+        "description": "Query fundamentals first, then aggregation and analytic SQL, then performance versus concurrency versus scenario modelling.",
+        "children": [
+            {
+                "id": "sql-queries",
+                "title": "Query fundamentals",
+                "description": "The first four modules: insertion, retrieval, filtering, ordering and limiting.",
+                "evidence": E["sql_curriculum"],
+                "hours": 10,
+                "difficulty": 2,
+                "career": "data"
+            },
+            {
+                "id": "sql-agg",
+                "title": "Aggregation and grouping",
+                "description": "The aggregate and grouping modules, then both join modules.",
+                "evidence": E["sql_notes"],
+                "hours": 8,
+                "difficulty": 2,
+                "prereqs": ["sql-queries"],
+                "career": "data"
+            },
+            {
+                "id": "sql-analytic",
+                "title": "Analytic SQL",
+                "description": "The two window function modules and the common table expression module.",
+                "evidence": E["sql_qa"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["sql-agg"],
+                "career": "backend"
+            },
+            {
+                "id": "sql-perf",
+                "title": "Performance",
+                "description": "The indexing module, applied to the numerical dataset with execution plans.",
+                "evidence": E["sql_indexing"],
+                "hours": 10,
+                "difficulty": 4,
+                "prereqs": ["sql-analytic"],
+                "career": "data"
+            },
+            {
+                "id": "sql-concur",
+                "title": "Concurrency",
+                "description": "The transactions module, with a lost update reproduced and then fixed.",
+                "evidence": E["sql_concurrency"],
+                "hours": 10,
+                "difficulty": 4,
+                "prereqs": ["sql-analytic"],
+                "career": "backend"
+            },
+            {
+                "id": "sql-scenario",
+                "title": "Scenario modelling",
+                "description": "The final module, answered with a written conclusion and the query published beside it.",
+                "evidence": E["sql_scenario"],
+                "hours": 10,
+                "difficulty": 4,
+                "prereqs": ["sql-perf", "sql-concur"],
+                "career": "ai-ml"
+            },
+        ]
+    },
 },
 
 "research": {
@@ -292,6 +941,72 @@ DOMAINS = {
         ("Measurement", "One falsifiable claim and the smallest experiment that could break it.", E["research_plan"]),
     ],
     "careers": ["research", "ai-ml", "embedded"],
+    "decision_tree": {
+        "id": "res-root",
+        "title": "Research entry",
+        "description": "Affiliation and access first, then field reading, then specification and self-attack, then external validation.",
+        "children": [
+            {
+                "id": "res-affiliation",
+                "title": "Affiliation and access",
+                "description": "The student member certificate and the chapter structure behind it.",
+                "evidence": E["cert_ieee"],
+                "hours": 4,
+                "difficulty": 1,
+                "career": "research"
+            },
+            {
+                "id": "res-reading",
+                "title": "Field reading",
+                "description": "The two IEEE shelves: biometrics, then computer, network and software design.",
+                "evidence": E["ieee_bio"],
+                "hours": 10,
+                "difficulty": 2,
+                "prereqs": ["res-affiliation"],
+                "career": "research"
+            },
+            {
+                "id": "res-spec",
+                "title": "Specification",
+                "description": "The EdgeGuard master specification, written before any implementation.",
+                "evidence": E["eg_spec"],
+                "hours": 12,
+                "difficulty": 4,
+                "prereqs": ["res-reading"],
+                "career": "embedded"
+            },
+            {
+                "id": "res-attack",
+                "title": "Self attack",
+                "description": "The loophole analysis and the integrated mapping analysis.",
+                "evidence": E["eg_loophole"],
+                "hours": 10,
+                "difficulty": 4,
+                "prereqs": ["res-spec"],
+                "career": "research"
+            },
+            {
+                "id": "res-grant",
+                "title": "External validation",
+                "description": "The grant proposal, filled in and submitted, then the paper.",
+                "evidence": E["eg_grant"],
+                "hours": 15,
+                "difficulty": 5,
+                "prereqs": ["res-attack"],
+                "career": "research"
+            },
+            {
+                "id": "res-measure",
+                "title": "Measurement",
+                "description": "One falsifiable claim and the smallest experiment that could break it.",
+                "evidence": E["research_plan"],
+                "hours": 10,
+                "difficulty": 5,
+                "prereqs": ["res-grant"],
+                "career": "ai-ml"
+            },
+        ]
+    },
 },
 
 "projects": {
@@ -318,6 +1033,72 @@ DOMAINS = {
         ("Measurement", "A backtest with costs and an out of sample split, which is what is missing.", E["mq_dashboard"]),
     ],
     "careers": ["quant-trading", "backend", "research"],
+    "decision_tree": {
+        "id": "proj-root",
+        "title": "Projects entry",
+        "description": "Identity and positioning first, then the flagship project, then delivery discipline, then independent systems.",
+        "children": [
+            {
+                "id": "proj-identity",
+                "title": "Identity and positioning",
+                "description": "The resume draft and the applications plan, which define three deliberate paths.",
+                "evidence": E["resume_draft"],
+                "hours": 6,
+                "difficulty": 2,
+                "career": "research"
+            },
+            {
+                "id": "proj-atlas",
+                "title": "The flagship project",
+                "description": "The Atlas Learning Engine: source archive, engineering report and demonstration video.",
+                "evidence": E["atlas_report"],
+                "hours": 15,
+                "difficulty": 4,
+                "prereqs": ["proj-identity"],
+                "career": "backend"
+            },
+            {
+                "id": "proj-delivery",
+                "title": "Delivery discipline",
+                "description": "The checklist, which decides what is actually sent and what is not.",
+                "evidence": E["atlas_zip"],
+                "hours": 8,
+                "difficulty": 3,
+                "prereqs": ["proj-atlas"],
+                "career": "backend"
+            },
+            {
+                "id": "proj-mt",
+                "title": "Independent system",
+                "description": "The MetaTrader tree: manifest, research log, agent pipeline, lessons.",
+                "evidence": E["mq_manifest"],
+                "hours": 15,
+                "difficulty": 5,
+                "prereqs": ["proj-delivery"],
+                "career": "quant-trading"
+            },
+            {
+                "id": "proj-presentation",
+                "title": "Presentation",
+                "description": "The video curriculum build scripts and the generated cards.",
+                "evidence": E["make_cv_cards"],
+                "hours": 10,
+                "difficulty": 3,
+                "prereqs": ["proj-mt"],
+                "career": "backend"
+            },
+            {
+                "id": "proj-measurement",
+                "title": "Measurement",
+                "description": "A backtest with costs and an out of sample split, what is still missing.",
+                "evidence": E["mq_dashboard"],
+                "hours": 12,
+                "difficulty": 5,
+                "prereqs": ["proj-mt"],
+                "career": "quant-trading"
+            },
+        ]
+    },
 },
 
 }
