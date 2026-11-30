@@ -235,25 +235,6 @@
       return set;
     }
 
-    /* The panels of the plate own their space. A label is never placed over
-       the title, the lede, the rail or the telemetry, so no name is ever half
-       hidden. The blockers are the text blocks themselves, not the panels,
-       because the panels hold a lot of empty plate. */
-    function blockers() {
-      var out = [];
-      var c = canvas.getBoundingClientRect();
-      ['.plate-title', '.plate-lede', '.plate-legend', '.telemetry'].forEach(function (sel) {
-        var e = document.querySelector(sel);
-        if (!e) return;
-        var r = e.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        out.push({
-          x: r.left - c.left - 6, y: r.top - c.top - 6,
-          w: r.width + 12, h: r.height + 12
-        });
-      });
-      return out;
-    }
 
     function draw() {
       ctx.clearRect(0, 0, W, H);
@@ -323,67 +304,15 @@
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
         ctx.fillStyle = hexA(n.hue, dim ? ink.dimDisc : ink.discA);
         ctx.fill();
-      });
 
-      /* labels last, with collision avoidance: a body without a label is still
-         reachable through the legend and the table behind the field */
-      var placed = [];
-      var blocks = blockers();
-      /* a label never sits on another body either */
-      nodes.forEach(function (n) {
-        blocks.push({ x: n.x - n.r - 3, y: n.y - n.r - 3, w: n.r * 2 + 6, h: n.r * 2 + 6 });
-      });
-      var order = nodes.map(function (n, i) { return i; }).sort(function (a, b) {
-        return nodes[b].r - nodes[a].r;
-      });
-
-      order.forEach(function (i) {
-        var n = nodes[i];
-        if (focused >= 0 && i !== focused && !near[i]) return;
-        var title = n.d.label.toUpperCase();
-        var sub = MM.fmtCount(n.d.files) + ' FILES';
-        ctx.font = '500 12px "JetBrains Mono", ui-monospace, monospace';
-        var w = Math.max(ctx.measureText(title).width, ctx.measureText(sub).width) + 4;
-        var h = 26;
-
-        var candidates = [
-          { x: n.x + n.r + 11, y: n.y - 1, align: 'left' },
-          { x: n.x - n.r - 11, y: n.y - 1, align: 'right' },
-          { x: n.x, y: n.y + n.r + 15, align: 'center' },
-          { x: n.x, y: n.y - n.r - 18, align: 'center' },
-          { x: n.x + n.r + 13, y: n.y - n.r - 6, align: 'left' },
-          { x: n.x - n.r - 13, y: n.y - n.r - 6, align: 'right' },
-          { x: n.x + n.r + 13, y: n.y + n.r + 20, align: 'left' },
-          { x: n.x - n.r - 13, y: n.y + n.r + 20, align: 'right' }
-        ];
-
-        var chosen = null;
-        for (var c = 0; c < candidates.length; c++) {
-          var p = candidates[c];
-          var left = p.align === 'left' ? p.x : p.align === 'right' ? p.x - w : p.x - w / 2;
-          var box = { x: left - 2, y: p.y - 10, w: w + 4, h: h };
-          if (box.x < 4 || box.x + box.w > W - 4) continue;
-          var hit = placed.some(function (b) {
-            return !(box.x + box.w < b.x || box.x > b.x + b.w || box.y + box.h < b.y || box.y > b.y + b.h);
-          });
-          if (hit) continue;
-          var covered = blocks.some(function (b) {
-            return !(box.x + box.w < b.x || box.x > b.x + b.w || box.y + box.h < b.y || box.y > b.y + b.h);
-          });
-          if (covered) continue;
-          chosen = { p: p, box: box };
-          break;
+        /* focus ring around the selected body: a bright, pressable target */
+        if (i === focused) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, r + 8, 0, Math.PI * 2);
+          ctx.strokeStyle = hexA(n.hue, 0.9);
+          ctx.lineWidth = 2;
+          ctx.stroke();
         }
-        if (!chosen) return;
-        placed.push(chosen.box);
-
-        ctx.textAlign = chosen.p.align;
-        ctx.fillStyle = ink.label;
-        ctx.font = '500 12px "JetBrains Mono", ui-monospace, monospace';
-        ctx.fillText(title, chosen.p.x, chosen.p.y);
-        ctx.fillStyle = ink.sub;
-        ctx.font = '10px "JetBrains Mono", ui-monospace, monospace';
-        ctx.fillText(sub, chosen.p.x, chosen.p.y + 13);
       });
     }
 
@@ -424,7 +353,9 @@
       nodes.forEach(function (n, i) {
         var dx = n.x - cx, dy = n.y - cy;
         var d = Math.sqrt(dx * dx + dy * dy);
-        if (d < n.r + 10 && d < bestD) { bestD = d; best = i; }
+        /* invisible hit ring: 2× the visible disc radius, floored at 26px
+           so even the smallest body clears the 24px touch target */
+        if (d < Math.max(n.r * 2, 26) && d < bestD) { bestD = d; best = i; }
       });
       return best;
     }
@@ -598,10 +529,11 @@
     function rootButton(i, name, path, ct) {
       var b = el('button', {
         class: 'root-item', type: 'button', 'aria-pressed': 'false',
-        onclick: function () { selectRoot(i); }
+        onclick: function () { selectRoot(i); },
+        title: path
       }, [
         el('span', { class: 'ct', text: MM.fmtCount(ct) }),
-        el('span', { text: name }),
+        el('span', { class: 'name', text: name }),
         el('span', { class: 'pth', text: path })
       ]);
       rootButtons.push(b);

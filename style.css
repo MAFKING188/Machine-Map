@@ -1192,21 +1192,33 @@ p:last-child { margin-bottom: 0; }
   padding: 14px 0 9px;
 }
 .root-item {
-  display: block; width: 100%; padding: 7px 10px 7px 9px;
-  border-left: 2px solid transparent;
+  display: block; width: 100%; padding: 10px 12px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-1);
+  margin-bottom: 6px;
   color: var(--ink-3); font-size: 0.83rem;
   overflow: hidden; text-align: left;
-  min-height: 26px;
-  background: transparent; cursor: pointer;
+  min-height: 40px;
+  background: color-mix(in oklab, var(--p0) 30%, transparent);
+  cursor: pointer;
+  transition: border-color var(--dur-1), background var(--dur-1), box-shadow var(--dur-1);
 }
-.root-item:hover { background: var(--p2); color: var(--ink); text-decoration: none; }
-.root-item.on { color: var(--ink); border-left-color: var(--hue); background: var(--p2); }
+.root-item:hover { border-color: var(--hair-2); background: var(--p1); color: var(--ink); text-decoration: none; }
+.root-item.on { border-color: var(--hue); background: color-mix(in oklab, var(--hue) 12%, var(--p0)); color: var(--ink); }
+.root-item .name {
+  display: block; font-size: 0.83rem; font-weight: 500; color: var(--ink);
+  margin-bottom: 2px; overflow-wrap: anywhere; word-break: break-word;
+}
 .root-item .pth {
   display: block; font-family: var(--t-mono);
   font-size: 0.68rem; color: var(--ink-3); margin-top: 2px;
   overflow-wrap: anywhere; word-break: break-word;
+  /* truncate long paths to two lines, hover shows full via title attribute */
+  max-height: 3.2em; overflow: hidden;
 }
-.root-item .ct { float: right; font-family: var(--t-mono); font-size: 0.68rem; color: var(--ink-3); }
+.root-item:hover .pth { max-height: none; }
+.root-item .ct { float: right; font-family: var(--t-mono); font-size: 0.68rem; color: var(--ink-3); margin-top: 2px; }
+.root-item.on .ct { color: var(--hue); }
 
 .explorer-main { padding-left: 24px; min-width: 0; }
 @media (max-width: 900px) { .explorer-main { padding: 18px 0 0; } }
