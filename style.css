@@ -458,7 +458,9 @@ p:last-child { margin-bottom: 0; }
 .menu-panel {
   position: absolute; right: 0; top: calc(100% + 8px);
   width: 320px; max-height: 74vh; overflow: auto;
-  background: var(--p1);
+  background: color-mix(in oklab, var(--p1) 88%, transparent);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
   border: 1px solid var(--hair-2);
   border-radius: var(--r-2);
   box-shadow: var(--elev-3);
@@ -1134,6 +1136,134 @@ p:last-child { margin-bottom: 0; }
   overflow-wrap: anywhere; word-break: break-word;
 }
 .pathlist .path-evidence a:hover { color: var(--hue); text-decoration: none; }
+
+/* -------------------------------------------------------- decision tree */
+
+/* glass container for the whole tree */
+.dt-glass {
+  position: relative;
+  padding: 1px;
+  border-radius: var(--r-2);
+  background: color-mix(in oklab, var(--p0) 45%, transparent);
+  border: 1px solid var(--hair);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* the flowchart: branch nodes draw a vertical line down and a horizontal
+   line into each child. Pure CSS, no JS required to read the tree. */
+.dt-branch {
+  position: relative;
+  padding-left: 26px;
+}
+.dt-branch::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 34px; bottom: 0;
+  width: 1px;
+  background: var(--hair-2);
+}
+
+/* the node card: glass surface carrying the node content */
+.dt-node-card {
+  position: relative;
+  padding: 12px 14px;
+  margin-top: 10px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-1);
+  background: color-mix(in oklab, var(--p0) 55%, transparent);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  cursor: pointer;
+  transition: border-color var(--dur-1), background var(--dur-1),
+              box-shadow var(--dur-1), transform var(--dur-1);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.dt-node-card:hover {
+  border-color: var(--hair-2);
+  background: var(--p1);
+  box-shadow: var(--elev-1);
+}
+.dt-node-card:focus-visible {
+  outline: 2px solid var(--hue);
+  outline-offset: 2px;
+}
+
+/* horizontal connector: each child sits on the branch line */
+.dt-branch > .dt-node {
+  margin-top: 18px;
+}
+.dt-branch > .dt-node::before {
+  content: "";
+  position: absolute;
+  left: -26px; top: 38px;
+  width: 26px;
+  height: 1px;
+  background: var(--hair-2);
+}
+
+/* node content */
+.dt-node-head {
+  display: flex; align-items: baseline; gap: 8px;
+  margin-bottom: 6px;
+}
+.dt-title {
+  color: var(--ink); font-weight: 500; font-size: 0.86rem;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.dt-desc {
+  font-size: 0.72rem; color: var(--ink-3); line-height: 1.45;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere; word-break: break-word;
+}
+.dt-evidence {
+  font-family: var(--t-mono); font-size: 0.72rem;
+  color: var(--ink-3); text-decoration: underline;
+  text-decoration-color: var(--hair-3);
+}
+.dt-evidence:hover { color: var(--hue); text-decoration-color: var(--hue); }
+
+/* badges */
+.dt-badge {
+  display: inline-block; padding: 1px 6px; border-radius: 10px;
+  font-family: var(--t-mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.dt-hours { background: var(--p2); color: var(--ink-3); border: 1px solid var(--hair); }
+.dt-diff { background: color-mix(in oklab, var(--hue) 15%, transparent);
+           color: var(--hue); border: 1px solid var(--hue-line); }
+.dt-career { background: var(--p3); color: var(--ink-2); border: 1px solid var(--hair-2); }
+
+/* leaf nodes: career outcome emphasized */
+.dt-node[data-career] .dt-node-card { border-left-color: var(--hue); }
+
+/* print: lines render as visible strokes, glass fades to hairlines */
+@media print {
+  .dt-glass { background: #fff; border: 1px solid #d4d4d4; backdrop-filter: none; }
+  .dt-node-card { background: #fff; border: 1px solid #d4d4d4; box-shadow: none; }
+  .dt-branch::before { background: #d4d4d4; }
+  .dt-branch > .dt-node::before { background: #d4d4d4; }
+  .dt-badge { border: 1px solid #999; }
+}
+
+/* narrow screens: compact the tree, stop horizontal overflow */
+@media (max-width: 480px) {
+  .dt-glass { padding-left: 6px; padding-right: 6px; }
+  .dt-branch { padding-left: 18px; }
+  .dt-branch::before { left: 4px; width: 1px; }
+  .dt-branch > .dt-node::before { left: -18px; width: 14px; top: 34px; }
+  .dt-node-card { padding: 8px 10px; margin-top: 8px; }
+  .dt-title { font-size: 0.78rem; }
+  .dt-desc { font-size: 0.66rem; }
+  .dt-evidence { font-size: 0.68rem; }
+  .dt-badge { font-size: 0.72rem; padding: 0.5px 5px; }
+  .dt-desc, .dt-evidence, .dt-title { max-width: 100%; overflow-wrap: anywhere; word-break: break-word; }
+  .dt-node-card { max-width: 100%; box-sizing: border-box; }
+  .dt-glass { max-width: 100%; overflow: hidden; }
+}
 
 .artifact { list-style: none; margin: 0; padding: 0; }
 .artifact li {

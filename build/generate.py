@@ -1208,6 +1208,60 @@ def render_methodology(machine):
 # Domain page
 # --------------------------------------------------------------------------
 
+
+def render_decision_tree(node):
+    """Render one decision-tree node (and its children) as flowchart HTML.
+
+    Connecting lines are pure CSS: `.dt-branch` draws the vertical line down
+    from a branch node and the horizontal line into each child. No JavaScript
+    is required to read the tree; interactivity is added in Phase 4.
+    """
+    children = node.get("children") or []
+    has_children = bool(children)
+
+    # badges on the node
+    badges = []
+    if node.get("hours"):
+        badges.append(f'<span class="dt-badge dt-hours">{node["hours"]}h</span>')
+    if node.get("difficulty"):
+        badges.append(f'<span class="dt-badge dt-diff">{node["difficulty"]}/5</span>')
+    if node.get("career"):
+        badges.append(f'<span class="dt-badge dt-career">{node["career"]}</span>')
+    badge_html = "".join(badges)
+
+    # evidence link
+    evidence = ""
+    if node.get("evidence"):
+        evidence = (f'<a class="dt-evidence" href="{furl(node["evidence"])}">'
+                    f'{esc(short(node["evidence"]))}</a>')
+
+    # the node card itself
+    node_html = (
+        f'<div class="dt-node" data-node-id="{esc(node["id"])}"'
+        f' data-prereqs="{esc(",".join(node.get("prereqs") or []))}"'
+        f' data-career="{esc(node.get("career") or "")}"'
+        f' role="treeitem" aria-expanded="{str(bool(children)).lower()}">'
+        f'<div class="dt-node-card">'
+        f'<div class="dt-node-head">'
+        f'<span class="dt-title">{esc(node["title"])}</span>'
+        f'{badge_html}'
+        f'</div>'
+        f'{f"<p class=\"dt-desc\">{esc(node["description"])}</p>" if node.get("description") else ""}'
+        f'{evidence}'
+        f'</div>'
+        f'</div>'
+    )
+
+    if not has_children:
+        return node_html
+
+    # children: vertical branch line + horizontal connector into each child
+    child_html = "".join(render_decision_tree(c) for c in children)
+    return (
+        f'<div class="dt-branch">{node_html}{child_html}</div>'
+    )
+
+
 def render_domain(dkey, machine):
     d = next(x for x in machine["domains"] if x["key"] == dkey)
     hue = DOMAIN_HUES[dkey]
@@ -1307,6 +1361,17 @@ def render_domain(dkey, machine):
 {path}
 </section>"""
 
+    # decision tree: branching learning path with flowchart connecting lines
+    tree = nd.get("decision_tree")
+    if tree:
+        tree_html = render_decision_tree(tree)
+        tree_block = f"""<section class="band scroll-rise">
+{band_head("Learning decision tree", "branch by prerequisite, career outcome at each leaf")}
+<div class="dt-glass">{tree_html}</div>
+</section>"""
+    else:
+        tree_block = ""
+
     strata = f"""<section class="band scroll-rise" data-mount="strata">
 <div class="live-region">
 <div class="strata-head">
@@ -1336,7 +1401,7 @@ def render_domain(dkey, machine):
 {explorer_twin(d)}
 </section>"""
 
-    body = head + narrative_block + highlights_block + path_block + strata + careers_block + explorer
+    body = head + narrative_block + highlights_block + path_block + tree_block + strata + careers_block + explorer
     return shell(d["label"], f"{d['blurb']} {fmt_count(d['files'])} files, {len(d['roots'])} roots, with narrative, highlights, learning path and career links.", dkey, hue, body)
 
 
