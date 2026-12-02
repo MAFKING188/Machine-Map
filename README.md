@@ -8,7 +8,7 @@ Every machine total on the site comes from a filesystem scan (`data.js`). Every 
 figure and every credential comes from a named file on disk that was opened and read.
 Gaps are published next to strengths.
 
-Version: v1.0.0 (production)
+Version: v1.1.0 (production)
 
 ## The map
 
@@ -85,13 +85,36 @@ so no name ever overlaps another and no segment is ever left unnamed. The positi
 shares of the ribbon, so the packing holds at every width. Below 480 pixels, or on paper,
 the flow legend takes over and the same information is carried as a list.
 
+#### The learning decision tree
+
+Every domain page carries a branching decision tree beside its linear learning path. The
+tree is authored as nested data in `build/domains.py` (one `decision_tree` key per
+domain). Each node carries a title, description, evidence link on disk, optional
+estimated hours and difficulty, and optional prerequisite node ids. Leaf nodes carry a
+career outcome that links to the matching `career-<slug>.html` dossier.
+
+On the page the tree renders as a flowchart with CSS connecting lines — no JavaScript is
+needed to read it. With JavaScript, a one-time setup wizard asks the reader's career
+goal and experience level, then biases which branches start unlocked. Readers mark nodes
+complete; progress is stored in `localStorage` per domain and persists across reloads.
+Locked nodes (prerequisites not yet done) are dimmed and cannot be advanced. On the
+career atlas (`careers.html`), each role row shows done / not-done status aggregated
+from all domain trees, so a reader can see at a glance which dossiers they have worked
+toward.
+
+
 ### Motion
 
 Six motions, all disabled under `prefers-reduced-motion`: the field drift, the band
 reveal, the light sweep across a band label, the pointer light on a plate, the hover
 isolation on the field, and the control transitions. Durations are `--dur-1` (140ms),
-`--dur-2` (240ms) and `--dur-3` (620ms). Nothing loops except the field drift, and the
-field draws once and holds when the reader asks for reduced motion.
+`--dur-2` (240ms) and `--dur-3` (620ms), plus `--dur-4` (900ms) and `--dur-5` (1200ms)
+for the slower ambient motions. Nothing loops except the field drift, which drifts the
+plate bloom in an unpredictable, never-quite-periodic pattern. Band headings pulse
+gently, the hero bloom wanders slightly, and a light shimmer sweeps the plate inner edge.
+Nothing exceeds 620ms except the field drift, and the field draws once and holds when
+the reader asks for reduced motion.
+
 
 ### The light theme
 
@@ -154,6 +177,14 @@ runtime marks a mount live only once it has actually filled it, so a mount that 
 still shows its twin rather than a hole. In print the live region is dropped and the twin
 is kept, so every printed page carries the years, the roots and the recent entries as
 text.
+
+### Window panes
+
+Every domain page reads as a set of window-like panes: glass borders with backdrop-filter
+blur, a corner accent mark in the page hue, and ruled dividers between stacked panes.
+Nothing casts a shadow except the command palette and menu panel; elevation is carried by
+hairlines and luminance. On paper the panes become hairline boxes and the motion stops.
+
 
 Every link on the site is relative to the directory that holds `index.html`. Artefact
 links point at the real files beside the site, for example `../BLOCKCHAIN/bitcoin.pdf`,
@@ -343,10 +374,52 @@ Screenshots and PDFs land in `/tmp/opencode/mm-qa/`.
 - The scan is a sample of fifty two selected roots, not a census of the filesystem. The
   methodology page states the caps and the limits in full.
 
+## Multi-agent cooperation
+
+The site is built so that multiple agents (Nemotron, DeepSeek, and others) can cooperate
+on it without conflicting. The full specification lives in
+`docs/superpowers/plans/2026-12-02-machine-map-agent-spec.md`. Key points:
+
+**File responsibilities.** Every file has a clear owner. Generated files (`*.html`,
+`data.js`, `site-index.js`) must never be hand-edited — regenerate them via
+`python3 build/generate.py`. Hand-editable files are `style.css`, `app.js`, `pages.js`,
+`build/domains.py`, `build/decision_tree.py`, `build/generate.py`, and the docs.
+
+**Data contracts.** Decision tree nodes follow a fixed schema (id, title, description,
+evidence, hours, difficulty, prereqs, unlocks, career, children). `localStorage` keys
+(`mm-theme`, `mm-dt-wizard-<domain>`, `mm-dt-progress-<domain>`,
+`mm-dt-career-done-<slug>`) are shared between `pages.js` (writer) and `app.js` (reader
+on `careers.html`). CSS custom properties (`--d-<key>`, `--dur-1`..`--dur-5`,
+`--ease-1`..`--ease-3`, `--ink-*`, `--hair-*`, `--p0`..`--p4`) live in one `:root` block
+and are never hardcoded as hex.
+
+**Gate commands.** `./bin/test` runs the full suite: `generate.py --check`,
+`css_audit.py`, `qa.py`, `ui_audit.py` (dark + light), `layout_probe.py` (1440 + 390).
+CI (`.github/workflows/ci.yml`) runs it on every push/PR to `main` and blocks merge on
+failure. No change is merged unless all gates are green.
+
+**Rollback.** Every commit is a complete, working state. Tags: `v1.0.0` (baseline),
+`v1.1.0` (decision tree + motion + career links). To roll back: `git reset --hard
+<tag>`.
+
+**Onboarding.** Read this README and the agent spec, run `./bin/test` to confirm all
+gates pass, pick a file from the ownership table, make a small change, run the gates,
+commit.
+
+
 ## Release
 
-v1.0.0 — production. The site is version-controlled, CI-gated on every change, and every
+v1.1.0 — production. The site is version-controlled, CI-gated on every change, and every
 publishable figure traces to `data.js` or a named file on disk.
+
+Phases shipped:
+- v1.0.0: version-control foundation, reproducible build command, CI gating, stylesheet
+  hygiene, field canvas pressability, root folder formatting
+- v1.1.0: nested decision tree data model (12 domains), flowchart renderer with CSS
+  connecting lines, glass-morphism UI, decision tree interactivity (hybrid trigger:
+  one-time wizard + per-node prerequisite gates, mark-as-complete in localStorage),
+  career dossier links from tree leaves, career atlas done / not-done status, dynamic
+  motion (drift, pulse, wander, shimmer), window-pane divisions on domain pages
 
 Run the full production gate suite before any release:
 
