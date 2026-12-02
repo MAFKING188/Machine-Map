@@ -1226,7 +1226,13 @@ def render_decision_tree(node):
     if node.get("difficulty"):
         badges.append(f'<span class="dt-badge dt-diff">{node["difficulty"]}/5</span>')
     if node.get("career"):
-        badges.append(f'<span class="dt-badge dt-career">{node["career"]}</span>')
+        if has_children:
+            badges.append(f'<span class="dt-badge dt-career">{node["career"]}</span>')
+        else:
+            badges.append(
+                f'<a class="dt-badge dt-career" href="career-{esc(node["career"])}.html">'
+                f'{node["career"]}</a>'
+            )
     badge_html = "".join(badges)
 
     # evidence link

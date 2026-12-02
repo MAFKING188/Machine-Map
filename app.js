@@ -804,12 +804,40 @@
     }, { passive: true });
   }
 
+  /* ------------------------------------------------------ career progress */
+
+  /* On the career atlas page, mark each role row with done/not-done status
+     based on progress saved from the domain decision trees. A dossier is
+     "done" when any leaf node leading to that career has been marked
+     complete on any domain page. */
+  function initCareerProgress() {
+    if (currentPage() !== 'careers') return;
+    var links = document.querySelectorAll('a[href^="career-"]');
+    links.forEach(function (a) {
+      var m = /career-([a-z0-9-]+)\.html$/.exec(a.getAttribute('href'));
+      if (!m) return;
+      var slug = m[1];
+      try {
+        var done = localStorage.getItem('mm-dt-career-done-' + slug) === '1';
+      } catch (e) {
+        var done = false;
+      }
+      var tr = a.closest('tr');
+      if (tr) {
+        tr.classList.toggle('done', done);
+        tr.classList.toggle('not-done', !done);
+        a.setAttribute('aria-label', a.textContent.trim() + (done ? ' — completed' : ' — not started'));
+      }
+    });
+  }
+
   function init() {
     initTheme();
     buildTopbar();
     buildStatusbar();
     initKeys();
     initPointerLight();
+    initCareerProgress();
     document.documentElement.classList.add('mm-ready');
   }
 

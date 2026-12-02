@@ -865,9 +865,24 @@
 
     if (dtIsDone(progress, id)) {
       delete progress[id];
+      /* if this was the last done node for its career, clear the career mark */
+      var career = node.getAttribute('data-career');
+      if (career) {
+        var anyOtherDone = false;
+        document.querySelectorAll('.dt-node.done[data-career="' + career + '"]').forEach(function (n) {
+          if (n.getAttribute('data-node-id') !== id) anyOtherDone = true;
+        });
+        if (!anyOtherDone) {
+          try { localStorage.removeItem('mm-dt-career-done-' + career); } catch (e) {}
+        }
+      }
     } else {
       if (!dtCanUnlock(node, progress)) return;
       progress[id] = true;
+      var career = node.getAttribute('data-career');
+      if (career) {
+        try { localStorage.setItem('mm-dt-career-done-' + career, '1'); } catch (e) {}
+      }
     }
 
     dtSaveProgress(domainKey, progress);

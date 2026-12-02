@@ -837,6 +837,22 @@ p:last-child { margin-bottom: 0; }
   .roletable td.nm { padding-right: 28px; }
 }
 
+/* career atlas done / not-done status from decision-tree progress */
+.roletable tr.done td.nm a { color: var(--good); font-weight: 600; }
+.roletable tr.done td.nm::after {
+  content: ' ✓';
+  color: var(--good);
+  font-family: var(--t-mono);
+  font-size: 0.68rem;
+}
+.roletable tr.not-done td.nm a { color: var(--ink-3); }
+.roletable tr.not-done td.nm::after {
+  content: ' ○';
+  color: var(--ink-4);
+  font-family: var(--t-mono);
+  font-size: 0.68rem;
+}
+
 /* the spectral ribbon: the composition of an index, drawn as a spectrum */
 .spectral { display: block; width: 100%; min-width: 90px; }
 .spectral-track {
