@@ -1409,7 +1409,7 @@ def render_domain(dkey, machine):
 
     # setup wizard: one-time per domain, asks career goal + self-assessment
     wizard_options = "".join(
-        f'<label><input type="radio" name="career" value="{esc(s)}"> {esc(ROLES_BY_SLUG[s]["title"])}</label>'
+        f'<label class="dt-wizard-option"><input type="radio" name="career" value="{esc(s)}"> {esc(ROLES_BY_SLUG[s]["title"])}</label>'
         for s in nd["careers"]
     )
     wizard = f"""<div class="dt-wizard" id="dt-wizard-{dkey}">
@@ -1422,9 +1422,9 @@ def render_domain(dkey, machine):
 </div>
 <p style="margin-top:16px; font-size:0.78rem; color:var(--ink-3);">Experience level</p>
 <div class="dt-wizard-options">
-<label><input type="radio" name="level" value="beginner" checked> Beginner: I am new to this domain</label>
-<label><input type="radio" name="level" value="intermediate"> Intermediate: I know some of this already</label>
-<label><input type="radio" name="level" value="advanced"> Advanced: I have built real projects here</label>
+<label class="dt-wizard-option"><input type="radio" name="level" value="beginner" checked> Beginner: I am new to this domain</label>
+<label class="dt-wizard-option"><input type="radio" name="level" value="intermediate"> Intermediate: I know some of this already</label>
+<label class="dt-wizard-option"><input type="radio" name="level" value="advanced"> Advanced: I have built real projects here</label>
 </div>
 <div class="dt-wizard-foot">
 <button type="button" class="btn" onclick="this.closest('.dt-wizard').classList.remove('open');">Skip</button>
@@ -1434,7 +1434,13 @@ def render_domain(dkey, machine):
 </div>
 </div>"""
 
-    body = head + narrative_block + highlights_block + path_block + tree_block + wizard + strata + careers_block + explorer
+    # wrap each domain section in a window-pane for the year-4000 instrument look
+    def pane(content):
+        return f'<div class="window-pane">{content}</div>'
+
+    divider = '<div class="pane-divider"></div>'
+
+    body = head + pane(narrative_block) + divider + pane(highlights_block) + divider + pane(path_block) + divider + pane(tree_block) + wizard + divider + pane(strata) + divider + pane(careers_block) + divider + pane(explorer)
     return shell(d["label"], f"{d['blurb']} {fmt_count(d['files'])} files, {len(d['roots'])} roots, with narrative, highlights, learning path and career links.", dkey, hue, body)
 
 

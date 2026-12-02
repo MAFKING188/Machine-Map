@@ -129,8 +129,11 @@
   --dur-1:     140ms;
   --dur-2:     240ms;
   --dur-3:     620ms;
+  --dur-4:     900ms;
+  --dur-5:     1200ms;
   --ease-1:    cubic-bezier(0.2, 0.7, 0.3, 1);
   --ease-2:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-3:    cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* the atmosphere */
   --grid:      rgba(255, 255, 255, 0.030);
@@ -1908,6 +1911,36 @@ p:last-child { margin-bottom: 0; }
   to   { background-position: 240% 0; }
 }
 
+/* drift: slow, unpredictable float for the plate bloom - the one looping motion */
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(6px, -4px) scale(1.02); }
+  50%  { transform: translate(-2px, 8px) scale(0.98); }
+  75%  { transform: translate(4px, 2px) scale(1.01); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* pulse: gentle opacity breathe for interactive surfaces */
+@keyframes pulse {
+  0%   { opacity: 0.6; }
+  50%  { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* wander: slight positional drift for decorative elements */
+@keyframes wander {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(3px, -2px); }
+  66%  { transform: translate(-1px, 4px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* shimmer: light sweeping across a surface, never the same twice */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .scroll-rise {
@@ -1923,6 +1956,28 @@ p:last-child { margin-bottom: 0; }
     background-size: 220% 100%;
     animation: sweep var(--dur-3) var(--ease-2) both;
   }
+  /* the plate bloom drifts slowly - unpredictable, never perfectly periodic */
+  .plate {
+    animation: drift var(--dur-5) var(--ease-3) infinite alternate;
+  }
+  /* band headings pulse gently when they come into view */
+  .band-label {
+    animation: pulse var(--dur-4) var(--ease-1) infinite alternate;
+  }
+  /* the hero bloom on domain pages wanders slightly */
+  .hero-bloom {
+    animation: wander var(--dur-4) var(--ease-2) infinite alternate-reverse;
+  }
+  /* decorative shimmer on the plate inner edge */
+  .plate-inner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg,
+      transparent, color-mix(in oklab, var(--hue) 12%, transparent), transparent);
+    background-size: 200% 100%;
+    animation: shimmer var(--dur-4) var(--ease-1) infinite;
+    pointer-events: none; z-index: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1933,6 +1988,64 @@ p:last-child { margin-bottom: 0; }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* -------------------------------------------------------- 21. window divisions */
+
+/* domain pages read as window-like panes: glass borders, corner accents,
+   subtle divisions between bands. Nothing casts a shadow except the palette
+   and menu; elevation is carried by hairlines and luminance. */
+.window-pane {
+  position: relative;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-1);
+  background: color-mix(in oklab, var(--p0) 60%, transparent);
+  backdrop-filter: blur(8px) saturate(110%);
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+}
+.window-pane::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  border: 1px solid color-mix(in oklab, var(--hair) 40%, transparent);
+  border-radius: var(--r-1);
+  pointer-events: none;
+}
+.window-pane::after {
+  content: '';
+  position: absolute; top: -1px; left: -1px;
+  width: 12px; height: 12px;
+  border-top: 1px solid var(--hue);
+  border-left: 1px solid var(--hue);
+  border-radius: 3px 0 0 3px;
+  pointer-events: none;
+}
+
+/* band divisions: a ruled separator between stacked panes */
+.pane-divider {
+  position: relative; margin: 24px 0;
+}
+.pane-divider::before {
+  content: '';
+  position: absolute; top: 50%; left: 0; right: 0;
+  height: 1px; background: var(--hair);
+}
+.pane-divider::after {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  width: 6px; height: 6px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--hue);
+  border-radius: 50%;
+  background: var(--p0);
+}
+
+/* print: window panes become hairline boxes, motion stops */
+@media print {
+  .window-pane { background: #fff; border: 1px solid #d4d4d4; backdrop-filter: none; }
+  .window-pane::after { display: none; }
+  .pane-divider::before { background: #d4d4d4; }
+  .pane-divider::after { border-color: #999; }
+}
+
 
 /* -------------------------------------------------------- 21. responsive */
 
