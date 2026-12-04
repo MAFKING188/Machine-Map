@@ -4,6 +4,16 @@ A deep field index of one machine, organised by technical domain. Static HTML, C
 JavaScript. No build step for the reader, no server, no network dependency. Open
 `index.html` in a browser and it works, including from `file://`.
 
+## Quick start
+
+```bash
+cd /home/mafuleti/STCEJORP/machine-map
+# Open the landing page in your browser:
+open index.html   # macOS
+# or: xdg-open index.html  # Linux
+# or: start index.html     # Windows
+```
+
 Every machine total on the site comes from a filesystem scan (`data.js`). Every project
 figure and every credential comes from a named file on disk that was opened and read.
 Gaps are published next to strengths.
