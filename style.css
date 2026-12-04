@@ -1911,31 +1911,22 @@ p:last-child { margin-bottom: 0; }
   to   { background-position: 240% 0; }
 }
 
-/* drift: slow, unpredictable float for the plate bloom - the one looping motion */
+/* drift: slow, subtle float for the plate bloom - the one looping motion,
+   transform-only so it never causes layout shifts or blinking */
 @keyframes drift {
-  0%   { transform: translate(0, 0) scale(1); }
-  25%  { transform: translate(6px, -4px) scale(1.02); }
-  50%  { transform: translate(-2px, 8px) scale(0.98); }
-  75%  { transform: translate(4px, 2px) scale(1.01); }
-  100% { transform: translate(0, 0) scale(1); }
-}
-
-/* pulse: gentle opacity breathe for interactive surfaces */
-@keyframes pulse {
-  0%   { opacity: 0.6; }
-  50%  { opacity: 1; }
-  100% { opacity: 0.6; }
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(2px, 1px); }
+  100% { transform: translate(0, 0); }
 }
 
 /* wander: slight positional drift for decorative elements */
 @keyframes wander {
   0%   { transform: translate(0, 0); }
-  33%  { transform: translate(3px, -2px); }
-  66%  { transform: translate(-1px, 4px); }
+  50%  { transform: translate(1px, 1px); }
   100% { transform: translate(0, 0); }
 }
 
-/* shimmer: light sweeping across a surface, never the same twice */
+/* shimmer: light sweeping across a surface, decorative only */
 @keyframes shimmer {
   0%   { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -1949,22 +1940,18 @@ p:last-child { margin-bottom: 0; }
       animation-range: entry 0% cover 22%;
     }
   }
-  /* a heading catches the light as it arrives */
+  /* a heading catches the light as it arrives - one-time sweep, no looping */
   .band-label::after {
     content: ''; display: block; height: 1px; width: 100%;
     background: linear-gradient(90deg, var(--hue), transparent 60%);
     background-size: 220% 100%;
     animation: sweep var(--dur-3) var(--ease-2) both;
   }
-  /* the plate bloom drifts slowly - unpredictable, never perfectly periodic */
+  /* the plate bloom drifts slowly - subtle, transform-only */
   .plate {
     animation: drift var(--dur-5) var(--ease-3) infinite alternate;
   }
-  /* band headings pulse gently when they come into view */
-  .band-label {
-    animation: pulse var(--dur-4) var(--ease-1) infinite alternate;
-  }
-  /* the hero bloom on domain pages wanders slightly */
+  /* the hero bloom wanders slightly - decorative only */
   .hero-bloom {
     animation: wander var(--dur-4) var(--ease-2) infinite alternate-reverse;
   }
