@@ -1926,12 +1926,6 @@ p:last-child { margin-bottom: 0; }
   100% { transform: translate(0, 0); }
 }
 
-/* shimmer: light sweeping across a surface, decorative only */
-@keyframes shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .scroll-rise {
@@ -1954,16 +1948,6 @@ p:last-child { margin-bottom: 0; }
   /* the hero bloom wanders slightly - decorative only */
   .hero-bloom {
     animation: wander var(--dur-4) var(--ease-2) infinite alternate-reverse;
-  }
-  /* decorative shimmer on the plate inner edge */
-  .plate-inner::before {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg,
-      transparent, color-mix(in oklab, var(--hue) 12%, transparent), transparent);
-    background-size: 200% 100%;
-    animation: shimmer var(--dur-4) var(--ease-1) infinite;
-    pointer-events: none; z-index: 0;
   }
 }
 
