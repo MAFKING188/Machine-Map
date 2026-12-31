@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "==> python3 build/generate.py --check"
+python3 build/generate.py --check
+
+echo "==> python3 build/css_audit.py"
+python3 build/css_audit.py
+
+echo "==> python3 build/qa.py"
+python3 build/qa.py
+
+echo "==> python3 build/ui_audit.py (dark)"
+python3 build/ui_audit.py
+
+echo "==> python3 build/ui_audit.py --light"
+python3 build/ui_audit.py --light
+
+echo "==> python3 build/layout_probe.py --width 1440"
+python3 build/layout_probe.py --width 1440
+
+echo "==> python3 build/layout_probe.py --width 390"
+python3 build/layout_probe.py --width 390
+
+echo "all production gates passed"
